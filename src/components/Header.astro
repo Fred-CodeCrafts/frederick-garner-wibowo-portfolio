@@ -1,0 +1,31 @@
+---
+import { imageUrl } from "../data/media.js";
+
+const titleCopies = Array.from({ length: 4 });
+---
+
+<header class="hero">
+  <img
+    class="hero-image"
+    src={imageUrl("Dennis-Portfolio/images/lapetmmek4fymz68m4u8", 2000, 1300)}
+    alt="Dennis Snellenberg"
+    fetchpriority="high"
+  />
+  <div class="hero-content">
+    <div class="hero-title-mask">
+      <h1 class="hero-title">
+        <span class="hero-title-track">
+          {titleCopies.map(() => (
+            <span class="hero-title-copy">Dennis Snellenberg<span class="hero-spacer">—</span></span>
+          ))}
+        </span>
+      </h1>
+    </div>
+    <div class="hero-caption">
+      <div class="hero-arrow" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M8 7 25 24M11 24h14V10" /></svg>
+      </div>
+      <h2><span>Freelance</span><span>Designer &amp; Developer</span></h2>
+    </div>
+  </div>
+</header>

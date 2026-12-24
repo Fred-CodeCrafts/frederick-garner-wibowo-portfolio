@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+import { navigation, preloaderWords, socialMedias } from "../data/media.js";
+
+const {
+  title = "Dennis Snellenberg • Freelance Designer & Developer",
+  description = "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta name="description" content={description} />
+    <meta name="generator" content="Astro" />
+    <meta name="author" content="Ali Bagheri" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/screenshot.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-wordmark">
+        <span class="preloader-symbol">©</span>
+        <p class="preloader-word">{preloaderWords[0]}</p>
+      </div>
+      <svg class="preloader-wave" aria-hidden="true" preserveAspectRatio="none">
+        <path></path>
+      </svg>
+    </div>
+
+    <slot />
+
+    <div class="offcanvas" id="offcanvas" aria-hidden="true" inert>
+      <button class="offcanvas-backdrop" type="button" aria-label="Close navigation"></button>
+      <aside class="offcanvas-panel">
+        <div class="offcanvas-curve" aria-hidden="true"></div>
+        <nav class="offcanvas-navigation" aria-label="Navigation">
+          <h2>Navigation</h2>
+          <ul>
+            {navigation.map((item) => (
+              <li>
+                <span class="nav-dot" aria-hidden="true">•</span>
+                <a href={item.href}>{item.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul class="offcanvas-socials" aria-label="Social links">
+          {socialMedias.map((item) => (
+            <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+
+    <div class="offcanvas-toggle">
+      <button class="magnetic-button magnetic" type="button" aria-label="Open navigation" aria-controls="offcanvas" aria-expanded="false">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only">Offcanvas Toggle</span>
+      </button>
+    </div>
+
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
+</html>

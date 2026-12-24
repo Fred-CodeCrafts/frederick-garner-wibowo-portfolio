@@ -1,0 +1,12 @@
+---
+const { label } = Astro.props;
+const copies = Array.from({ length: 8 });
+---
+
+<main class="in-progress">
+  <h1 class="in-progress-title">
+    <span class="in-progress-track">
+      {copies.map(() => <span>{label}<i>—</i></span>)}
+    </span>
+  </h1>
+</main>

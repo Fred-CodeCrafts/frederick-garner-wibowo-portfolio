@@ -1,0 +1,33 @@
+---
+import { imageUrl, thumbnailOptions } from "../data/media.js";
+---
+
+<section class="thumbnail container" aria-labelledby="recent-work-title">
+  <div class="thumbnail-label">
+    <h2 id="recent-work-title">Recent work</h2>
+  </div>
+  <ul class="thumbnail-list">
+    {thumbnailOptions.map((item, index) => (
+      <li class="thumbnail-item" data-thumbnail-index={index}>
+        <a href={item.href}>
+          <span class="thumbnail-title">{item.title}</span>
+          <span class="thumbnail-category">Design &amp; Development</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="thumbnail-modal" aria-hidden="true">
+    <div class="thumbnail-stack">
+      {thumbnailOptions.map((item) => (
+        <div class="thumbnail-frame">
+          <img src={imageUrl(item.image, 640, 640)} alt={`${item.title} thumbnail image`} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="thumbnail-cursor" aria-hidden="true"></div>
+  <div class="thumbnail-cursor-label" aria-hidden="true">View</div>
+  <a class="thumbnail-more magnetic-button magnetic" href="/work">
+    <span>More work<sup>14</sup></span>
+  </a>
+</section>

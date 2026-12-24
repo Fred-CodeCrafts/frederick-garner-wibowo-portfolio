@@ -1,0 +1,24 @@
+---
+import { navigation } from "../data/media.js";
+const navLinks = navigation.slice(1);
+---
+
+<nav class="navbar" aria-label="Main navigation">
+  <a class="navbar-brand" href="/" aria-label="Code by Dennis Snellenberg">
+    <span class="brand-copyright" aria-hidden="true">©</span>
+    <span class="brand-name">
+      <span class="brand-code">Code by</span>
+      <span class="brand-dennis">Dennis</span>
+      <span class="brand-surname">Snellenberg</span>
+    </span>
+  </a>
+  <ul class="navbar-links">
+    {navLinks.map((item) => (
+      <li>
+        <a class="magnetic" href={item.href}>
+          <span>{item.title}</span><i aria-hidden="true">•</i>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,16 +1,20 @@
 ---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Header from "../components/Header.astro";
+import Description from "../components/Description.astro";
+import Thumbnail from "../components/Thumbnail.astro";
+import Contact from "../components/Contact.astro";
+
+const description = "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<SiteLayout title="Home | Dennis Snellenberg" description={description}>
+  <Navbar />
+  <Header />
+  <main>
+    <Description />
+    <Thumbnail />
+  </main>
+  <Contact />
+</SiteLayout>

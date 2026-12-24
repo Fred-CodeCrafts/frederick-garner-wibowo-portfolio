@@ -1,0 +1,28 @@
+---
+const phrase = "Helping brands to stand out in the digital era. Together we will set the new status quo. No nonsense, always on the cutting edge.";
+const words = phrase.split(" ");
+---
+
+<article class="description container">
+  <div class="description-layout">
+    <div class="description-main">
+      <h2 class="description-title" aria-label={phrase}>
+        {words.map((word, index) => (
+          <Fragment>
+            <span class="description-word" aria-hidden="true">{word}</span>
+            {index < words.length - 1 ? " " : ""}
+          </Fragment>
+        ))}
+      </h2>
+    </div>
+    <div class="description-aside">
+      <p>The combination of my passion for design, code &amp; interaction positions me in a unique place in the web design world.</p>
+    </div>
+    <div class="description-action">
+      <a class="magnetic-button magnetic" href="/about">
+        <canvas class="button-ball-canvas" aria-hidden="true"></canvas>
+        <span>About me</span>
+      </a>
+    </div>
+  </div>
+</article>
