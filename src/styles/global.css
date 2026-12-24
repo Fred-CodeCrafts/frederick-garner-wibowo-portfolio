@@ -112,7 +112,7 @@ img, video { display: block; max-width: 100%; }
   background: var(--red);
   color: var(--paper);
   cursor: pointer;
-  transition: color .25s ease, border-color .25s ease, scale .5s var(--ease);
+  transition: color .45s ease, border-color .45s ease, scale .6s var(--ease);
 }
 .magnetic-button:hover,
 .magnetic-button:focus-visible { scale: 1.08; }
@@ -132,13 +132,13 @@ img, video { display: block; max-width: 100%; }
   padding-bottom: 120%;
   border-radius: 50%;
   transform: translateY(75%) scale(0);
-  transition: transform .3s var(--ease);
+  transition: transform .52s cubic-bezier(.22, 1, .36, 1);
 }
 .magnetic-button::after {
   inset: 0;
   border-radius: inherit;
   transform: translateY(-100%);
-  transition: transform 75ms linear .3s;
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1) .14s;
 }
 .magnetic-button > span { position: relative; z-index: 1; }
 .magnetic-button > .sr-only { position: absolute; }
@@ -151,7 +151,7 @@ img, video { display: block; max-width: 100%; }
 .magnetic-button.preview-under::after,
 .magnetic-button:focus-visible::after {
   transform: translateY(0);
-  transition: transform .3s var(--ease) .3s;
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1) .14s;
 }
 .navbar .magnetic-button { padding: 0; background: transparent; color: inherit; }
 
@@ -302,7 +302,7 @@ img, video { display: block; max-width: 100%; }
   position: absolute;
   right: 0;
   top: 50%;
-  translate: -50% -50%;
+  translate: 0 -50%;
 }
 .contact-cta-parallax { position: relative; }
 .contact-cta {
@@ -328,7 +328,7 @@ img, video { display: block; max-width: 100%; }
   pointer-events: none;
 }
 .contact-cta:hover,
-.contact-cta:focus-visible,
+.contact-cta:focus-visible { color: var(--paper); }
 .description-action .magnetic-button:hover,
 .description-action .magnetic-button:focus-visible { color: var(--carbon); }
 .contact-addresses { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -413,7 +413,7 @@ img, video { display: block; max-width: 100%; }
   top: 0;
   right: 100%;
   z-index: 0;
-  width: 200px;
+  width: 100px;
   height: 100%;
   border-radius: 50% 0 0 50%;
   background: var(--carbon);
@@ -503,7 +503,7 @@ img, video { display: block; max-width: 100%; }
   .contact-title-group h2 { font-size: clamp(38px, 10vw, 60px); }
   .contact-title-group svg { width: 22px; height: 22px; }
   .contact-cta-row { margin: 76px 0 26px; }
-  .contact-cta-anchor { right: 12%; }
+  .contact-cta-anchor { right: 0; translate: 0 -50%; }
   .contact-cta {
     width: clamp(112px, 32vw, 144px);
     height: clamp(112px, 32vw, 144px);
@@ -517,13 +517,13 @@ img, video { display: block; max-width: 100%; }
     font-size: 11px;
   }
   .contact-footer { flex-direction: column; padding: 42px 24px 20px; font-size: 11px; }
-  .contact-meta { gap: 24px; }
+  .contact-meta { flex-wrap: wrap; gap: 16px 24px; }
   .contact-social { width: 100%; }
-  .contact-social ul { gap: 10px 18px; }
+  .contact-social ul { gap: 3px; }
+  .contact-social .magnetic-button { min-height: 36px; padding: 5px 6px; font-size: clamp(9px, 2.7vw, 10px); }
   .offcanvas-toggle { top: 14px; right: 14px; }
   .offcanvas-toggle button { width: 64px; height: 64px; }
   .offcanvas-panel { width: calc(100% - clamp(96px, 30vw, 160px)); padding: 78px clamp(16px, 5vw, 24px) 28px; }
-  .offcanvas-curve { width: 160px; }
   .offcanvas-navigation { margin-top: 20px; }
   .offcanvas-navigation li a { font-size: clamp(40px, 12vw, 48px); }
   .offcanvas-socials { flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; }

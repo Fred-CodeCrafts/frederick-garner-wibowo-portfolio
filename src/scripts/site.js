@@ -103,9 +103,9 @@ if (offcanvas && offcanvasPanel && backdrop && offcanvasCurve instanceof HTMLEle
     .set(offcanvas, { autoAlpha: 1, visibility: "visible" })
     .fromTo(backdrop, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 0)
     .fromTo(offcanvasPanel, { xPercent: 110 }, { xPercent: 0, duration: 0.8, ease: "power4.out" }, 0)
-    .fromTo(offcanvasCurve, { width: 200, borderRadius: "50% 0 0 50%" }, {
-      width: 160,
-      borderRadius: "50% 0 0 50%",
+    .fromTo(offcanvasCurve, { width: 100, borderRadius: "50% 0 0 50%" }, {
+      width: 0,
+      borderRadius: "0",
       duration: 0.8,
       ease: "power2.inOut",
     }, 0)
@@ -134,8 +134,8 @@ function setOffcanvas(open) {
     if (offcanvas instanceof HTMLElement) offcanvas.style.visibility = open ? "visible" : "hidden";
     if (offcanvasPanel instanceof HTMLElement) offcanvasPanel.style.transform = `translateX(${open ? 0 : 110}%)`;
     if (offcanvasCurve instanceof HTMLElement) {
-      offcanvasCurve.style.width = "160px";
-      offcanvasCurve.style.borderRadius = "50% 0 0 50%";
+      offcanvasCurve.style.width = "0px";
+      offcanvasCurve.style.borderRadius = "0";
     }
     if (backdrop instanceof HTMLElement) backdrop.style.opacity = String(Number(open));
     offcanvas?.querySelectorAll(".offcanvas-navigation li, .offcanvas-socials li").forEach((item) => {
@@ -297,12 +297,12 @@ const moreWorkButton = thumbnail?.querySelector(".thumbnail-more");
 const hoverEnabled = window.matchMedia("(pointer: fine)");
 
 if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches) {
-  const modalX = gsap.quickTo(modal, "left", { duration: 0.18, ease: "power3.out" });
-  const modalY = gsap.quickTo(modal, "top", { duration: 0.18, ease: "power3.out" });
-  const cursorX = gsap.quickTo(cursor, "left", { duration: 0.1, ease: "power3.out" });
-  const cursorY = gsap.quickTo(cursor, "top", { duration: 0.1, ease: "power3.out" });
-  const labelX = gsap.quickTo(cursorLabel, "left", { duration: 0.1, ease: "power3.out" });
-  const labelY = gsap.quickTo(cursorLabel, "top", { duration: 0.1, ease: "power3.out" });
+  const modalX = gsap.quickTo(modal, "left", { duration: 0.8, ease: "power3.out" });
+  const modalY = gsap.quickTo(modal, "top", { duration: 0.8, ease: "power3.out" });
+  const cursorX = gsap.quickTo(cursor, "left", { duration: 0.5, ease: "power3.out" });
+  const cursorY = gsap.quickTo(cursor, "top", { duration: 0.5, ease: "power3.out" });
+  const labelX = gsap.quickTo(cursorLabel, "left", { duration: 0.45, ease: "power3.out" });
+  const labelY = gsap.quickTo(cursorLabel, "top", { duration: 0.45, ease: "power3.out" });
   let pointerPosition = null;
   let previewVisible = false;
   let previewIndex = -1;
