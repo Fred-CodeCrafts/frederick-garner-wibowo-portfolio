@@ -9,7 +9,9 @@ const words = phrase.split(" ");
       <h2 class="description-title" aria-label={phrase}>
         {words.map((word, index) => (
           <Fragment>
-            <span class="description-word" aria-hidden="true">{word}</span>
+              <span class="description-word-mask">
+                <span class="description-word" aria-hidden="true">{word}</span>
+              </span>
             {index < words.length - 1 ? " " : ""}
           </Fragment>
         ))}

@@ -85,6 +85,7 @@ function initButtonBall(canvas, button) {
   scene.add(sphere);
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x401512, 1.4));
+  scene.add(new THREE.AmbientLight(0xffffff, 1));
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
   keyLight.position.set(-2.5, 3.5, 4);

@@ -182,21 +182,40 @@ void toggleReveal;
 
 document.querySelectorAll(".magnetic").forEach((element) => {
   if (!(element instanceof HTMLElement)) return;
+  const label = element.matches(".magnetic-button")
+    ? element.querySelector(":scope > span:not(.sr-only)")
+    : null;
   const magneticOffset = { x: 0, y: 0 };
   const updateOffset = () => {
     element.style.translate = `${magneticOffset.x}px ${magneticOffset.y}px`;
   };
   const moveX = gsap.quickTo(magneticOffset, "x", { duration: 0.5, ease: "power3.out", onUpdate: updateOffset });
   const moveY = gsap.quickTo(magneticOffset, "y", { duration: 0.5, ease: "power3.out", onUpdate: updateOffset });
+  let labelX;
+  let labelY;
+  if (label instanceof HTMLElement) {
+    const labelOffset = { x: 0, y: 0 };
+    const updateLabelOffset = () => {
+      label.style.translate = `${labelOffset.x}px ${labelOffset.y}px`;
+    };
+    labelX = gsap.quickTo(labelOffset, "x", { duration: 0.3, ease: "power3.out", onUpdate: updateLabelOffset });
+    labelY = gsap.quickTo(labelOffset, "y", { duration: 0.3, ease: "power3.out", onUpdate: updateLabelOffset });
+  }
   element.addEventListener("pointermove", (event) => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
     const bounds = element.getBoundingClientRect();
-    moveX((event.clientX - (bounds.left + bounds.width / 2)) * 0.35);
-    moveY((event.clientY - (bounds.top + bounds.height / 2)) * 0.35);
+    const offsetX = event.clientX - (bounds.left + bounds.width / 2);
+    const offsetY = event.clientY - (bounds.top + bounds.height / 2);
+    moveX(offsetX * 0.35);
+    moveY(offsetY * 0.35);
+    labelX?.(offsetX * 0.18);
+    labelY?.(offsetY * 0.18);
   });
   element.addEventListener("pointerleave", () => {
     moveX(0);
     moveY(0);
+    labelX?.(0);
+    labelY?.(0);
   });
 });
 
@@ -212,13 +231,41 @@ if (!reduceMotion) {
 
   const heroTrack = document.querySelector(".hero-title-track");
   if (heroTrack) {
-    const heroMotion = { x: -20 };
-    gsap.to(heroMotion, {
-      x: -45,
-      duration: 40,
-      repeat: -1,
-      ease: "none",
-      onUpdate: () => gsap.set(heroTrack, { xPercent: heroMotion.x }),
+    const heroMotion = {
+      x: -20,
+      direction: 1,
+      velocity: 0,
+      smoothVelocity: 0,
+      lastScrollY: window.scrollY,
+      lastScrollTime: performance.now(),
+      lastScrollEvent: 0,
+    };
+    const updateHeroScrollVelocity = () => {
+      const now = performance.now();
+      const elapsed = Math.max((now - heroMotion.lastScrollTime) / 1000, 1 / 60);
+      heroMotion.velocity = (window.scrollY - heroMotion.lastScrollY) / elapsed;
+      heroMotion.lastScrollY = window.scrollY;
+      heroMotion.lastScrollTime = now;
+      heroMotion.lastScrollEvent = now;
+    };
+    window.addEventListener("scroll", updateHeroScrollVelocity, { passive: true });
+    gsap.ticker.add((_, deltaMs) => {
+      const delta = Math.min(deltaMs / 1000, 0.05);
+      const targetVelocity = performance.now() - heroMotion.lastScrollEvent < 80
+        ? heroMotion.velocity
+        : 0;
+      heroMotion.smoothVelocity += (targetVelocity - heroMotion.smoothVelocity)
+        * (1 - Math.exp(-delta / 0.18));
+      if (Math.abs(heroMotion.smoothVelocity) > 8) {
+        heroMotion.direction = Math.sign(heroMotion.smoothVelocity);
+      }
+      const velocityFactor = Math.min(Math.abs(heroMotion.smoothVelocity) / 200, 5);
+      heroMotion.x = gsap.utils.wrap(
+        -45,
+        -20,
+        heroMotion.x - heroMotion.direction * 2 * delta * (1 + velocityFactor),
+      );
+      gsap.set(heroTrack, { xPercent: heroMotion.x });
     });
   }
 
@@ -227,10 +274,9 @@ if (!reduceMotion) {
 
   gsap.from(".hero-caption", { y: 24, autoAlpha: 0, duration: 0.7, delay: 2.1, ease: "power3.out" });
   gsap.from(".description-word", {
-    yPercent: 80,
-    autoAlpha: 0,
-    duration: 0.75,
-    stagger: 0.025,
+    yPercent: 100,
+    duration: 0.5,
+    stagger: 0.01,
     ease: "power3.out",
     scrollTrigger: { trigger: ".description", start: "top 74%" },
   });
@@ -281,8 +327,10 @@ if (!reduceMotion) {
   });
   gsap.fromTo(".contact-cta-parallax", {
     x: -50,
+    y: 70,
   }, {
     x: 50,
+    y: -10,
     ease: "none",
     scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: true },
   });
