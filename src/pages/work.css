@@ -31,7 +31,6 @@
   font-size: 12px;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0);
   will-change: left, top, transform;
 }
 .work-list-note { margin: 20px 0 0; color: var(--muted-light); font: 12px var(--font-mono); }
