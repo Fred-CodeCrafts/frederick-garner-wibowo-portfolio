@@ -9,6 +9,7 @@ const {
 } = Astro.props;
 const pageName = getPageName(Astro.url.pathname);
 const initialPreloaderWord = pageName === "Home" ? siteContent.preloaderWords[0] : pageName;
+const openGraphImage = new URL(siteContent.metadata.openGraphImage, Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,7 +23,7 @@ const initialPreloaderWord = pageName === "Home" ? siteContent.preloaderWords[0]
     <meta name="author" content={siteContent.metadata.author} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={siteContent.metadata.openGraphImage} />
+    <meta property="og:image" content={openGraphImage} />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <title>{title}</title>
     <script is:inline>
