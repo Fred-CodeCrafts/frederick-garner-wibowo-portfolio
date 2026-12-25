@@ -24,6 +24,9 @@ const initialPreloaderWord = pageName === "Home" ? preloaderWords[0] : pageName;
     <meta property="og:image" content="/screenshot.webp" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    {Astro.url.pathname === "/" && (
+      <link rel="preload" as="image" href="/images/dennis-hero-full.webp" fetchpriority="high" />
+    )}
     <script is:inline>
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       window.scrollTo({ top: 0, behavior: "instant" });

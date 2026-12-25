@@ -809,11 +809,12 @@ html.is-transitioning-out .preloader-curve { display: none; }
   .case-next { padding-bottom: 80px; }
   .case-next > a { font-size: clamp(42px, 12vw, 68px); }
   .offcanvas-toggle { top: 14px; right: 14px; }
-  .offcanvas-toggle button { width: 76px; height: 76px; }
-  .offcanvas-panel { width: calc(100% - clamp(96px, 30vw, 160px)); padding: 78px clamp(16px, 5vw, 24px) 28px; }
-  .offcanvas-navigation { margin-top: 20px; }
-  .offcanvas-navigation li a { font-size: clamp(40px, 12vw, 48px); }
-  .offcanvas-socials { flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; }
+  .offcanvas-toggle button { width: 64px; height: 64px; }
+  .offcanvas-panel { width: calc(100% - clamp(112px, 34vw, 168px)); padding: 68px clamp(16px, 5vw, 24px) 24px; }
+  .offcanvas-navigation { margin-top: 16px; }
+  .offcanvas-navigation li { margin-block: 16px; }
+  .offcanvas-navigation li a { font-size: clamp(36px, 10vw, 44px); }
+  .offcanvas-socials { flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; margin-top: 24px; }
   .in-progress-title { font-size: max(5em, 18vw); }
   .not-found h1 { font-size: max(5em, 16vw); }
 }

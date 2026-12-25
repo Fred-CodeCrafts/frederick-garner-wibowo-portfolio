@@ -123,6 +123,7 @@ function animatePreloader() {
       document.documentElement.classList.remove("is-transitioning-out");
       ScrollTrigger.refresh();
       lenis?.start();
+      window.dispatchEvent(new Event("site:preloader-complete"));
     },
   });
 
@@ -669,11 +670,29 @@ if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches
 }
 
 window.addEventListener("load", () => {
-  if (document.documentElement.classList.contains("is-preloading")) return;
-  ScrollTrigger.refresh();
-});
-if (document.querySelector(".button-ball-canvas")) {
-  import("./button-balls.js")
-    .then(({ initButtonBalls }) => initButtonBalls())
-    .catch((error) => console.error("Unable to load the 3D button spheres.", error));
-}
+  if (!document.documentElement.classList.contains("is-preloading")) {
+    ScrollTrigger.refresh();
+  }
+
+  if (!document.querySelector(".button-ball-canvas")) return;
+
+  const initializeButtonBalls = () => {
+    const loadButtonBalls = () => {
+      import("./button-balls.js")
+        .then(({ initButtonBalls }) => initButtonBalls())
+        .catch((error) => console.error("Unable to load the 3D button spheres.", error));
+    };
+
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(loadButtonBalls, { timeout: 2000 });
+    } else {
+      window.setTimeout(loadButtonBalls, 500);
+    }
+  };
+
+  if (document.documentElement.classList.contains("is-preloading")) {
+    window.addEventListener("site:preloader-complete", initializeButtonBalls, { once: true });
+  } else {
+    initializeButtonBalls();
+  }
+}, { once: true });
