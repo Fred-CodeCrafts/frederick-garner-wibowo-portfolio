@@ -1,18 +1,18 @@
 {
   "seo": {
-    "title": "About | Dennis Snellenberg",
-    "description": "Meet the independent designer and developer behind Code by Dennis."
+    "title": "About | Frederick Garner Wibowo",
+    "description": "Meet Frederick Garner Wibowo—a technical consultant and DevSecOps engineer turning complex processes into clear, reliable systems."
   },
   "intro": {
-    "kicker": "Independent designer & developer",
-    "titleFirstLine": "Digital experiences",
-    "titleSecondLine": "with",
-    "titleHighlight": "character.",
-    "portraitLabel": "Portrait of Dennis Snellenberg",
-    "portraitAlt": "Dennis Snellenberg",
+    "kicker": "Technical consultant & DevOps engineer",
+    "titleFirstLine": "Complex processes",
+    "titleSecondLine": "made",
+    "titleHighlight": "simple.",
+    "portraitLabel": "Portrait of Frederick Garner Wibowo",
+    "portraitAlt": "Frederick Garner Wibowo",
     "copyKicker": "A little about me",
     "copyNumber": "01 / 03",
-    "lead": "I’m Dennis, an independent creative developer partnering with ambitious people to make digital work that feels considered, useful, and distinctly their own.",
+    "lead": "I’m Frederick, a technical consultant working where architecture, security, and clear communication meet—helping teams align on what matters and ship with confidence.",
     "workLink": "Explore selected work"
   },
   "services": {
@@ -22,24 +22,24 @@
     "titleSecondLine": "to final detail.",
     "items": [
       {
-        "title": "Digital direction",
-        "description": "Finding a clear point of view, then shaping it into a digital experience with purpose."
+        "title": "Technical & security consulting",
+        "description": "Auditing system risks, threat modeling, and translating architectural or compliance goals into plain-language roadmaps."
       },
       {
-        "title": "Design & interaction",
-        "description": "Building expressive, intuitive interfaces where every transition has a reason to be there."
+        "title": "DevSecOps & cloud infrastructure",
+        "description": "Hardening environments, automating CI/CD pipelines, and building security telemetry directly into everyday delivery."
       },
       {
-        "title": "Creative development",
-        "description": "Turning ambitious visual ideas into responsive, reliable websites that feel great to use."
+        "title": "Enterprise systems",
+        "description": "Turning fragmented operational workflows into shared, reusable platforms—from workflow engines to automated data pipelines."
       }
     ]
   },
   "approach": {
     "kicker": "The approach",
     "number": "03 / 03",
-    "lead": "Good digital work should be",
-    "highlight": "clear in purpose",
-    "ending": ", generous in detail, and a little unexpected."
+    "lead": "Good software should be",
+    "highlight": "clear in architecture",
+    "ending": ", solid in execution, and explainable by design."
   }
 }

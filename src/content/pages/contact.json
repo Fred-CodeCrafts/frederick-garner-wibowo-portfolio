@@ -1,12 +1,12 @@
 {
   "seo": {
-    "title": "Contact | Dennis Snellenberg",
-    "description": "Share a little about your next digital project and start a conversation."
+    "title": "Contact | Frederick Garner Wibowo",
+    "description": "Share what you’re working through—from enterprise systems to security advisory—and start a conversation."
   },
-  "headingKicker": "Have a good one in mind?",
-  "titleFirstLine": "Let’s make",
-  "titleSecondLine": "it happen.",
-  "lead": "Tell me what you’re working on. A few details are enough to get the conversation started.",
+  "headingKicker": "Got a complex process to untangle?",
+  "titleFirstLine": "Let’s solve",
+  "titleSecondLine": "it together.",
+  "lead": "Tell me what you’re building, hardening, or trying to align your team around. A few lines are enough to get started.",
   "formAriaLabel": "Project enquiry",
   "fields": {
     "name": {
@@ -24,7 +24,7 @@
     },
     "message": {
       "label": "A little about the project",
-      "placeholder": "What would you like to make?"
+      "placeholder": "What process or system are we clarifying or building together?"
     }
   },
   "submitLabel": "Prepare enquiry",

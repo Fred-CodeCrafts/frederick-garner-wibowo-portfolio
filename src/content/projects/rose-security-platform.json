@@ -1,0 +1,15 @@
+{
+  "order": 3,
+  "slug": "rose-security-platform",
+  "href": "/work/rose-security-platform",
+  "title": "ROSe Security Platform",
+  "location": "Jakarta, Indonesia",
+  "year": "2026",
+  "services": [
+    "AI & Security",
+    "Enterprise Systems"
+  ],
+  "liveUrl": "https://github.com/Fred-CodeCrafts/ROSe-read-only-security",
+  "summary": "A read-only AI security platform combining Semgrep SAST, Wazuh SIEM telemetry, and AWS Bedrock/Athena pipelines—cutting cloud query costs by 85%.",
+  "approach": "Strictly read-only inspection across code, IaC, and logs pairs LLM reasoning with deterministic static analysis so teams uncover threats safely."
+}

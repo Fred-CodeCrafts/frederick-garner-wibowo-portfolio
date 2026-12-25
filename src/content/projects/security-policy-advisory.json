@@ -1,0 +1,15 @@
+{
+  "order": 6,
+  "slug": "security-policy-advisory",
+  "href": "/work/security-policy-advisory",
+  "title": "Security & Policy Advisory",
+  "location": "Jakarta, Indonesia",
+  "year": "2025",
+  "services": [
+    "AI & Security",
+    "Enterprise Systems"
+  ],
+  "liveUrl": "https://www.linkedin.com/in/heyfrederickgw/",
+  "summary": "Technical threat modeling and regulatory analyses covering the 91M Tokopedia breach via MITRE ATT&CK, Indonesia’s PDP Law, and OWASP browser audits.",
+  "approach": "Translating packet-level attack simulations and RBAC/ABAC forensics into concrete Zero Trust and least-privilege controls."
+}

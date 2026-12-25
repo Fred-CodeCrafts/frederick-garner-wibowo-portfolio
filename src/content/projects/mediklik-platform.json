@@ -1,0 +1,15 @@
+{
+  "order": 2,
+  "slug": "mediklik-platform",
+  "href": "/work/mediklik-platform",
+  "title": "Mediklik Platform",
+  "location": "Jakarta, Indonesia",
+  "year": "2026",
+  "services": [
+    "Enterprise Systems",
+    "AI & Security"
+  ],
+  "liveUrl": "https://github.com/Fred-CodeCrafts",
+  "summary": "A multi-service healthcare platform uniting a Go backend, Python algorithmic services, and a Next.js frontend under clean container orchestration.",
+  "approach": "Root Docker composition and an automated TypeScript test suite keep service boundaries predictable and production-ready."
+}

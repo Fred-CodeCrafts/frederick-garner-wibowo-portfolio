@@ -1,0 +1,15 @@
+{
+  "order": 1,
+  "slug": "fleetflow",
+  "href": "/work/fleetflow",
+  "title": "FleetFlow",
+  "location": "Jakarta, Indonesia",
+  "year": "2026",
+  "services": [
+    "Enterprise Systems",
+    "AI & Security"
+  ],
+  "liveUrl": "https://github.com/Fred-CodeCrafts/fleetflow",
+  "summary": "An open-source fleet navigation platform with dynamic edge weights, Postgres persistence, and a real-time Server-Sent Events dashboard.",
+  "approach": "A deterministic simulator benchmarks live re-weighted routes side by side against a static baseline to prove routing certainty before rollout."
+}

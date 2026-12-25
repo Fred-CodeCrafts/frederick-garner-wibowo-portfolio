@@ -1,0 +1,15 @@
+{
+  "order": 7,
+  "slug": "on-prem-server-architecture",
+  "href": "/work/on-prem-server-architecture",
+  "title": "On-Premise Server Architecture",
+  "location": "Jakarta, Indonesia",
+  "year": "2025",
+  "services": [
+    "AI & Security",
+    "Enterprise Systems"
+  ],
+  "liveUrl": "https://github.com/Fred-CodeCrafts",
+  "summary": "Designed and documented a production-ready Ubuntu Linux server architecture for hosting internal enterprise applications.",
+  "approach": "Configured Nginx reverse proxying, isolated Docker Compose stacks, MySQL persistence, and Bash automation for predictable operations."
+}

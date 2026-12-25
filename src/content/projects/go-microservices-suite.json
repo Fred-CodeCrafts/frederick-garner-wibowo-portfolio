@@ -1,0 +1,15 @@
+{
+  "order": 8,
+  "slug": "go-microservices-suite",
+  "href": "/work/go-microservices-suite",
+  "title": "Go Auth & Pub/Sub Services",
+  "location": "Jakarta, Indonesia",
+  "year": "2025",
+  "services": [
+    "Enterprise Systems",
+    "AI & Security"
+  ],
+  "liveUrl": "https://github.com/Fred-CodeCrafts",
+  "summary": "A suite of decoupled Go backend services handling token-based authentication, real-time pub/sub notifications, and dynamic PDF generation.",
+  "approach": "Clean service contracts and stateless token verification keep latency low and make downstream integrations straightforward."
+}

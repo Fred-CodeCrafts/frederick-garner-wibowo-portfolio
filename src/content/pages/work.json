@@ -1,18 +1,18 @@
 {
   "seo": {
-    "title": "Selected Work | Dennis Snellenberg",
-    "description": "A selection of digital projects in design, interaction, and development."
+    "title": "Selected Work | Frederick Garner Wibowo",
+    "description": "Selected engineering, enterprise systems, and AI & security projects."
   },
-  "headingKicker": "Selected digital work",
+  "headingKicker": "Selected systems & advisory",
   "titleFirstLine": "Selected",
   "titleSecondLine": "work.",
-  "lead": "A small collection of collaborations, made with care from first sketch to final interaction.",
+  "lead": "A curated archive of enterprise platforms, security tools, and distributed systems—ordered from most recent.",
   "filter": {
     "ariaLabel": "Filter work by discipline",
     "browseLabel": "Browse by",
     "all": "All",
-    "design": "Design",
-    "development": "Development"
+    "design": "AI & Security",
+    "development": "Enterprise Systems"
   },
   "projectsAriaLabel": "Selected projects",
   "projectCountPrefix": "Showing",

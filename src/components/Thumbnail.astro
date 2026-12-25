@@ -1,8 +1,9 @@
 ---
+import "./Thumbnail.css";
 import { pages, projects } from "../content/index.js";
-import { imageUrl } from "../utils/media.js";
 
 const { recentWork } = pages.home;
+const featuredProjects = projects.slice(0, 4);
 ---
 
 <section class="thumbnail container" aria-labelledby="recent-work-title">
@@ -10,9 +11,9 @@ const { recentWork } = pages.home;
     <h2 id="recent-work-title">{recentWork.title}</h2>
   </div>
   <ul class="thumbnail-list">
-    {projects.map((item, index) => (
+    {featuredProjects.map((item, index) => (
       <li class="thumbnail-item" data-thumbnail-index={index}>
-        <a href={item.href}>
+        <a href={item.href} data-page-name={item.title}>
           <span class="thumbnail-title">{item.title}</span>
           <span class="thumbnail-category">{item.services.join(" & ")}</span>
         </a>
@@ -21,16 +22,28 @@ const { recentWork } = pages.home;
   </ul>
   <div class="thumbnail-modal" aria-hidden="true">
     <div class="thumbnail-stack">
-      {projects.map((item) => (
+      {featuredProjects.map((item, index) => (
         <div class="thumbnail-frame">
-          <img src={imageUrl(item.image, 640, 640)} alt={item.thumbnailAlt} loading="lazy" />
+          {item.image ? (
+            <img src={item.image} alt={item.thumbnailAlt ?? ""} loading="lazy" />
+          ) : (
+            <div class="thumbnail-frame-placeholder">
+              <span class="thumbnail-frame-label mono">PROJECT 0{index + 1}</span>
+              <strong>{item.title}</strong>
+              <span>{item.services.join(" & ")}</span>
+            </div>
+          )}
         </div>
       ))}
     </div>
   </div>
   <div class="thumbnail-cursor" aria-hidden="true"></div>
   <div class="thumbnail-cursor-label" aria-hidden="true">{recentWork.previewLabel}</div>
-  <a class="thumbnail-more magnetic-button magnetic" href="/work">
+  <a class="thumbnail-more magnetic-button magnetic" href="/work" data-page-name="Work">
     <span>{recentWork.moreLabel}<sup>{projects.length}</sup></span>
   </a>
 </section>
+
+<script>
+  import "./Thumbnail.js";
+</script>

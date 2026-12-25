@@ -1,19 +1,19 @@
 {
   "seo": {
-    "title": "Home | Dennis Snellenberg",
-    "description": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis"
+    "title": "Home | Frederick Garner Wibowo",
+    "description": "Building software that holds up under pressure. Technical consulting, DevSecOps infrastructure, and enterprise systems. Located in Jakarta, Indonesia. © Code by Frederick"
   },
   "hero": {
-    "title": "Dennis Snellenberg",
+    "title": "Frederick G.W",
     "titleSpacer": "—",
     "captionLines": [
-      "Freelance",
-      "Designer & Developer"
+      "Technical Consultant",
+      "& DevSecOps Engineer"
     ]
   },
   "intro": {
-    "phrase": "Helping brands to stand out in the digital era. Together we will set the new status quo. No nonsense, always on the cutting edge.",
-    "aside": "The combination of my passion for design, code & interaction positions me in a unique place in the web design world.",
+    "phrase": "Building software that holds up under pressure. Helping teams turn complex ideas into clean, reliable systems—and complexity into clear decisions.",
+    "aside": "Looking at infrastructure, security, and code from a bird’s-eye perspective. Certainty in production.",
     "button": "About me"
   },
   "recentWork": {

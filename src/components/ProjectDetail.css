@@ -1,0 +1,72 @@
+.case-heading { padding-top: clamp(160px, 22vh, 240px); }
+.case-topline { display: flex; align-items: center; justify-content: space-between; }
+.case-title { margin-top: clamp(48px, 7vw, 90px); font-size: clamp(4.25rem, 12.5vw, 12rem); }
+.case-title-period { color: var(--red); }
+.case-summary { max-width: 580px; margin: 42px 0 0 auto; font-size: clamp(19px, 2.5vw, 30px); line-height: 1.35; letter-spacing: -.035em; }
+.case-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(72px, 10vw, 130px); }
+.case-meta-item { padding-top: 15px; border-top: 1px solid var(--hair-light); }
+.case-meta-item > span { color: var(--muted-light); font-size: 12px; text-transform: uppercase; }
+.case-meta-item p { margin: 28px 0 0; font-size: clamp(17px, 2vw, 24px); letter-spacing: -.04em; }
+.case-visual { position: relative; margin-top: clamp(72px, 10vw, 130px); }
+.case-image-frame { position: relative; overflow: hidden; aspect-ratio: 1.6; background: #e9e7e0; }
+.case-image-frame > img { width: 100%; height: 100%; object-fit: cover; }
+.case-image-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 72px);
+  background: linear-gradient(135deg, var(--hero-surface), var(--carbon));
+  color: var(--paper);
+}
+.case-image-placeholder::after {
+  position: absolute;
+  top: 8%;
+  right: 5%;
+  width: min(42vw, 480px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(244 242 236 / 22%);
+  border-radius: 50%;
+  content: "";
+}
+.case-image-placeholder-label { position: relative; z-index: 1; color: var(--muted-dark); font-size: 11px; }
+.case-image-placeholder-title {
+  position: relative;
+  z-index: 1;
+  max-width: 10ch;
+  font-size: clamp(40px, 9vw, 112px);
+  line-height: .92;
+  letter-spacing: -.07em;
+}
+.case-live-link { position: absolute; right: 10%; bottom: -64px; width: clamp(132px, 17vw, 205px); height: clamp(132px, 17vw, 205px); border-radius: 50%; background: var(--blue); color: var(--paper); }
+.case-live-link::before, .case-live-link::after { background: var(--carbon); }
+.case-live-link i { margin-left: 7px; font-style: normal; }
+.case-story { display: grid; grid-template-columns: minmax(180px, .55fr) 1.45fr; gap: 40px; padding-top: clamp(140px, 20vw, 250px); padding-bottom: clamp(100px, 14vw, 180px); }
+.case-story h2 { margin: 0; font-size: clamp(38px, 6vw, 78px); font-weight: 400; line-height: .98; letter-spacing: -.065em; }
+.case-story h2 span { color: var(--red); }
+.case-story > div > p { max-width: 580px; margin: 30px 0 0; color: var(--muted-light); font-size: clamp(17px, 2vw, 21px); line-height: 1.55; }
+.case-next { padding-top: 26px; padding-bottom: clamp(80px, 12vw, 140px); border-top: 1px solid var(--hair-light); }
+.case-next > a { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; font-size: clamp(42px, 9vw, 112px); line-height: 1; letter-spacing: -.07em; }
+.case-next > a span { transition: color .25s ease, translate .3s var(--ease); }
+.case-next > a:hover span { color: var(--red); translate: 8px 0; }
+.case-next > a i { color: var(--red); font-size: .38em; font-style: normal; transition: transform .3s var(--ease); }
+.case-next > a:hover i { transform: translate(6px, -6px); }
+@media (max-width: 640px) {
+  .case-heading { padding-top: 150px; }
+  .case-topline { align-items: flex-start; gap: 20px; }
+  .case-topline .text-link { gap: 8px; font-size: 12px; white-space: nowrap; }
+  .case-title { margin-top: 58px; font-size: clamp(3.4rem, 12vw, 5.7rem); }
+  .case-summary { margin-top: 30px; font-size: 20px; }
+  .case-meta { grid-template-columns: 1fr; gap: 20px; margin-top: 64px; }
+  .case-meta-item p { margin-top: 14px; }
+  .case-visual { margin-top: 64px; }
+  .case-image-frame { aspect-ratio: .92; }
+  .case-live-link { right: 8px; bottom: -44px; width: 120px; height: 120px; font-size: 13px; }
+  .case-story { grid-template-columns: 1fr; gap: 26px; padding-top: 120px; padding-bottom: 84px; }
+  .case-story h2 { font-size: 48px; }
+  .case-next { padding-bottom: 80px; }
+  .case-next > a { font-size: clamp(42px, 12vw, 68px); }
+}

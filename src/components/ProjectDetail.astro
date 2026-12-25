@@ -1,9 +1,9 @@
 ---
+import "./ProjectDetail.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "./Navbar.astro";
 import Contact from "./Contact.astro";
 import { siteContent } from "../content/index.js";
-import { imageUrl } from "../utils/media.js";
 
 const { project, nextProject, index, total } = Astro.props;
 const labels = siteContent.projectDetail;
@@ -18,7 +18,7 @@ const labels = siteContent.projectDetail;
     <header class="case-heading page-gutter">
       <div class="case-topline">
         <p class="page-kicker" data-page-kicker>{labels.selectedLabel} <span>0{index + 1} / 0{total}</span></p>
-        <a class="text-link magnetic" href="/work"><span>{labels.allProjects}</span><i aria-hidden="true">↗</i></a>
+        <a class="text-link magnetic" href="/work" data-page-name="Work"><span>{labels.allProjects}</span><i aria-hidden="true">↗</i></a>
       </div>
       <h1 class="interior-title case-title" data-page-title>{project.title}<span class="case-title-period">.</span></h1>
       <p class="case-summary">{project.summary}</p>
@@ -38,14 +38,21 @@ const labels = siteContent.projectDetail;
       </div>
     </header>
 
-    <section class="case-visual page-gutter" aria-label={`${project.title} ${labels.imageSectionLabel}`}>
+    <section class="case-visual page-gutter" aria-label={`${project.title} preview`}>
       <div class="case-image-frame">
-        <img
-          src={imageUrl(project.image, 1920, 1200)}
-          alt={project.imageAlt}
-          loading="eager"
-          data-case-image
-        />
+        {project.image ? (
+          <img src={project.image} alt={project.imageAlt ?? ""} loading="eager" data-case-image />
+        ) : (
+          <div
+            class="case-image-placeholder"
+            role="img"
+            aria-label={`Project visual placeholder for ${project.title}`}
+            data-case-image
+          >
+            <span class="case-image-placeholder-label mono">PROJECT VISUAL</span>
+            <span class="case-image-placeholder-title">{project.title}</span>
+          </div>
+        )}
       </div>
       <a class="case-live-link magnetic-button magnetic" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
         <span>{labels.visitLiveSite} <i aria-hidden="true">↗</i></span>
@@ -62,7 +69,7 @@ const labels = siteContent.projectDetail;
 
     <nav class="case-next page-gutter" aria-label={labels.navigationLabel}>
       <p class="page-kicker">{labels.nextProject}</p>
-      <a href={nextProject.href}>
+      <a href={nextProject.href} data-page-name={nextProject.title}>
         <span>{nextProject.title}</span>
         <i aria-hidden="true">↗</i>
       </a>
@@ -70,3 +77,7 @@ const labels = siteContent.projectDetail;
   </main>
   <Contact />
 </SiteLayout>
+
+<script>
+  import "./ProjectDetail.js";
+</script>
