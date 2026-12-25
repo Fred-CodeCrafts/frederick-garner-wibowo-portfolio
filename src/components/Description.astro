@@ -1,4 +1,5 @@
 ---
+import "./Description.css";
 import { pages } from "../content/index.js";
 
 const { phrase, aside, button } = pages.home.intro;
@@ -23,10 +24,14 @@ const words = phrase.split(" ");
       <p>{aside}</p>
     </div>
     <div class="description-action">
-      <a class="magnetic-button magnetic" href="/about">
+      <a class="magnetic-button magnetic" href="/about" data-page-name="About">
         <canvas class="button-ball-canvas" aria-hidden="true"></canvas>
         <span>{button}</span>
       </a>
     </div>
   </div>
 </article>
+
+<script>
+  import "./Description.js";
+</script>

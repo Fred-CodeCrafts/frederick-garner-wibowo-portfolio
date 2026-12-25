@@ -1,4 +1,5 @@
 ---
+import "./Navbar.css";
 import { siteContent } from "../content/index.js";
 const { theme = "dark" } = Astro.props;
 const navLinks = siteContent.navigation.slice(1);
@@ -9,7 +10,7 @@ const brandStates = [
 ---
 
 <nav class:list={["navbar", `navbar-${theme}`]} aria-label={siteContent.menu.navigationLabel}>
-  <a class="navbar-brand" href="/" aria-label={siteContent.brand.ariaLabel}>
+  <a class="navbar-brand" href="/" aria-label={siteContent.brand.ariaLabel} data-page-name="Home">
     <span class="brand-name" aria-hidden="true">
       {brandStates.map((state) => (
         <span class:list={["brand-state", state.className]}>
@@ -25,7 +26,7 @@ const brandStates = [
   <ul class="navbar-links">
     {navLinks.map((item) => (
       <li>
-        <a class="magnetic" href={item.href}>
+        <a class="magnetic" href={item.href} data-page-name={item.title[0].toUpperCase() + item.title.slice(1)}>
           <span>{item.title}</span><i aria-hidden="true">•</i>
         </a>
       </li>

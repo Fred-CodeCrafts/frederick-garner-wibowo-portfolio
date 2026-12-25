@@ -1,4 +1,5 @@
 ---
+import "./Contact.css";
 import { siteContent } from "../content/index.js";
 
 const { contact, footer } = siteContent;
@@ -31,7 +32,7 @@ const { contact, footer } = siteContent;
         <span class="contact-rule"></span>
         <div class="contact-cta-anchor">
           <div class="contact-cta-parallax">
-            <a class="contact-cta magnetic-button magnetic" href="/contact">
+            <a class="contact-cta magnetic-button magnetic" href="/contact" data-page-name="Contact">
               <canvas class="button-ball-canvas" aria-hidden="true"></canvas>
               <span>{footer.cta}</span>
             </a>
@@ -67,3 +68,7 @@ const { contact, footer } = siteContent;
     </div>
   </div>
 </footer>
+
+<script>
+  import "./ContactSection.js";
+</script>

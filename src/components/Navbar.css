@@ -1,0 +1,46 @@
+.navbar {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px clamp(20px, 3vw, 48px);
+  color: var(--paper);
+}
+.navbar-light { color: var(--carbon); }
+.navbar-brand { display: flex; align-items: center; height: 28px; }
+.brand-name { display: grid; overflow: hidden; font-size: 14px; line-height: 24px; white-space: nowrap; }
+.brand-state { grid-area: 1 / 1; display: inline-flex; transition: transform .25s var(--ease), opacity .2s ease; }
+.brand-letter { display: inline-block; }
+.brand-full { transform: translateX(100%); opacity: 0; }
+.navbar-brand:is(:hover, :focus-visible) .brand-default { transform: translateX(-100%); opacity: 0; }
+.navbar-brand:is(:hover, :focus-visible) .brand-full { transform: translateX(0); opacity: 1; }
+.navbar-brand:is(:hover, :focus-visible) .brand-full .brand-letter {
+  animation: brand-letter-hop .4s var(--ease) both;
+  animation-delay: calc(250ms + var(--letter-index) * 12ms);
+}
+@keyframes brand-letter-hop {
+  40% { transform: translateY(-4px); }
+}
+.navbar-links { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.navbar-links a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  text-transform: capitalize;
+}
+.navbar-links a i { color: var(--red); font-size: 24px; font-style: normal; transform: scale(0); transition: transform .2s ease; }
+.navbar-links a:hover i, .navbar-links a:focus-visible i { transform: scale(1); }
+.navbar .magnetic-button { padding: 0; background: transparent; color: inherit; }
+@media (max-width: 1023px) {
+  .navbar-links { display: none; }
+}
+@media (max-width: 640px) {
+  .navbar { padding: 22px 20px; }
+  .brand-name { font-size: 13px; }
+}

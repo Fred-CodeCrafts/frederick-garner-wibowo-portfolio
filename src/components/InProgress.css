@@ -1,0 +1,8 @@
+.in-progress { height: 100vh; min-height: 540px; display: flex; align-items: center; overflow: hidden; }
+.in-progress-title { margin: 0; overflow: hidden; font-size: max(10em, 18vw); font-weight: 400; line-height: .9; white-space: nowrap; }
+.in-progress-track { display: flex; width: max-content; }
+.in-progress-track > span { display: inline-flex; padding-right: .25em; }
+.in-progress-track i { padding-left: .25em; color: var(--red); font-style: normal; }
+@media (max-width: 640px) {
+  .in-progress-title { font-size: max(5em, 18vw); }
+}

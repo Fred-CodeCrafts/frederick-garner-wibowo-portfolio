@@ -1,4 +1,5 @@
 ---
+import "./work.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Contact from "../components/Contact.astro";
@@ -23,8 +24,8 @@ const { seo, filter, ...content } = pages.work;
         <span class="page-kicker">{filter.browseLabel}</span>
         <div class="work-filters">
           <button type="button" data-work-filter="all" aria-pressed="true">{filter.all} <i>{projects.length}</i></button>
-          <button type="button" data-work-filter="design" aria-pressed="false">{filter.design}</button>
-          <button type="button" data-work-filter="development" aria-pressed="false">{filter.development}</button>
+          <button type="button" data-work-filter="ai-security" aria-pressed="false">{filter.design}</button>
+          <button type="button" data-work-filter="enterprise-systems" aria-pressed="false">{filter.development}</button>
         </div>
       </div>
     </header>
@@ -35,9 +36,9 @@ const { seo, filter, ...content } = pages.work;
           <li
             class="work-list-item"
             data-work-item
-            data-work-category={project.services.join(" ").toLowerCase()}
+            data-work-category={project.services.map((service) => service.toLowerCase().replace(/[^a-z0-9]+/g, "-")).join(" ")}
           >
-            <a href={project.href} class="work-list-link">
+            <a href={project.href} class="work-list-link" data-page-name={project.title}>
               <span class="work-list-number">0{index + 1}</span>
               <span class="work-list-name">{project.title}</span>
               <span class="work-list-services">{project.services.join(" & ")}</span>
@@ -53,3 +54,7 @@ const { seo, filter, ...content } = pages.work;
   </main>
   <Contact />
 </SiteLayout>
+
+<script>
+  import "../scripts/pages/work.js";
+</script>

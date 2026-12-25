@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "./SiteLayout.css";
 import { getPageName, siteContent } from "../content/index.js";
 
 const {
@@ -23,9 +24,6 @@ const initialPreloaderWord = pageName === "Home" ? siteContent.preloaderWords[0]
     <meta property="og:description" content={description} />
     <meta property="og:image" content={siteContent.metadata.openGraphImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {Astro.url.pathname === "/" && (
-      <link rel="preload" as="image" href="/images/dennis-hero-full.webp" fetchpriority="high" />
-    )}
     <title>{title}</title>
     <script is:inline>
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -33,9 +31,6 @@ const initialPreloaderWord = pageName === "Home" ? siteContent.preloaderWords[0]
     </script>
   </head>
   <body>
-    <div class="scroll-progress" aria-hidden="true">
-      <span class="scroll-progress-fill"></span>
-    </div>
     <div class="preloader" aria-hidden="true">
       <div class="preloader-panel">
         <div class="preloader-top-curve"></div>
@@ -80,7 +75,9 @@ const initialPreloaderWord = pageName === "Home" ? siteContent.preloaderWords[0]
     </div>
 
     <script>
-      import "../scripts/site.js";
+      import "../scripts/shared/page-transitions.js";
+      import "../scripts/shared/offcanvas.js";
+      import "../scripts/shared/magnetic.js";
     </script>
   </body>
 </html>

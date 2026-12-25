@@ -1,4 +1,5 @@
 ---
+import "./Header.css";
 import { pages } from "../content/index.js";
 
 const { hero } = pages.home;
@@ -6,15 +7,7 @@ const titleCopies = Array.from({ length: 4 });
 ---
 
 <header class="hero">
-  <img
-    class="hero-image"
-    src="/images/dennis-hero-full.webp"
-    alt="Dennis Snellenberg"
-    width="1242"
-    height="1300"
-    loading="eager"
-    fetchpriority="high"
-  />
+  <canvas class="hero-model-canvas" aria-hidden="true"></canvas>
   <div class="hero-content">
     <div class="hero-title-mask">
       <h1 class="hero-title">
@@ -33,3 +26,10 @@ const titleCopies = Array.from({ length: 4 });
     </div>
   </div>
 </header>
+
+<script>
+  import { initHeroModel } from "../scripts/3d/hero-model.js";
+  import "./Header.js";
+
+  initHeroModel();
+</script>

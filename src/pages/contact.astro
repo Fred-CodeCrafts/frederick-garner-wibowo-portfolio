@@ -1,4 +1,5 @@
 ---
+import "./contact.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import { pages, siteContent } from "../content/index.js";
@@ -57,3 +58,7 @@ const { seo, fields, ...content } = pages.contact;
     </section>
   </main>
 </SiteLayout>
+
+<script>
+  import "../scripts/pages/contact-page.js";
+</script>

@@ -1,4 +1,5 @@
 ---
+import "./about.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Contact from "../components/Contact.astro";
@@ -25,7 +26,7 @@ const { seo, intro, services, approach } = pages.about;
         <div class="about-intro-copy">
           <p class="page-kicker">{intro.copyKicker} <span>{intro.copyNumber}</span></p>
           <p class="about-lead">{intro.lead}</p>
-          <a class="text-link magnetic" href="/work"><span>{intro.workLink}</span><i aria-hidden="true">↗</i></a>
+          <a class="text-link magnetic" href="/work" data-page-name="Work"><span>{intro.workLink}</span><i aria-hidden="true">↗</i></a>
         </div>
       </div>
     </section>
@@ -56,3 +57,7 @@ const { seo, intro, services, approach } = pages.about;
   </main>
   <Contact />
 </SiteLayout>
+
+<script>
+  import "../scripts/pages/about.js";
+</script>

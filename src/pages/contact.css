@@ -1,0 +1,49 @@
+.contact-page { background: var(--carbon); color: var(--paper); }
+.contact-page .page-kicker { color: var(--muted-dark); }
+.contact-page-heading { padding-top: clamp(160px, 22vh, 240px); }
+.contact-page-heading .interior-title { max-width: 980px; }
+.contact-page-lead { max-width: 430px; margin: 48px 0 0 auto; font-size: clamp(18px, 2vw, 24px); line-height: 1.4; }
+.contact-form-section { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, .55fr); gap: clamp(48px, 10vw, 150px); padding-top: clamp(80px, 11vw, 140px); padding-bottom: clamp(120px, 15vw, 200px); }
+.contact-fields { border-top: 1px solid var(--hair-light); }
+.contact-field { display: block; padding: 26px 0 30px; border-bottom: 1px solid var(--hair-light); }
+.contact-field > span { display: flex; align-items: center; gap: 16px; color: var(--muted-light); font-size: 14px; }
+.contact-field > span i { color: var(--muted-dark); font: 12px var(--font-mono); }
+.contact-field small { color: var(--muted-dark); font-size: 12px; }
+.contact-field input, .contact-field textarea { width: 100%; margin-top: 18px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--carbon); font-size: clamp(22px, 3vw, 36px); letter-spacing: -.045em; resize: vertical; }
+.contact-field input::placeholder, .contact-field textarea::placeholder { color: #a7a49c; opacity: 1; }
+.contact-field:focus-within { border-color: var(--carbon); }
+.contact-field-message textarea { min-height: 105px; }
+.contact-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; }
+.contact-submit-row .magnetic-button { border-color: var(--carbon); background: transparent; color: var(--carbon); }
+.contact-submit-row .magnetic-button::before, .contact-submit-row .magnetic-button::after { background: var(--red); }
+.contact-submit-row .magnetic-button:hover, .contact-submit-row .magnetic-button:focus-visible { color: var(--paper); }
+.form-status { max-width: 300px; margin: 0; color: var(--muted-light); font-size: 13px; line-height: 1.5; }
+.contact-direct { padding-top: 4px; }
+.contact-email-link { display: inline-block; margin-top: 18px; font-size: clamp(16px, 1.7vw, 22px); }
+.contact-direct-social-label { margin-top: 72px; }
+.contact-direct ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.contact-direct li { border-bottom: 1px solid var(--hair-light); }
+.contact-direct li a { display: flex; justify-content: space-between; padding: 12px 0; }
+.contact-direct li span { color: var(--red); transition: transform .25s var(--ease); }
+.contact-direct li a:hover span { transform: translate(3px, -3px); }
+.contact-page .contact-fields, .contact-page .contact-field { border-color: var(--hair-dark); }
+.contact-page .contact-field > span { color: var(--muted-dark); }
+.contact-page .contact-field input, .contact-page .contact-field textarea { color: var(--paper); }
+.contact-page .contact-field input::placeholder, .contact-page .contact-field textarea::placeholder { color: #666; }
+.contact-page .contact-field:focus-within { border-color: var(--paper); }
+.contact-page .contact-field > span i { color: var(--muted-light); }
+.contact-page .contact-direct li { border-color: var(--hair-dark); }
+.contact-page .contact-submit-row .magnetic-button { border-color: var(--muted-light); color: var(--paper); }
+.contact-page .contact-submit-row .magnetic-button:hover, .contact-page .contact-submit-row .magnetic-button:focus-visible { border-color: var(--red); }
+@media (max-width: 1023px) {
+  .contact-form-section { grid-template-columns: minmax(0, 1.3fr) minmax(200px, .7fr); gap: 48px; }
+}
+@media (max-width: 640px) {
+  .contact-page-heading { padding-top: 150px; }
+  .contact-page-lead { margin: 34px 0 0; font-size: 18px; }
+  .contact-form-section { grid-template-columns: 1fr; gap: 68px; padding-top: 64px; padding-bottom: 100px; }
+  .contact-field { padding-block: 22px; }
+  .contact-field input, .contact-field textarea { font-size: 23px; }
+  .contact-submit-row { align-items: flex-start; flex-direction: column-reverse; }
+  .contact-direct-social-label { margin-top: 42px; }
+}

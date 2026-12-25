@@ -1,0 +1,6 @@
+.not-found { height: 100vh; min-height: 540px; display: flex; align-items: center; overflow: hidden; }
+.not-found { justify-content: center; }
+.not-found h1 { margin: 0; font-size: max(9.5em, 16vw); font-weight: 400; white-space: nowrap; }
+@media (max-width: 640px) {
+  .not-found h1 { font-size: max(5em, 16vw); }
+}
