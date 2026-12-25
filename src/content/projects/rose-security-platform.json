@@ -5,11 +5,26 @@
   "title": "ROSe Security Platform",
   "location": "Jakarta, Indonesia",
   "year": "2026",
+  "category": "Cybersecurity & Systems Simulation",
+  "focus": "Read-only security analysis",
   "services": [
-    "AI & Security",
-    "Enterprise Systems"
+    "Python",
+    "Go",
+    "C++",
+    "Semgrep",
+    "Gitleaks",
+    "Wazuh",
+    "Ollama"
   ],
-  "liveUrl": "https://github.com/Fred-CodeCrafts/ROSe-read-only-security",
-  "summary": "A read-only AI security platform combining Semgrep SAST, Wazuh SIEM telemetry, and AWS Bedrock/Athena pipelines—cutting cloud query costs by 85%.",
-  "approach": "Strictly read-only inspection across code, IaC, and logs pairs LLM reasoning with deterministic static analysis so teams uncover threats safely."
+  "links": [
+    {
+      "label": "View repository",
+      "href": "https://github.com/Fred-CodeCrafts/ROSe-read-only-security"
+    }
+  ],
+  "image": "/images/projects/rose-read-only-pipeline.svg",
+  "thumbnailAlt": "ROSe read-only pipeline from security evidence through analysis to a report.",
+  "imageAlt": "ROSe architecture diagram showing code, configuration, dependencies, and telemetry flowing through read-only scanners to local reasoning and reporting.",
+  "summary": "An OSS-first cybersecurity platform that inspects code, dependencies, configurations, and telemetry without modifying the systems it analyzes.",
+  "approach": "Static-analysis and security telemetry feed a local-first reasoning and reporting flow. ROSe keeps inspection read-only; cloud services are optional rather than assumed."
 }

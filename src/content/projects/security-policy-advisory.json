@@ -5,11 +5,27 @@
   "title": "Security & Policy Advisory",
   "location": "Jakarta, Indonesia",
   "year": "2025",
+  "category": "Cybersecurity & Systems Simulation",
+  "focus": "Threat modeling & policy analysis",
   "services": [
-    "AI & Security",
-    "Enterprise Systems"
+    "MITRE ATT&CK",
+    "OWASP",
+    "Indonesia PDP Law",
+    "RBAC / ABAC"
   ],
-  "liveUrl": "https://www.linkedin.com/in/heyfrederickgw/",
-  "summary": "Technical threat modeling and regulatory analyses covering the 91M Tokopedia breach via MITRE ATT&CK, Indonesia’s PDP Law, and OWASP browser audits.",
-  "approach": "Translating packet-level attack simulations and RBAC/ABAC forensics into concrete Zero Trust and least-privilege controls."
+  "links": [
+    {
+      "label": "Tokopedia case study",
+      "href": "https://docs.google.com/document/d/1taby5ELW3ysL-pVd7NS0eHoz9sfvJlxDH4xc6xIYM3A/edit?tab=t.wzayzyezkwb"
+    },
+    {
+      "label": "Honey extension analysis",
+      "href": "https://docs.google.com/document/d/1HfXzZwMHRcJDX7T2R4qvEZbHnEJ_Ru3mTcjxUVx1p48/edit?usp=sharing"
+    }
+  ],
+  "image": "/images/projects/security-policy-advisory.svg",
+  "thumbnailAlt": "Two security case studies mapped to threat frameworks and practical controls.",
+  "imageAlt": "Security advisory diagram connecting the Tokopedia breach to MITRE ATT&CK and policy controls, and the Honey extension analysis to OWASP and user-consent recommendations.",
+  "summary": "Two case studies: mapping the 91-million-account Tokopedia breach to MITRE ATT&CK and analyzing Honey's affiliate-link rewriting against OWASP guidance.",
+  "approach": "The analyses connect access-control and covert URL-modification risks to practical recommendations: least privilege, Zero Trust, micro-segmentation, user consent, and Indonesia's PDP Law."
 }

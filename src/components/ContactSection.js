@@ -1,6 +1,23 @@
 import "../scripts/3d/button-balls-loader.js";
 import { gsap, reduceMotion } from "../scripts/shared/motion.js";
 
+const jakartaTime = document.querySelector("[data-jakarta-time]");
+if (jakartaTime instanceof HTMLTimeElement) {
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+  const updateJakartaTime = () => {
+    const now = new Date();
+    jakartaTime.dateTime = now.toISOString();
+    jakartaTime.textContent = `${formatter.format(now)} GMT+7`;
+  };
+  updateJakartaTime();
+  window.setInterval(updateJakartaTime, 60_000);
+}
+
 if (!reduceMotion) {
   const contactSection = document.querySelector(".contact");
   if (contactSection) {
@@ -22,13 +39,6 @@ if (!reduceMotion) {
       height: 0,
       ease: "none",
       scrollTrigger: { trigger: ".contact-edge-trigger", start: "top bottom", end: contactCurveEnd, scrub: true },
-    });
-    gsap.fromTo(contactSection, {
-      y: -50,
-    }, {
-      y: 50,
-      ease: "none",
-      scrollTrigger: { trigger: contactSection, start: "top bottom", end: "bottom top", scrub: true },
     });
     gsap.fromTo(".contact-cta-parallax", {
       x: -50,

@@ -5,11 +5,18 @@
   "title": "On-Premise Server Architecture",
   "location": "Jakarta, Indonesia",
   "year": "2025",
+  "category": "Backend Systems",
+  "focus": "Secure on-prem infrastructure",
   "services": [
-    "AI & Security",
-    "Enterprise Systems"
+    "Ubuntu Linux",
+    "Nginx",
+    "Docker Compose",
+    "MySQL",
+    "Bash"
   ],
-  "liveUrl": "https://github.com/Fred-CodeCrafts",
-  "summary": "Designed and documented a production-ready Ubuntu Linux server architecture for hosting internal enterprise applications.",
-  "approach": "Configured Nginx reverse proxying, isolated Docker Compose stacks, MySQL persistence, and Bash automation for predictable operations."
+  "image": "/images/projects/on-prem-server-architecture.svg",
+  "thumbnailAlt": "On-prem server diagram with an Nginx edge, isolated Docker applications, and MySQL.",
+  "imageAlt": "Ubuntu server architecture showing Nginx as a reverse proxy, internal Docker Compose applications, MySQL persistence, and Bash operations.",
+  "summary": "A documented, production-ready Ubuntu Linux architecture for securely hosting internal enterprise applications.",
+  "approach": "Nginx handles reverse proxying to isolated Docker Compose services, with MySQL persistence and Bash automation supporting deployment and operations."
 }

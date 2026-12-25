@@ -15,7 +15,7 @@ const featuredProjects = projects.slice(0, 4);
       <li class="thumbnail-item" data-thumbnail-index={index}>
         <a href={item.href} data-page-name={item.title}>
           <span class="thumbnail-title">{item.title}</span>
-          <span class="thumbnail-category">{item.services.join(" & ")}</span>
+          <span class="thumbnail-category">{item.category}</span>
         </a>
       </li>
     ))}
@@ -25,12 +25,16 @@ const featuredProjects = projects.slice(0, 4);
       {featuredProjects.map((item, index) => (
         <div class="thumbnail-frame">
           {item.image ? (
-            <img src={item.image} alt={item.thumbnailAlt ?? ""} loading="lazy" />
+            <img
+              src={item.image}
+              alt={item.thumbnailAlt ?? ""}
+              loading="lazy"
+            />
           ) : (
             <div class="thumbnail-frame-placeholder">
               <span class="thumbnail-frame-label mono">PROJECT 0{index + 1}</span>
               <strong>{item.title}</strong>
-              <span>{item.services.join(" & ")}</span>
+              <span>{item.category}</span>
             </div>
           )}
         </div>

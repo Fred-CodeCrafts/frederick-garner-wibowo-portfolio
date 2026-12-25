@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="1500" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#28301F"/>
+      <stop offset="1" stop-color="#10120E"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#D5E889"/>
+      <stop offset="1" stop-color="#8FAE42"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#D5E889" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+  <path d="M0 180H1600M0 820H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="86" fill="#D5E889" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">ENTERPRISE WORKFLOW / HR</text>
+  <text x="100" y="154" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="-2">Governed by design</text>
+  <text x="1498" y="110" text-anchor="end" fill="#A6AA98" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">ACCESS → DATA → INSIGHT</text>
+
+  <rect x="92" y="228" width="1416" height="512" rx="28" stroke="#D5E889" stroke-opacity=".3" stroke-width="2"/>
+  <rect x="126" y="204" width="276" height="44" rx="22" fill="#303B22"/>
+  <text x="152" y="233" fill="#D5E889" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">HR WORKFLOW PLATFORM</text>
+
+  <rect x="136" y="356" width="264" height="248" rx="22" fill="#F4F2EC"/>
+  <circle cx="268" cy="418" r="38" fill="#344222"/>
+  <path d="M253 420h30M268 405v30" stroke="#D5E889" stroke-width="3" stroke-linecap="round"/>
+  <text x="268" y="496" text-anchor="middle" fill="#6B7160" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">ACCESS CONTROL</text>
+  <text x="268" y="540" text-anchor="middle" fill="#151711" font-family="Arial,sans-serif" font-size="26" font-weight="700">RBAC</text>
+  <text x="268" y="570" text-anchor="middle" fill="#6B7160" font-family="Arial,sans-serif" font-size="15">Roles &amp; permissions</text>
+
+  <path d="M400 480H464" stroke="#D5E889" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="490" y="320" width="326" height="320" rx="22" fill="#1D2418" stroke="#75854E" stroke-width="2"/>
+  <text x="526" y="374" fill="#A6AA98" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">CONFIGURABLE DATA</text>
+  <rect x="526" y="406" width="254" height="70" rx="12" fill="#313D21"/>
+  <path d="M550 430h52M550 450h84M550 468h65" stroke="#D5E889" stroke-width="3" stroke-linecap="round"/>
+  <text x="526" y="528" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="23" font-weight="700">User-defined</text>
+  <text x="526" y="559" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="23" font-weight="700">tables + workflows</text>
+  <text x="526" y="603" fill="#A6AA98" font-family="Arial,sans-serif" font-size="14">Schema shaped to HR processes</text>
+
+  <path d="M816 480H878" stroke="#D5E889" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="904" y="356" width="254" height="248" rx="22" fill="#F4F2EC"/>
+  <path d="M954 468h20v-20h20v20h20v-42h20v42h20" stroke="#8FAE42" stroke-width="5" stroke-linejoin="round"/>
+  <text x="1031" y="526" text-anchor="middle" fill="#6B7160" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">REPORTING</text>
+  <text x="1031" y="568" text-anchor="middle" fill="#151711" font-family="Arial,sans-serif" font-size="26" font-weight="700">Superset</text>
+
+  <path d="M1158 480H1214" stroke="#D5E889" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1240" y="356" width="222" height="248" rx="22" fill="#303B22"/>
+  <text x="1351" y="410" text-anchor="middle" fill="#D5E889" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">REPEATABLE</text>
+  <text x="1351" y="444" text-anchor="middle" fill="#D5E889" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">RELEASES</text>
+  <rect x="1272" y="470" width="158" height="44" rx="12" fill="#1D2418"/>
+  <text x="1351" y="499" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="16">Flyway</text>
+  <rect x="1272" y="530" width="158" height="44" rx="12" fill="#1D2418"/>
+  <text x="1351" y="559" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="16">GitHub Actions</text>
+
+  <text x="100" y="882" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Permissions shape what each workflow can do.</text>
+  <text x="1498" y="910" text-anchor="end" fill="#D5E889" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">RBAC  ·  SUPERSET  ·  FLYWAY</text>
+</svg>

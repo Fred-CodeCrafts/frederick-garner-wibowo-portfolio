@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D1E2E"/>
+      <stop offset="1" stop-color="#111014"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E3A9EF"/>
+      <stop offset="1" stop-color="#9C65C7"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#D28CE1" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+  <path d="M0 182H1600M0 822H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="86" fill="#D28CE1" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">CASE STUDIES / SECURITY + POLICY</text>
+  <text x="100" y="153" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="-2">From incident to controls</text>
+  <text x="1498" y="110" text-anchor="end" fill="#B0A5B3" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">TECHNICAL FINDINGS → ACTION</text>
+
+  <rect x="100" y="250" width="628" height="454" rx="24" fill="#1D1A20" stroke="#815F89" stroke-width="2"/>
+  <rect x="134" y="282" width="272" height="38" rx="19" fill="#38263B"/>
+  <text x="158" y="307" fill="#D28CE1" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">01 / DATA BREACH ANALYSIS</text>
+  <text x="144" y="382" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="31" font-weight="700">Tokopedia</text>
+  <text x="144" y="420" fill="#C2B6C4" font-family="Arial,sans-serif" font-size="18">91 million accounts / breach case</text>
+  <path d="M144 466H684" stroke="#59475D"/>
+  <rect x="144" y="498" width="182" height="108" rx="16" fill="#322338"/>
+  <text x="235" y="542" text-anchor="middle" fill="#D28CE1" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">MAP</text>
+  <text x="235" y="579" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="22" font-weight="700">MITRE ATT&amp;CK</text>
+  <path d="M326 552H376" stroke="#D28CE1" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="396" y="498" width="288" height="108" rx="16" fill="#322338"/>
+  <text x="430" y="542" fill="#C2B6C4" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">POLICY CONTEXT</text>
+  <text x="430" y="579" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21" font-weight="700">Indonesia PDP Law</text>
+
+  <rect x="872" y="250" width="628" height="454" rx="24" fill="#1D1A20" stroke="#815F89" stroke-width="2"/>
+  <rect x="906" y="282" width="322" height="38" rx="19" fill="#38263B"/>
+  <text x="930" y="307" fill="#D28CE1" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">02 / BROWSER EXTENSION REVIEW</text>
+  <text x="916" y="382" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="31" font-weight="700">Honey</text>
+  <text x="916" y="420" fill="#C2B6C4" font-family="Arial,sans-serif" font-size="18">Affiliate URL rewriting / consent</text>
+  <path d="M916 466H1456" stroke="#59475D"/>
+  <rect x="916" y="498" width="182" height="108" rx="16" fill="#322338"/>
+  <text x="1007" y="542" text-anchor="middle" fill="#D28CE1" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">REVIEW</text>
+  <text x="1007" y="579" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="22" font-weight="700">OWASP</text>
+  <path d="M1098 552H1148" stroke="#D28CE1" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1168" y="498" width="288" height="108" rx="16" fill="#322338"/>
+  <text x="1202" y="542" fill="#C2B6C4" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">USER PROTECTION</text>
+  <text x="1202" y="579" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21" font-weight="700">Consent + clarity</text>
+
+  <path d="M414 704V760H800M1186 704V760H800V792" stroke="#D28CE1" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="534" y="780" width="532" height="70" rx="22" fill="url(#violet)"/>
+  <text x="800" y="824" text-anchor="middle" fill="#211629" font-family="Arial,sans-serif" font-size="18" font-weight="700">Least privilege · Zero Trust · micro-segmentation</text>
+  <text x="100" y="912" fill="#B0A5B3" font-family="Arial,sans-serif" font-size="17">Technical analysis translated into governance and practical safeguards.</text>
+</svg>

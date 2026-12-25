@@ -5,11 +5,21 @@
   "title": "EUC & Nakara Shared Engines",
   "location": "Jakarta, Indonesia",
   "year": "2025",
+  "category": "Backend Systems",
+  "focus": "Shared HR workflows, access control & document capture",
   "services": [
-    "Enterprise Systems",
-    "AI & Security"
+    "Workflow orchestration",
+    "RBAC",
+    "User-defined tables",
+    "OCR",
+    "Structured data capture",
+    "Apache Superset",
+    "Flyway",
+    "GitHub Actions"
   ],
-  "liveUrl": "https://www.linkedin.com/in/heyfrederickgw/",
-  "summary": "Consolidated fragmented HR team requests into reusable enterprise engines—unifying workflow orchestration, OCR, and structured data capture.",
-  "approach": "Replacing one-off internal tools with shared, configurable platform engines eliminated duplicate maintenance while standardizing compliance."
+  "image": "/images/projects/hr-workflow-platform.svg",
+  "thumbnailAlt": "HR Share System illustration showing role-based access, configurable workflows, reporting, and repeatable releases.",
+  "imageAlt": "HR Share System workflow diagram showing role-based access, configurable tables, reporting, and repeatable releases.",
+  "summary": "A shared enterprise HR platform combining configurable workflows, role-based access, OCR-backed data capture, and reporting.",
+  "approach": "Reusable workflow and capture engines serve EUC and Nakara through configurable user-defined tables, role-based access, OCR-backed structured data capture, and embedded Superset reporting. Flyway and GitHub Actions support repeatable migrations and releases."
 }

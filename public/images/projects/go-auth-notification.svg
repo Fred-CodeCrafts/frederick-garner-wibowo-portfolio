@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="100" y1="0" x2="1500" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172A2B"/>
+      <stop offset="1" stop-color="#0C1112"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8DE5B0"/>
+      <stop offset="1" stop-color="#42A873"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#8DE5B0" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+  <path d="M0 182H1600M0 822H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="86" fill="#8DE5B0" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">GO BACKEND / TWO PROTOTYPES</text>
+  <text x="100" y="153" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="-2">Auth &amp; notifications</text>
+  <text x="1498" y="110" text-anchor="end" fill="#9BAAA1" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">IMPLEMENTED ≠ PLANNED</text>
+
+  <rect x="88" y="232" width="688" height="510" rx="26" fill="#17201B" stroke="#629577" stroke-width="2"/>
+  <rect x="824" y="232" width="688" height="510" rx="26" fill="#17201B" stroke="#629577" stroke-width="2"/>
+  <rect x="122" y="206" width="234" height="42" rx="21" fill="#20392A"/>
+  <text x="148" y="234" fill="#8DE5B0" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">01 / AUTH SERVICE</text>
+  <rect x="858" y="206" width="300" height="42" rx="21" fill="#20392A"/>
+  <text x="884" y="234" fill="#8DE5B0" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">02 / NOTIFICATION SERVICE</text>
+
+  <rect x="132" y="322" width="224" height="104" rx="16" fill="#F4F2EC"/>
+  <text x="244" y="365" text-anchor="middle" fill="#737C75" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">REGISTER / LOGIN</text>
+  <text x="244" y="399" text-anchor="middle" fill="#151916" font-family="Arial,sans-serif" font-size="22" font-weight="700">Go API</text>
+  <path d="M356 374H404" stroke="#8DE5B0" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="430" y="322" width="292" height="104" rx="16" fill="#263D2E"/>
+  <text x="576" y="366" text-anchor="middle" fill="#8DE5B0" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">CREDENTIAL HASHING</text>
+  <text x="576" y="400" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="22" font-weight="700">bcrypt</text>
+  <path d="M576 426V466" stroke="#8DE5B0" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="430" y="486" width="292" height="86" rx="16" fill="#263D2E"/>
+  <text x="576" y="521" text-anchor="middle" fill="#AFC2B4" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">ACCOUNT STORE</text>
+  <text x="576" y="552" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="22" font-weight="700">SQLite</text>
+  <path d="M576 572V610" stroke="#8DE5B0" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="430" y="628" width="292" height="70" rx="16" fill="url(#green)"/>
+  <text x="576" y="672" text-anchor="middle" fill="#102019" font-family="Arial,sans-serif" font-size="21" font-weight="700">JWT issued</text>
+  <text x="152" y="635" fill="#AFC2B4" font-family="Arial,sans-serif" font-size="15">Verification middleware</text>
+  <text x="152" y="662" fill="#D5A56B" font-family="Arial,sans-serif" font-size="14" letter-spacing="1">PLANNED</text>
+
+  <rect x="870" y="322" width="276" height="104" rx="16" fill="#F4F2EC"/>
+  <text x="1008" y="365" text-anchor="middle" fill="#737C75" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">MOCK-FIRST</text>
+  <text x="1008" y="399" text-anchor="middle" fill="#151916" font-family="Arial,sans-serif" font-size="22" font-weight="700">Go service</text>
+  <path d="M1146 374H1194" stroke="#8DE5B0" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1220" y="322" width="246" height="104" rx="16" fill="#263D2E"/>
+  <text x="1343" y="365" text-anchor="middle" fill="#8DE5B0" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">CHANNEL ADAPTERS</text>
+  <text x="1343" y="399" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="19" font-weight="700">Email · SMS · WhatsApp</text>
+  <path d="M1343 426V466" stroke="#8DE5B0" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1014" y="486" width="452" height="86" rx="16" fill="#263D2E"/>
+  <text x="1240" y="521" text-anchor="middle" fill="#AFC2B4" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">INTEGRATION STATUS</text>
+  <text x="1240" y="552" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21" font-weight="700">Redis Pub/Sub · in progress</text>
+  <rect x="1014" y="610" width="452" height="62" rx="14" stroke="#D5A56B" stroke-width="2" stroke-dasharray="7 8"/>
+  <text x="1240" y="649" text-anchor="middle" fill="#D5A56B" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">NOT A LIVE DELIVERY PIPELINE</text>
+
+  <text x="100" y="882" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Clear boundaries. Honest implementation status.</text>
+  <text x="1498" y="910" text-anchor="end" fill="#8DE5B0" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">GO  ·  SQLITE  ·  ADAPTERS</text>
+</svg>

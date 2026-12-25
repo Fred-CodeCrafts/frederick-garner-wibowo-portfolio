@@ -32,6 +32,11 @@ if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches
   const cursorY = gsap.quickTo(cursor, "top", { duration: 0.5, ease: "power3.out" });
   const labelX = gsap.quickTo(cursorLabel, "left", { duration: 0.45, ease: "power3.out" });
   const labelY = gsap.quickTo(cursorLabel, "top", { duration: 0.45, ease: "power3.out" });
+  const clampPreviewCenter = (position, size, viewportSize) => {
+    const min = size / 2 + 16;
+    const max = viewportSize - size / 2 - 16;
+    return min > max ? viewportSize / 2 : Math.min(Math.max(position, min), max);
+  };
   let pointerPosition = null;
   let previewVisible = false;
   let previewIndex = -1;
@@ -59,8 +64,10 @@ if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches
       return;
     }
 
-    modalX(x);
-    modalY(y);
+    const previewX = clampPreviewCenter(x, modal.clientWidth, window.innerWidth);
+    const previewY = clampPreviewCenter(y, modal.clientHeight, window.innerHeight);
+    modalX(previewX);
+    modalY(previewY);
     cursorX(x);
     cursorY(y);
     labelX(x);
@@ -69,17 +76,19 @@ if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches
     const index = Number(item.getAttribute("data-thumbnail-index"));
     if (index !== previewIndex) {
       previewIndex = index;
-      gsap.to(stack, { y: -index * modal.clientHeight, duration: 0.24, ease: "power3.out" });
+      const image = stack.children[index]?.querySelector("img");
+      if (image instanceof HTMLImageElement) image.loading = "eager";
+      gsap.to(stack, { y: -index * stack.clientHeight, duration: 0.65, ease: "power3.out" });
     }
 
     if (moreWorkButton instanceof HTMLElement) {
       const bounds = moreWorkButton.getBoundingClientRect();
       const halfWidth = modal.clientWidth / 2;
       const halfHeight = modal.clientHeight / 2;
-      const overlapsButton = x + halfWidth > bounds.left
-        && x - halfWidth < bounds.right
-        && y + halfHeight > bounds.top
-        && y - halfHeight < bounds.bottom;
+      const overlapsButton = previewX + halfWidth > bounds.left
+        && previewX - halfWidth < bounds.right
+        && previewY + halfHeight > bounds.top
+        && previewY - halfHeight < bounds.bottom;
       moreWorkButton.classList.toggle("preview-under", overlapsButton);
     }
   };

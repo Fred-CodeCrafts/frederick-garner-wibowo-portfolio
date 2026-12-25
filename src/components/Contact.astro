@@ -3,6 +3,10 @@ import "./Contact.css";
 import { siteContent } from "../content/index.js";
 
 const { contact, footer } = siteContent;
+const {
+  titleFirstLine = footer.titleFirstLine,
+  titleSecondLine = footer.titleSecondLine,
+} = Astro.props;
 ---
 
 <div class="contact-edge-trigger" aria-hidden="true"></div>
@@ -20,10 +24,10 @@ const { contact, footer } = siteContent;
               loading="lazy"
             />
           </div>
-          <h2>{footer.titleFirstLine}</h2>
+          <h2>{titleFirstLine}</h2>
         </div>
         <div class="contact-title-group contact-title-second">
-          <h2>{footer.titleSecondLine}</h2>
+          <h2>{titleSecondLine}</h2>
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h17v17M25 7 7 25" /></svg>
         </div>
       </div>
@@ -54,7 +58,7 @@ const { contact, footer } = siteContent;
         </div>
         <div>
           <h3>{footer.localTimeLabel}</h3>
-          <p><time>{footer.localTime}</time></p>
+          <p><time data-jakarta-time>{footer.localTime}</time></p>
         </div>
       </div>
       <div class="contact-social">

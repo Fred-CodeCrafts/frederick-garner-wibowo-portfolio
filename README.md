@@ -17,4 +17,4 @@ Project content lives in `src/content/`. Add local project visuals under `public
 
 ## Design inspiration
 
-The visual direction was inspired by [Dennis Snellenberg's portfolio](https://dennissnellenberg.com/). This site is an independent implementation.
+The visual direction was heavily inspired by [Dennis Snellenberg's portfolio](https://dennissnellenberg.com/). This site is an independent implementation.

@@ -2,14 +2,31 @@
   "order": 8,
   "slug": "go-microservices-suite",
   "href": "/work/go-microservices-suite",
-  "title": "Go Auth & Pub/Sub Services",
+  "title": "Go Auth & Notification Prototypes",
   "location": "Jakarta, Indonesia",
   "year": "2025",
+  "category": "Backend Systems",
+  "focus": "Go authentication & notification patterns",
   "services": [
-    "Enterprise Systems",
-    "AI & Security"
+    "Go",
+    "SQLite",
+    "bcrypt",
+    "JWT",
+    "Mock notification adapters"
   ],
-  "liveUrl": "https://github.com/Fred-CodeCrafts",
-  "summary": "A suite of decoupled Go backend services handling token-based authentication, real-time pub/sub notifications, and dynamic PDF generation.",
-  "approach": "Clean service contracts and stateless token verification keep latency low and make downstream integrations straightforward."
+  "links": [
+    {
+      "label": "Auth repository",
+      "href": "https://github.com/Fred-CodeCrafts/SIMPLE-AUTHENTHICATION-GO-"
+    },
+    {
+      "label": "Notification repository",
+      "href": "https://github.com/Fred-CodeCrafts/-Go-Notification-Service"
+    }
+  ],
+  "image": "/images/projects/go-auth-notification.svg",
+  "thumbnailAlt": "Diagram separating the Go authentication service from mock-first notification adapters.",
+  "imageAlt": "Two Go service prototypes: SQLite and bcrypt-backed authentication issuing JWTs, and a mock-first notification service with email, SMS, and WhatsApp adapters; Redis Pub/Sub is marked in progress.",
+  "summary": "Two Go prototypes: SQLite-backed registration and login with bcrypt and JWT issuance, plus a mock-first notification service with email, SMS, and WhatsApp adapters.",
+  "approach": "The auth service issues tokens, while verification middleware remains planned. The notification service uses mock adapters today; Redis Pub/Sub is still in progress."
 }

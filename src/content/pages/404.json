@@ -1,8 +1,10 @@
 {
   "path": "/404.html",
   "seo": {
-    "title": "Error 404 | Frederick Garner Wibowo"
+    "title": "Error 404 | Frederick Garner Wibowo",
+    "description": "Error 404 — Are you lost?"
   },
-  "title": "Error 404",
+  "titleFirstLine": "ERROR 404",
+  "titleSecondLine": "Are you lost?",
   "transitionLabel": "404"
 }

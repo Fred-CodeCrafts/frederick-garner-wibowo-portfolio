@@ -1,11 +1,12 @@
 ---
-import "./404.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Contact from "../components/Contact.astro";
 import { pages } from "../content/index.js";
 ---
 
-<SiteLayout title={pages.notFound.seo.title}>
-  <main class="not-found"><h1>{pages.notFound.title}</h1></main>
-  <Contact />
+<SiteLayout title={pages.notFound.seo.title} description={pages.notFound.seo.description}>
+  <Contact
+    titleFirstLine={pages.notFound.titleFirstLine}
+    titleSecondLine={pages.notFound.titleSecondLine}
+  />
 </SiteLayout>

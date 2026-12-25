@@ -6,6 +6,8 @@ import Contact from "../components/Contact.astro";
 import { pages, projects } from "../content/index.js";
 
 const { seo, filter, ...content } = pages.work;
+const workCategories = [...new Set(projects.map((project) => project.category))];
+const categorySlug = (category) => category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 ---
 
 <SiteLayout
@@ -23,9 +25,12 @@ const { seo, filter, ...content } = pages.work;
       <div class="work-filter-row" aria-label={filter.ariaLabel}>
         <span class="page-kicker">{filter.browseLabel}</span>
         <div class="work-filters">
-          <button type="button" data-work-filter="all" aria-pressed="true">{filter.all} <i>{projects.length}</i></button>
-          <button type="button" data-work-filter="ai-security" aria-pressed="false">{filter.design}</button>
-          <button type="button" data-work-filter="enterprise-systems" aria-pressed="false">{filter.development}</button>
+          <button class="magnetic" type="button" data-work-filter="all" aria-pressed="true"><span>{filter.all}</span><i>{projects.length}</i></button>
+          {workCategories.map((category) => (
+            <button class="magnetic" type="button" data-work-filter={categorySlug(category)} aria-pressed="false">
+              <span>{category}</span><i>{projects.filter((project) => project.category === category).length}</i>
+            </button>
+          ))}
         </div>
       </div>
     </header>
@@ -36,12 +41,12 @@ const { seo, filter, ...content } = pages.work;
           <li
             class="work-list-item"
             data-work-item
-            data-work-category={project.services.map((service) => service.toLowerCase().replace(/[^a-z0-9]+/g, "-")).join(" ")}
+            data-work-category={categorySlug(project.category)}
           >
             <a href={project.href} class="work-list-link" data-page-name={project.title}>
               <span class="work-list-number">0{index + 1}</span>
               <span class="work-list-name">{project.title}</span>
-              <span class="work-list-services">{project.services.join(" & ")}</span>
+              <span class="work-list-services">{project.category}</span>
               <span class="work-list-location">{project.location}</span>
               <span class="work-list-arrow" aria-hidden="true">↗</span>
             </a>

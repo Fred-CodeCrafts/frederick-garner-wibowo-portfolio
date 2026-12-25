@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="1520" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#222A2D"/>
+      <stop offset="1" stop-color="#0D1012"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9DE5E4"/>
+      <stop offset="1" stop-color="#4DAAB3"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#83D5D8" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+  <path d="M0 182H1600M0 822H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="86" fill="#83D5D8" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">ON-PREMISE / TRUST BOUNDARIES</text>
+  <text x="100" y="153" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="-2">A controlled deployment path</text>
+  <text x="1498" y="110" text-anchor="end" fill="#9CA7A9" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">UBUNTU LINUX</text>
+
+  <rect x="92" y="232" width="1416" height="510" rx="28" stroke="#83D5D8" stroke-opacity=".36" stroke-width="2"/>
+  <rect x="126" y="208" width="268" height="44" rx="22" fill="#23373A"/>
+  <text x="152" y="237" fill="#83D5D8" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">INTERNAL HOSTING ENVIRONMENT</text>
+
+  <circle cx="218" cy="478" r="78" fill="#F4F2EC"/>
+  <path d="M176 478h84M218 436v84" stroke="#4DAAB3" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="218" cy="478" r="27" stroke="#4DAAB3" stroke-width="3"/>
+  <text x="218" y="600" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21" font-weight="700">Requests</text>
+  <text x="218" y="630" text-anchor="middle" fill="#9CA7A9" font-family="Arial,sans-serif" font-size="15">Private network</text>
+
+  <path d="M306 478H386" stroke="#83D5D8" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="410" y="378" width="238" height="200" rx="22" fill="#F4F2EC"/>
+  <path d="M456 432h144M456 458h92M456 484h124" stroke="#4DAAB3" stroke-width="5" stroke-linecap="round"/>
+  <text x="529" y="530" text-anchor="middle" fill="#14191B" font-family="Arial,sans-serif" font-size="25" font-weight="700">Nginx</text>
+  <text x="529" y="558" text-anchor="middle" fill="#747D7F" font-family="Arial,sans-serif" font-size="15">Reverse proxy</text>
+
+  <path d="M648 478H722" stroke="#83D5D8" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="748" y="300" width="492" height="352" rx="24" fill="#172023" stroke="#53777A" stroke-width="2"/>
+  <text x="784" y="346" fill="#83D5D8" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">DOCKER COMPOSE</text>
+  <rect x="786" y="382" width="416" height="92" rx="16" fill="#26373A"/>
+  <rect x="812" y="406" width="42" height="42" rx="8" fill="url(#cyan)"/>
+  <path d="M822 418h22M822 430h22" stroke="#162124" stroke-width="3" stroke-linecap="round"/>
+  <text x="882" y="421" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21" font-weight="700">Internal applications</text>
+  <text x="882" y="449" fill="#AAB7B8" font-family="Arial,sans-serif" font-size="15">Isolated service containers</text>
+  <path d="M994 474V508" stroke="#83D5D8" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="786" y="526" width="416" height="92" rx="16" fill="#26373A"/>
+  <ellipse cx="834" cy="550" rx="18" ry="8" stroke="#83D5D8" stroke-width="3"/>
+  <path d="M816 550v27c0 5 8 9 18 9s18-4 18-9v-27M816 564c0 5 8 9 18 9s18-4 18-9" stroke="#83D5D8" stroke-width="3"/>
+  <text x="882" y="566" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21" font-weight="700">MySQL</text>
+  <text x="882" y="594" fill="#AAB7B8" font-family="Arial,sans-serif" font-size="15">Persistent application data</text>
+
+  <rect x="1280" y="378" width="190" height="200" rx="22" fill="url(#cyan)"/>
+  <path d="M1332 430h84M1332 452h84M1332 474h84" stroke="#153034" stroke-width="5" stroke-linecap="round"/>
+  <text x="1375" y="526" text-anchor="middle" fill="#153034" font-family="Arial,sans-serif" font-size="22" font-weight="700">Bash ops</text>
+  <text x="1375" y="554" text-anchor="middle" fill="#24575A" font-family="Arial,sans-serif" font-size="14">Deploy · maintain</text>
+
+  <text x="100" y="882" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Proxy, application, data, and operations stay distinct.</text>
+  <text x="1498" y="910" text-anchor="end" fill="#83D5D8" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">NGINX  ·  DOCKER  ·  MYSQL</text>
+</svg>

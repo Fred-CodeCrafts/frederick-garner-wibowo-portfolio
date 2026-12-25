@@ -5,11 +5,25 @@
   "title": "FleetFlow",
   "location": "Jakarta, Indonesia",
   "year": "2026",
+  "category": "Backend Systems",
+  "focus": "Fleet routing & simulation",
   "services": [
-    "Enterprise Systems",
-    "AI & Security"
+    "Go",
+    "PostgreSQL",
+    "React",
+    "MapLibre",
+    "OSRM",
+    "SUMO"
   ],
-  "liveUrl": "https://github.com/Fred-CodeCrafts/fleetflow",
-  "summary": "An open-source fleet navigation platform with dynamic edge weights, Postgres persistence, and a real-time Server-Sent Events dashboard.",
-  "approach": "A deterministic simulator benchmarks live re-weighted routes side by side against a static baseline to prove routing certainty before rollout."
+  "links": [
+    {
+      "label": "View repository",
+      "href": "https://github.com/Fred-CodeCrafts/fleetflow"
+    }
+  ],
+  "image": "/images/projects/fleetflow-console.png",
+  "thumbnailAlt": "FleetFlow system diagram showing dispatch inputs, routing services, operational data, and separate simulation sources.",
+  "imageAlt": "FleetFlow architecture diagram showing live GPS and dispatch, Go and OSRM routing, PostgreSQL and SSE, and separate simulation inputs.",
+  "summary": "An open-source fleet operations console for dispatch, trip history, emissions, and live GPS—with real device reports kept separate from simulation output.",
+  "approach": "The Go and PostgreSQL service routes through OSRM and records whether a run came from SUMO or the built-in synthetic generator. Seeded simulations compare congestion-aware routing with a free-flow baseline; measured GPS never blends with simulation."
 }

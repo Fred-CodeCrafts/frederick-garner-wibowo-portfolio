@@ -12,7 +12,7 @@
 .contact {
   position: relative;
   z-index: 3;
-  background: var(--carbon);
+  background: var(--carbon-raised);
   color: var(--paper);
 }
 .contact-edge-trigger { height: 0; }
@@ -51,6 +51,7 @@
   height: clamp(144px, 16vw, 200px);
   padding: 24px;
   border-radius: 50%;
+  background: transparent;
 }
 .contact-cta { border: 0; }
 .contact-cta::before, .contact-cta::after { display: none; }

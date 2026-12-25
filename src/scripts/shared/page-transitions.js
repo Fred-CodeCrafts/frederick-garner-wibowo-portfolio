@@ -5,6 +5,15 @@ import { animateInitialContent } from "./initial-content.js";
 
 const { preloaderWords } = siteContent;
 const preloader = document.querySelector(".preloader");
+const PRELOADER_DURATION = 1.05;
+
+function animatePreloaderWords(timeline, word, pageName) {
+  const words = pageName === "Home" ? preloaderWords : [pageName];
+  words.forEach((text, index) => {
+    const position = index === 0 ? 0 : 0.42 + (index - 1) * 0.18;
+    timeline.call(() => { word.textContent = text; }, [], position);
+  });
+}
 
 function animatePreloader() {
   const word = preloader?.querySelector(".preloader-word");
@@ -32,16 +41,11 @@ function animatePreloader() {
     },
   });
 
-  const pageName = word.dataset.pageName ?? "Home";
-  const words = pageName === "Home" ? preloaderWords : [pageName];
-  words.forEach((text, index) => {
-    const position = index === 0 ? 0 : 0.42 + (index - 1) * 0.18;
-    timeline.call(() => { word.textContent = text; }, [], position);
-  });
+  animatePreloaderWords(timeline, word, word.dataset.pageName ?? "Home");
 
   timeline.to(preloader, {
     yPercent: -100,
-    duration: 0.65,
+    duration: PRELOADER_DURATION,
     ease: "power3.inOut",
     onStart: animateInitialContent,
   }, "+=0.08");
@@ -50,6 +54,41 @@ function animatePreloader() {
 animatePreloader();
 
 let isNavigating = false;
+
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted || !(preloader instanceof HTMLElement) || !preloader.isConnected) return;
+
+  const word = preloader.querySelector(".preloader-word");
+  const targetPageName = word instanceof HTMLElement
+    ? word.dataset.pageName ?? "Home"
+    : "Home";
+
+  isNavigating = true;
+  document.documentElement.classList.add("is-preloading");
+  document.documentElement.classList.remove("is-transitioning-out");
+  lenis?.stop();
+  gsap.killTweensOf(preloader);
+  gsap.set(preloader, { yPercent: 0 });
+
+  const timeline = gsap.timeline({
+    onComplete: () => {
+      document.documentElement.classList.remove("is-preloading");
+      isNavigating = false;
+      ScrollTrigger.refresh();
+      lenis?.start();
+      window.dispatchEvent(new Event("site:preloader-complete"));
+    },
+  });
+  if (word instanceof HTMLElement) {
+    animatePreloaderWords(timeline, word, targetPageName);
+  }
+
+  timeline.to(preloader, {
+    yPercent: -100,
+    duration: PRELOADER_DURATION,
+    ease: "power3.inOut",
+  }, "+=0.08");
+});
 
 document.addEventListener("click", (event) => {
   if (
@@ -97,7 +136,7 @@ document.addEventListener("click", (event) => {
     { yPercent: 100 },
     {
       yPercent: 0,
-      duration: 0.65,
+      duration: PRELOADER_DURATION,
       ease: "power3.inOut",
       onComplete: () => window.location.assign(destination.href),
     },

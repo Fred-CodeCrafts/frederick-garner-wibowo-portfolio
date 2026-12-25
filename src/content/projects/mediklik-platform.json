@@ -5,11 +5,17 @@
   "title": "Mediklik Platform",
   "location": "Jakarta, Indonesia",
   "year": "2026",
+  "category": "Web & E-Commerce Sites",
+  "focus": "Healthcare platform integration",
   "services": [
-    "Enterprise Systems",
-    "AI & Security"
+    "Next.js",
+    "Go",
+    "Python",
+    "Docker Compose"
   ],
-  "liveUrl": "https://github.com/Fred-CodeCrafts",
-  "summary": "A multi-service healthcare platform uniting a Go backend, Python algorithmic services, and a Next.js frontend under clean container orchestration.",
-  "approach": "Root Docker composition and an automated TypeScript test suite keep service boundaries predictable and production-ready."
+  "image": "/images/projects/mediklik-architecture.svg",
+  "thumbnailAlt": "Mediklik service diagram connecting a Next.js interface to Go and Python services.",
+  "imageAlt": "Conceptual Mediklik architecture showing a Next.js healthcare interface connected to Go and Python services within a Docker Compose boundary.",
+  "summary": "A healthcare platform connecting a Next.js interface with Go backend services and Python-based algorithms.",
+  "approach": "The project separates the user-facing experience from backend and algorithmic services, with Docker Compose describing how the components are developed together."
 }

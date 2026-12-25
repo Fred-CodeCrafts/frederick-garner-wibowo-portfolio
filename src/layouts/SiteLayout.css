@@ -105,10 +105,11 @@ html.is-transitioning-out .preloader-curve { display: none; }
 .offcanvas-navigation li a { font-size: clamp(44px, 7vw, 64px); text-transform: capitalize; }
 .nav-dot { position: absolute; left: -42px; color: var(--red); font-size: 36px; opacity: 0; transform: scale(0); transition: opacity .2s ease, transform .2s ease; }
 .offcanvas-navigation li:hover .nav-dot, .offcanvas-navigation li:focus-within .nav-dot { opacity: 1; transform: scale(1); }
-.offcanvas-socials { display: flex; justify-content: space-between; gap: 12px; margin: 30px 0 0; padding: 0; list-style: none; }
+.offcanvas-socials { display: none; justify-content: space-between; gap: 12px; margin: 30px 0 0; padding: 0; list-style: none; }
 .offcanvas-socials a { display: inline-block; padding-block: 10px; font-size: 12px; }
 @media (max-width: 1023px) {
   .offcanvas-toggle { transform: scale(1); }
+  .offcanvas-socials { display: flex; }
 }
 @media (max-width: 640px) {
   .offcanvas-toggle { top: 14px; right: 14px; }

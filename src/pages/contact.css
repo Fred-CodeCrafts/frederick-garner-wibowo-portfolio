@@ -1,4 +1,4 @@
-.contact-page { background: var(--carbon); color: var(--paper); }
+.contact-page { background: var(--carbon-raised); color: var(--paper); }
 .contact-page .page-kicker { color: var(--muted-dark); }
 .contact-page-heading { padding-top: clamp(160px, 22vh, 240px); }
 .contact-page-heading .interior-title { max-width: 980px; }
