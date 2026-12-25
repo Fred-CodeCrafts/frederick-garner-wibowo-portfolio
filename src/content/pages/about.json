@@ -1,0 +1,45 @@
+{
+  "seo": {
+    "title": "About | Dennis Snellenberg",
+    "description": "Meet the independent designer and developer behind Code by Dennis."
+  },
+  "intro": {
+    "kicker": "Independent designer & developer",
+    "titleFirstLine": "Digital experiences",
+    "titleSecondLine": "with",
+    "titleHighlight": "character.",
+    "portraitLabel": "Portrait of Dennis Snellenberg",
+    "portraitAlt": "Dennis Snellenberg",
+    "copyKicker": "A little about me",
+    "copyNumber": "01 / 03",
+    "lead": "I’m Dennis, an independent creative developer partnering with ambitious people to make digital work that feels considered, useful, and distinctly their own.",
+    "workLink": "Explore selected work"
+  },
+  "services": {
+    "kicker": "How I can help",
+    "number": "02 / 03",
+    "titleFirstLine": "From first thought",
+    "titleSecondLine": "to final detail.",
+    "items": [
+      {
+        "title": "Digital direction",
+        "description": "Finding a clear point of view, then shaping it into a digital experience with purpose."
+      },
+      {
+        "title": "Design & interaction",
+        "description": "Building expressive, intuitive interfaces where every transition has a reason to be there."
+      },
+      {
+        "title": "Creative development",
+        "description": "Turning ambitious visual ideas into responsive, reliable websites that feel great to use."
+      }
+    ]
+  },
+  "approach": {
+    "kicker": "The approach",
+    "number": "03 / 03",
+    "lead": "Good digital work should be",
+    "highlight": "clear in purpose",
+    "ending": ", generous in detail, and a little unexpected."
+  }
+}

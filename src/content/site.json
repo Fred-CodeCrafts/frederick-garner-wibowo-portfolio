@@ -1,0 +1,84 @@
+{
+  "brand": {
+    "name": "Dennis Snellenberg",
+    "shortName": "Code by me",
+    "ariaLabel": "Code by me, Dennis Snellenberg",
+    "defaultTitle": "Dennis Snellenberg • Freelance Designer & Developer",
+    "defaultDescription": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis"
+  },
+  "metadata": {
+    "author": "Ali Bagheri",
+    "themeColor": "#0d0d0d",
+    "openGraphImage": "/screenshot.webp"
+  },
+  "navigation": [
+    { "href": "/", "title": "home" },
+    { "href": "/work", "title": "work" },
+    { "href": "/about", "title": "about" },
+    { "href": "/contact", "title": "contact" }
+  ],
+  "preloaderWords": [
+    "Hello",
+    "Bonjour",
+    "Ciao",
+    "Olà",
+    "سلام",
+    "やあ",
+    "Hallå",
+    "Guten tag",
+    "Hallo"
+  ],
+  "menu": {
+    "navigationLabel": "Main navigation",
+    "drawerLabel": "Navigation",
+    "socialLabel": "Social links",
+    "openLabel": "Open navigation",
+    "closeLabel": "Close navigation",
+    "toggleLabel": "Offcanvas Toggle",
+    "closeBackdropLabel": "Close navigation"
+  },
+  "socials": [
+    { "href": "https://github.com/Fred-CodeCrafts", "title": "GitHub" },
+    { "href": "https://www.linkedin.com/in/heyfrderickgw/", "title": "LinkedIn" }
+  ],
+  "contact": {
+    "email": "info@dennissnellenberg.com",
+    "phone": "+31 6 27 84 74 30",
+    "phoneHref": "tel:+31627847430",
+    "enquiryStatus": "Your email app will open with the enquiry ready to send.",
+    "enquirySubjectPrefix": "Project enquiry from",
+    "enquiryBodyLabels": {
+      "name": "Name:",
+      "email": "Email:",
+      "company": "Company:"
+    }
+  },
+  "footer": {
+    "profileAlt": "Dennis Snellenberg Profile Picture",
+    "titleFirstLine": "Let’s work",
+    "titleSecondLine": "together",
+    "cta": "Get in touch",
+    "versionLabel": "Version",
+    "versionText": "2022 © Edition",
+    "localTimeLabel": "Local time",
+    "localTime": "04:01 PM GMT+2",
+    "socialsLabel": "Socials"
+  },
+  "projectDetail": {
+    "selectedLabel": "Selected project",
+    "allProjects": "All projects",
+    "servicesLabel": "Role / services",
+    "focusLabel": "Focus",
+    "focusValue": "Digital experience",
+    "locationYearLabel": "Location / year",
+    "imageSectionLabel": "project image",
+    "titlePeriod": ".",
+    "visitLiveSite": "Visit live site",
+    "pageTitleSuffix": "Selected Work",
+    "approachLabel": "The approach",
+    "storyLeadFirstLine": "Made to feel",
+    "storyLeadSecondLine": "like",
+    "nextProject": "Next project",
+    "navigationLabel": "Project navigation"
+  }
+}

@@ -1,15 +1,15 @@
 ---
-import { navigation } from "../data/media.js";
+import { siteContent } from "../content/index.js";
 const { theme = "dark" } = Astro.props;
-const navLinks = navigation.slice(1);
+const navLinks = siteContent.navigation.slice(1);
 const brandStates = [
-  { className: "brand-default", text: "Code by me" },
-  { className: "brand-full", text: "Dennis Snellenberg" },
+  { className: "brand-default", text: siteContent.brand.shortName },
+  { className: "brand-full", text: siteContent.brand.name },
 ];
 ---
 
-<nav class:list={["navbar", `navbar-${theme}`]} aria-label="Main navigation">
-  <a class="navbar-brand" href="/" aria-label="Code by me, Dennis Snellenberg">
+<nav class:list={["navbar", `navbar-${theme}`]} aria-label={siteContent.menu.navigationLabel}>
+  <a class="navbar-brand" href="/" aria-label={siteContent.brand.ariaLabel}>
     <span class="brand-name" aria-hidden="true">
       {brandStates.map((state) => (
         <span class:list={["brand-state", state.className]}>

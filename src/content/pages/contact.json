@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Contact | Dennis Snellenberg",
+    "description": "Share a little about your next digital project and start a conversation."
+  },
+  "headingKicker": "Have a good one in mind?",
+  "titleFirstLine": "Let’s make",
+  "titleSecondLine": "it happen.",
+  "lead": "Tell me what you’re working on. A few details are enough to get the conversation started.",
+  "formAriaLabel": "Project enquiry",
+  "fields": {
+    "name": {
+      "label": "Your name",
+      "placeholder": "Name"
+    },
+    "email": {
+      "label": "Email address",
+      "placeholder": "name@example.com"
+    },
+    "company": {
+      "label": "Company",
+      "optionalLabel": "Optional",
+      "placeholder": "Your company"
+    },
+    "message": {
+      "label": "A little about the project",
+      "placeholder": "What would you like to make?"
+    }
+  },
+  "submitLabel": "Prepare enquiry",
+  "emailLabel": "Prefer email?",
+  "socialLabel": "Elsewhere"
+}

@@ -2,32 +2,34 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Contact from "../components/Contact.astro";
-import { projects } from "../data/media.js";
+import { pages, projects } from "../content/index.js";
+
+const { seo, filter, ...content } = pages.work;
 ---
 
 <SiteLayout
-  title="Selected Work | Dennis Snellenberg"
-  description="A selection of digital projects in design, interaction, and development."
+  title={seo.title}
+  description={seo.description}
 >
   <Navbar theme="light" />
   <main class="interior-page work-page">
     <header class="work-page-heading page-gutter">
-      <p class="page-kicker" data-page-kicker>Selected digital work</p>
+      <p class="page-kicker" data-page-kicker>{content.headingKicker}</p>
       <div class="work-heading-row">
-        <h1 class="interior-title" data-page-title>Selected<br /><span>work.</span></h1>
-        <p class="work-page-lead">A small collection of collaborations, made with care from first sketch to final interaction.</p>
+        <h1 class="interior-title" data-page-title>{content.titleFirstLine}<br /><span>{content.titleSecondLine}</span></h1>
+        <p class="work-page-lead">{content.lead}</p>
       </div>
-      <div class="work-filter-row" aria-label="Filter work by discipline">
-        <span class="page-kicker">Browse by</span>
+      <div class="work-filter-row" aria-label={filter.ariaLabel}>
+        <span class="page-kicker">{filter.browseLabel}</span>
         <div class="work-filters">
-          <button type="button" data-work-filter="all" aria-pressed="true">All <i>{projects.length}</i></button>
-          <button type="button" data-work-filter="design" aria-pressed="false">Design</button>
-          <button type="button" data-work-filter="development" aria-pressed="false">Development</button>
+          <button type="button" data-work-filter="all" aria-pressed="true">{filter.all} <i>{projects.length}</i></button>
+          <button type="button" data-work-filter="design" aria-pressed="false">{filter.design}</button>
+          <button type="button" data-work-filter="development" aria-pressed="false">{filter.development}</button>
         </div>
       </div>
     </header>
 
-    <section class="work-list-wrap page-gutter" aria-label="Selected projects">
+    <section class="work-list-wrap page-gutter" aria-label={content.projectsAriaLabel}>
       <ul class="work-list">
         {projects.map((project, index) => (
           <li
@@ -45,8 +47,8 @@ import { projects } from "../data/media.js";
           </li>
         ))}
       </ul>
-      <div class="work-list-cursor" aria-hidden="true">View</div>
-      <p class="work-list-note">Showing <span data-work-count>{projects.length}</span> selected projects</p>
+      <div class="work-list-cursor" aria-hidden="true">{content.previewLabel}</div>
+      <p class="work-list-note">{content.projectCountPrefix} <span data-work-count>{projects.length}</span> {content.projectCountSuffix}</p>
     </section>
   </main>
   <Contact />

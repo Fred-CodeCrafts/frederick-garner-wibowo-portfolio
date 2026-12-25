@@ -1,0 +1,21 @@
+{
+  "seo": {
+    "title": "Selected Work | Dennis Snellenberg",
+    "description": "A selection of digital projects in design, interaction, and development."
+  },
+  "headingKicker": "Selected digital work",
+  "titleFirstLine": "Selected",
+  "titleSecondLine": "work.",
+  "lead": "A small collection of collaborations, made with care from first sketch to final interaction.",
+  "filter": {
+    "ariaLabel": "Filter work by discipline",
+    "browseLabel": "Browse by",
+    "all": "All",
+    "design": "Design",
+    "development": "Development"
+  },
+  "projectsAriaLabel": "Selected projects",
+  "projectCountPrefix": "Showing",
+  "projectCountSuffix": "selected projects",
+  "previewLabel": "View"
+}

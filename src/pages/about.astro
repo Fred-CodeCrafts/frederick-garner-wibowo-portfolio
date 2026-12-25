@@ -2,70 +2,56 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Contact from "../components/Contact.astro";
+import { pages } from "../content/index.js";
+
+const { seo, intro, services, approach } = pages.about;
 ---
 
 <SiteLayout
-  title="About | Dennis Snellenberg"
-  description="Meet the independent designer and developer behind Code by Dennis."
+  title={seo.title}
+  description={seo.description}
 >
   <Navbar theme="light" />
   <main class="interior-page about-page">
     <section class="about-intro page-gutter">
-      <p class="page-kicker" data-page-kicker>Independent designer &amp; developer</p>
+      <p class="page-kicker" data-page-kicker>{intro.kicker}</p>
       <h1 class="interior-title" data-page-title>
-        Digital experiences<br />with <span>character.</span>
+        {intro.titleFirstLine}<br />{intro.titleSecondLine} <span>{intro.titleHighlight}</span>
       </h1>
       <div class="about-intro-bottom">
-        <div class="about-portrait" aria-label="Portrait of Dennis Snellenberg">
-          <img src="/images/dennis-hero-full.webp" alt="Dennis Snellenberg" loading="eager" />
+        <div class="about-portrait" aria-label={intro.portraitLabel}>
+          <img src="/images/dennis-hero-full.webp" alt={intro.portraitAlt} loading="eager" />
         </div>
         <div class="about-intro-copy">
-          <p class="page-kicker">A little about me <span>01 / 03</span></p>
-          <p class="about-lead">
-            I’m Dennis, an independent creative developer partnering with ambitious people to make
-            digital work that feels considered, useful, and distinctly their own.
-          </p>
-          <a class="text-link magnetic" href="/work"><span>Explore selected work</span><i aria-hidden="true">↗</i></a>
+          <p class="page-kicker">{intro.copyKicker} <span>{intro.copyNumber}</span></p>
+          <p class="about-lead">{intro.lead}</p>
+          <a class="text-link magnetic" href="/work"><span>{intro.workLink}</span><i aria-hidden="true">↗</i></a>
         </div>
       </div>
     </section>
 
     <section class="about-services page-gutter" aria-labelledby="about-services-title">
       <div class="section-heading">
-        <p class="page-kicker">How I can help <span>02 / 03</span></p>
-        <h2 id="about-services-title">From first thought<br />to final detail.</h2>
+        <p class="page-kicker">{services.kicker} <span>{services.number}</span></p>
+        <h2 id="about-services-title">{services.titleFirstLine}<br />{services.titleSecondLine}</h2>
       </div>
       <div class="service-list">
-        <article class="service-item" data-service-item>
-          <span class="service-number">01</span>
-          <div>
-            <h3>Digital direction</h3>
-            <p>Finding a clear point of view, then shaping it into a digital experience with purpose.</p>
-          </div>
-          <span class="service-mark" aria-hidden="true">↗</span>
-        </article>
-        <article class="service-item" data-service-item>
-          <span class="service-number">02</span>
-          <div>
-            <h3>Design &amp; interaction</h3>
-            <p>Building expressive, intuitive interfaces where every transition has a reason to be there.</p>
-          </div>
-          <span class="service-mark" aria-hidden="true">↗</span>
-        </article>
-        <article class="service-item" data-service-item>
-          <span class="service-number">03</span>
-          <div>
-            <h3>Creative development</h3>
-            <p>Turning ambitious visual ideas into responsive, reliable websites that feel great to use.</p>
-          </div>
-          <span class="service-mark" aria-hidden="true">↗</span>
-        </article>
+        {services.items.map((item, index) => (
+          <article class="service-item" data-service-item>
+            <span class="service-number">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+            <span class="service-mark" aria-hidden="true">↗</span>
+          </article>
+        ))}
       </div>
     </section>
 
     <section class="about-note page-gutter">
-      <p class="page-kicker">The approach <span>03 / 03</span></p>
-      <p>Good digital work should be <span>clear in purpose</span>, generous in detail, and a little unexpected.</p>
+      <p class="page-kicker">{approach.kicker} <span>{approach.number}</span></p>
+      <p>{approach.lead} <span>{approach.highlight}</span>{approach.ending}</p>
     </section>
   </main>
   <Contact />

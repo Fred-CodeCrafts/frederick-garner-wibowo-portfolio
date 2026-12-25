@@ -1,13 +1,16 @@
 ---
-import { imageUrl, thumbnailOptions } from "../data/media.js";
+import { pages, projects } from "../content/index.js";
+import { imageUrl } from "../utils/media.js";
+
+const { recentWork } = pages.home;
 ---
 
 <section class="thumbnail container" aria-labelledby="recent-work-title">
   <div class="thumbnail-label">
-    <h2 id="recent-work-title">Recent work</h2>
+    <h2 id="recent-work-title">{recentWork.title}</h2>
   </div>
   <ul class="thumbnail-list">
-    {thumbnailOptions.map((item, index) => (
+    {projects.map((item, index) => (
       <li class="thumbnail-item" data-thumbnail-index={index}>
         <a href={item.href}>
           <span class="thumbnail-title">{item.title}</span>
@@ -18,16 +21,16 @@ import { imageUrl, thumbnailOptions } from "../data/media.js";
   </ul>
   <div class="thumbnail-modal" aria-hidden="true">
     <div class="thumbnail-stack">
-      {thumbnailOptions.map((item) => (
+      {projects.map((item) => (
         <div class="thumbnail-frame">
-          <img src={imageUrl(item.image, 640, 640)} alt={`${item.title} thumbnail image`} loading="lazy" />
+          <img src={imageUrl(item.image, 640, 640)} alt={item.thumbnailAlt} loading="lazy" />
         </div>
       ))}
     </div>
   </div>
   <div class="thumbnail-cursor" aria-hidden="true"></div>
-  <div class="thumbnail-cursor-label" aria-hidden="true">View</div>
+  <div class="thumbnail-cursor-label" aria-hidden="true">{recentWork.previewLabel}</div>
   <a class="thumbnail-more magnetic-button magnetic" href="/work">
-    <span>More work<sup>{thumbnailOptions.length}</sup></span>
+    <span>{recentWork.moreLabel}<sup>{projects.length}</sup></span>
   </a>
 </section>

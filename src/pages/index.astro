@@ -5,11 +5,10 @@ import Header from "../components/Header.astro";
 import Description from "../components/Description.astro";
 import Thumbnail from "../components/Thumbnail.astro";
 import Contact from "../components/Contact.astro";
-
-const description = "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis";
+import { pages } from "../content/index.js";
 ---
 
-<SiteLayout title="Home | Dennis Snellenberg" description={description}>
+<SiteLayout title={pages.home.seo.title} description={pages.home.seo.description}>
   <Navbar />
   <Header />
   <main>

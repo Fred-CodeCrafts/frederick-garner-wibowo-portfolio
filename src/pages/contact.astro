@@ -1,55 +1,55 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Navbar from "../components/Navbar.astro";
-import { socialMedias } from "../data/media.js";
+import { pages, siteContent } from "../content/index.js";
+
+const { seo, fields, ...content } = pages.contact;
 ---
 
 <SiteLayout
-  title="Contact | Dennis Snellenberg"
-  description="Share a little about your next digital project and start a conversation."
+  title={seo.title}
+  description={seo.description}
 >
   <Navbar theme="dark" />
   <main class="contact-page interior-page">
     <header class="contact-page-heading page-gutter">
-      <p class="page-kicker" data-page-kicker>Have a good one in mind?</p>
-      <h1 class="interior-title" data-page-title>Let’s make<br /><span>it happen.</span></h1>
-      <p class="contact-page-lead">
-        Tell me what you’re working on. A few details are enough to get the conversation started.
-      </p>
+      <p class="page-kicker" data-page-kicker>{content.headingKicker}</p>
+      <h1 class="interior-title" data-page-title>{content.titleFirstLine}<br /><span>{content.titleSecondLine}</span></h1>
+      <p class="contact-page-lead">{content.lead}</p>
     </header>
 
-    <section class="contact-form-section page-gutter" aria-label="Project enquiry">
+    <section class="contact-form-section page-gutter" aria-label={content.formAriaLabel}>
       <form class="project-enquiry-form">
         <div class="contact-fields">
           <label class="contact-field" data-contact-field>
-            <span><i>01</i> Your name</span>
-            <input name="name" autocomplete="name" placeholder="Name" required />
+            <span><i>01</i> {fields.name.label}</span>
+            <input name="name" autocomplete="name" placeholder={fields.name.placeholder} required />
           </label>
           <label class="contact-field" data-contact-field>
-            <span><i>02</i> Email address</span>
-            <input name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
+            <span><i>02</i> {fields.email.label}</span>
+            <input name="email" type="email" autocomplete="email" placeholder={fields.email.placeholder} required />
           </label>
           <label class="contact-field" data-contact-field>
-            <span><i>03</i> Company <small>Optional</small></span>
-            <input name="company" autocomplete="organization" placeholder="Your company" />
+            <span><i>03</i> {fields.company.label} <small>{fields.company.optionalLabel}</small></span>
+            <input name="company" autocomplete="organization" placeholder={fields.company.placeholder} />
           </label>
           <label class="contact-field contact-field-message" data-contact-field>
-            <span><i>04</i> A little about the project</span>
-            <textarea name="message" rows="3" placeholder="What would you like to make?" required></textarea>
+            <span><i>04</i> {fields.message.label}</span>
+            <textarea name="message" rows="3" placeholder={fields.message.placeholder} required></textarea>
           </label>
         </div>
         <div class="contact-submit-row">
           <p class="form-status" role="status" aria-live="polite"></p>
-          <button class="magnetic-button magnetic" type="submit"><span>Prepare enquiry ↗</span></button>
+          <button class="magnetic-button magnetic" type="submit"><span>{content.submitLabel} ↗</span></button>
         </div>
       </form>
 
       <aside class="contact-direct">
-        <p class="page-kicker">Prefer email?</p>
-        <a class="contact-email-link" href="mailto:info@dennissnellenberg.com">info@dennissnellenberg.com</a>
-        <p class="page-kicker contact-direct-social-label">Elsewhere</p>
+        <p class="page-kicker">{content.emailLabel}</p>
+        <a class="contact-email-link" href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a>
+        <p class="page-kicker contact-direct-social-label">{content.socialLabel}</p>
         <ul>
-          {socialMedias.map((item) => (
+          {siteContent.socials.map((item) => (
             <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}<span aria-hidden="true">↗</span></a></li>
           ))}
         </ul>

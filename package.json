@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "content:export": "node scripts/export-content-inventory.js",
     "astro": "astro"
   },
   "dependencies": {

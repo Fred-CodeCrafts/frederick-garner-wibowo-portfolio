@@ -1,7 +1,9 @@
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getPageName, preloaderWords } from "../data/media.js";
+import { getPageName, siteContent } from "../content/index.js";
+
+const { preloaderWords } = siteContent;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -246,7 +248,7 @@ if (offcanvas && offcanvasPanel && backdrop && offcanvasCurve instanceof HTMLEle
 function setOffcanvas(open) {
   if (!toggle) return;
   toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  toggle.setAttribute("aria-label", open ? siteContent.menu.closeLabel : siteContent.menu.openLabel);
   if (reduceMotion) {
     offcanvas?.setAttribute("aria-hidden", String(!open));
     offcanvas?.toggleAttribute("inert", !open);
@@ -579,15 +581,16 @@ if (enquiryForm instanceof HTMLFormElement) {
     const company = String(fields.get("company") ?? "").trim();
     const message = String(fields.get("message") ?? "").trim();
     const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      company ? `Company: ${company}` : "",
+      `${siteContent.contact.enquiryBodyLabels.name} ${name}`,
+      `${siteContent.contact.enquiryBodyLabels.email} ${email}`,
+      company ? `${siteContent.contact.enquiryBodyLabels.company} ${company}` : "",
       "",
       message,
     ].filter((line, index) => line || index === 3).join("\n");
     const status = enquiryForm.querySelector(".form-status");
-    if (status) status.textContent = "Your email app will open with the enquiry ready to send.";
-    window.location.href = `mailto:info@dennissnellenberg.com?subject=${encodeURIComponent(`Project enquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
+    if (status) status.textContent = siteContent.contact.enquiryStatus;
+    const subject = `${siteContent.contact.enquirySubjectPrefix} ${name}`;
+    window.location.href = `mailto:${siteContent.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
 

@@ -1,5 +1,7 @@
 ---
-const phrase = "Helping brands to stand out in the digital era. Together we will set the new status quo. No nonsense, always on the cutting edge.";
+import { pages } from "../content/index.js";
+
+const { phrase, aside, button } = pages.home.intro;
 const words = phrase.split(" ");
 ---
 
@@ -18,12 +20,12 @@ const words = phrase.split(" ");
       </h2>
     </div>
     <div class="description-aside">
-      <p>The combination of my passion for design, code &amp; interaction positions me in a unique place in the web design world.</p>
+      <p>{aside}</p>
     </div>
     <div class="description-action">
       <a class="magnetic-button magnetic" href="/about">
         <canvas class="button-ball-canvas" aria-hidden="true"></canvas>
-        <span>About me</span>
+        <span>{button}</span>
       </a>
     </div>
   </div>

@@ -1,5 +1,8 @@
 ---
-import { imageUrl, socialMedias } from "../data/media.js";
+import { siteContent } from "../content/index.js";
+import { imageUrl } from "../utils/media.js";
+
+const { contact, footer } = siteContent;
 ---
 
 <div class="contact-edge-trigger" aria-hidden="true"></div>
@@ -12,13 +15,13 @@ import { imageUrl, socialMedias } from "../data/media.js";
           <img
             class="contact-profile"
             src={imageUrl("Dennis-Portfolio/images/mqtwxh5znybowgaljrbp", 240, 240)}
-            alt="Dennis Snellenberg Profile Picture"
+            alt={footer.profileAlt}
             loading="lazy"
           />
-          <h2>Let’s work</h2>
+          <h2>{footer.titleFirstLine}</h2>
         </div>
         <div class="contact-title-group contact-title-second">
-          <h2>together</h2>
+          <h2>{footer.titleSecondLine}</h2>
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h17v17M25 7 7 25" /></svg>
         </div>
       </div>
@@ -29,33 +32,33 @@ import { imageUrl, socialMedias } from "../data/media.js";
           <div class="contact-cta-parallax">
             <a class="contact-cta magnetic-button magnetic" href="/contact">
               <canvas class="button-ball-canvas" aria-hidden="true"></canvas>
-              <span>Get in touch</span>
+              <span>{footer.cta}</span>
             </a>
           </div>
         </div>
       </div>
 
       <div class="contact-addresses">
-        <a class="magnetic-button magnetic" href="mailto:info@dennissnellenberg.com"><span>info@dennissnellenberg.com</span></a>
-        <a class="magnetic-button magnetic" href="tel:+31627847430"><span>+31 6 27 84 74 30</span></a>
+        <a class="magnetic-button magnetic" href={`mailto:${contact.email}`}><span>{contact.email}</span></a>
+        <a class="magnetic-button magnetic" href={contact.phoneHref}><span>{contact.phone}</span></a>
       </div>
     </div>
 
     <div class="contact-footer">
       <div class="contact-meta">
         <div>
-          <h3>Version</h3>
-          <p>2022 © Edition</p>
+          <h3>{footer.versionLabel}</h3>
+          <p>{footer.versionText}</p>
         </div>
         <div>
-          <h3>Local time</h3>
-          <p><time>04:01 PM GMT+2</time></p>
+          <h3>{footer.localTimeLabel}</h3>
+          <p><time>{footer.localTime}</time></p>
         </div>
       </div>
       <div class="contact-social">
-        <h3>Socials</h3>
+        <h3>{footer.socialsLabel}</h3>
         <ul>
-          {socialMedias.map((item) => (
+          {siteContent.socials.map((item) => (
             <li><a class="magnetic-button magnetic" href={item.href} target="_blank" rel="noopener noreferrer"><span>{item.title}</span></a></li>
           ))}
         </ul>
