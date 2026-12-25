@@ -58,13 +58,23 @@ export const projects = [
   },
 ];
 
+export function getPageName(pathname) {
+  const [routeSegment, projectSlug] = pathname.split("/").filter(Boolean);
+  const project = routeSegment === "work"
+    ? projects.find(({ slug }) => slug === projectSlug)
+    : undefined;
+
+  if (project) return project.title;
+  return routeSegment
+    ? `${routeSegment[0].toUpperCase()}${routeSegment.slice(1)}`
+    : "Home";
+}
+
 export const thumbnailOptions = projects;
 
 export const socialMedias = [
-  { href: "https://www.awwwards.com/dennissnellenberg/", title: "Awwwards" },
-  { href: "https://www.instagram.com/codebydennis/", title: "Instagram" },
-  { href: "https://dribbble.com/dennissnellenberg", title: "Dribbble" },
-  { href: "https://www.linkedin.com/in/dennissnellenberg/", title: "LinkedIn" },
+  { href: "https://github.com/Fred-CodeCrafts", title: "GitHub" },
+  { href: "https://www.linkedin.com/in/heyfrderickgw/", title: "LinkedIn" },
 ];
 
 export const navigation = [

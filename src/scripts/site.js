@@ -1,12 +1,14 @@
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { preloaderWords } from "../data/media.js";
+import { getPageName, preloaderWords } from "../data/media.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealToggleActions = "play none play reverse";
 const lenis = reduceMotion ? null : new Lenis();
+const preloader = document.querySelector(".preloader");
 
 if (lenis) {
   lenis.on("scroll", ScrollTrigger.update);
@@ -28,11 +30,58 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
+function isInInitialViewport(element) {
+  const bounds = element.getBoundingClientRect();
+  return bounds.top < window.innerHeight && bounds.bottom > 0;
+}
+
+const initialIntroTextElements = gsap.utils.toArray([
+  ".hero-title-track",
+  ".description-word",
+].join(", ")).filter(isInInitialViewport);
+const initialIntroSelectors = [
+  ".hero-caption",
+  ".interior-page header .page-kicker",
+  ".case-topline .text-link",
+  ".interior-page header [data-page-title]",
+  ".interior-page header .work-page-lead",
+  ".interior-page header .contact-page-lead",
+  ".case-summary",
+  ".case-meta-item",
+  ".case-live-link",
+  ".description-action .magnetic-button",
+  ".about-intro-bottom",
+  ".work-filter-row",
+  ".work-list-item",
+  "[data-service-item]",
+  "[data-contact-field]",
+  "[data-case-image]",
+].join(", ");
+const initialIntroElements = gsap.utils.toArray(initialIntroSelectors).filter(isInInitialViewport);
+const initialIntroElementSet = new Set([...initialIntroElements, ...initialIntroTextElements]);
+
+function animateInitialContent() {
+  if (initialIntroElements.length) {
+    gsap.from(initialIntroElements, {
+      y: 32,
+      duration: 0.75,
+      stagger: 0.05,
+      ease: "power3.out",
+    });
+  }
+  if (initialIntroTextElements.length) {
+    gsap.from(initialIntroTextElements, {
+      yPercent: 100,
+      duration: 0.55,
+      stagger: 0.025,
+      ease: "power3.out",
+    });
+  }
+}
+
 function animatePreloader() {
-  const preloader = document.querySelector(".preloader");
   const word = preloader?.querySelector(".preloader-word");
-  const wave = preloader?.querySelector(".preloader-wave path");
-  if (!(preloader instanceof HTMLElement) || !(word instanceof HTMLElement) || !wave) return;
+  if (!(preloader instanceof HTMLElement) || !(word instanceof HTMLElement)) return;
   if (reduceMotion) {
     preloader.remove();
     return;
@@ -40,43 +89,90 @@ function animatePreloader() {
 
   document.documentElement.classList.add("is-preloading");
   lenis?.stop();
-
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  const startPath = `M0 0H${width}V${height}Q${width / 2} ${height + 300} 0 ${height}Z`;
-  const endPath = `M0 0H${width}V${height}Q${width / 2} ${height} 0 ${height}Z`;
-  wave.setAttribute("d", startPath);
+  window.scrollTo({ top: 0, behavior: "instant" });
+  if (lenis) lenis.scrollTo("top", { immediate: true, force: true });
+  else window.scrollTo({ top: 0, behavior: "instant" });
 
   const timeline = gsap.timeline({
     onComplete: () => {
       if (lenis) lenis.scrollTo("top", { immediate: true, force: true });
       else window.scrollTo({ top: 0, behavior: "instant" });
-      preloader.remove();
       document.documentElement.classList.remove("is-preloading");
+      document.documentElement.classList.remove("is-transitioning-out");
+      ScrollTrigger.refresh();
       lenis?.start();
     },
   });
 
-  preloaderWords.forEach((text, index) => {
+  const pageName = word.dataset.pageName ?? "Home";
+  const words = pageName === "Home" ? preloaderWords : [pageName];
+  words.forEach((text, index) => {
     const position = index === 0 ? 0 : 0.42 + (index - 1) * 0.22;
     timeline.call(() => { word.textContent = text; }, [], position);
-    timeline.fromTo(word, { y: 18, autoAlpha: 0 }, {
-      y: 0,
-      autoAlpha: 1,
-      duration: 0.25,
-      ease: "power2.out",
-    }, position);
   });
 
-  timeline.to(wave, { attr: { d: endPath }, duration: 0.7, ease: "power3.inOut" }, "+=0.2");
   timeline.to(preloader, {
     yPercent: -100,
     duration: 0.8,
     ease: "power4.inOut",
-  }, "<0.1");
+    onStart: animateInitialContent,
+  }, "+=0.2");
 }
 
 animatePreloader();
+
+let isNavigating = false;
+
+document.addEventListener("click", (event) => {
+  if (
+    reduceMotion ||
+    isNavigating ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    !(event.target instanceof Element)
+  ) return;
+
+  const link = event.target.closest("a[href]");
+  if (
+    !(link instanceof HTMLAnchorElement) ||
+    link.hasAttribute("download") ||
+    (link.target && link.target !== "_self")
+  ) return;
+
+  const destination = new URL(link.href, window.location.href);
+  if (
+    destination.origin !== window.location.origin ||
+    (destination.pathname === window.location.pathname &&
+      destination.search === window.location.search)
+  ) return;
+
+  if (!(preloader instanceof HTMLElement)) return;
+
+  const destinationPageName = getPageName(destination.pathname);
+  const word = preloader.querySelector(".preloader-word");
+  if (word instanceof HTMLElement) {
+    word.textContent = destinationPageName === "Home" ? preloaderWords[0] : destinationPageName;
+  }
+
+  event.preventDefault();
+  isNavigating = true;
+  document.documentElement.classList.add("is-preloading", "is-transitioning-out");
+  lenis?.stop();
+  gsap.fromTo(
+    preloader,
+    { yPercent: 100 },
+    {
+      yPercent: 0,
+      duration: 0.9,
+      ease: "power3.inOut",
+      onComplete: () => window.location.assign(destination.href),
+    },
+  );
+});
 
 const offcanvas = document.querySelector(".offcanvas");
 const offcanvasPanel = document.querySelector(".offcanvas-panel");
@@ -202,7 +298,7 @@ document.querySelectorAll(".magnetic").forEach((element) => {
     labelY = gsap.quickTo(labelOffset, "y", { duration: 0.3, ease: "power3.out", onUpdate: updateLabelOffset });
   }
   element.addEventListener("pointermove", (event) => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
     const bounds = element.getBoundingClientRect();
     const offsetX = event.clientX - (bounds.left + bounds.width / 2);
     const offsetY = event.clientY - (bounds.top + bounds.height / 2);
@@ -220,15 +316,6 @@ document.querySelectorAll(".magnetic").forEach((element) => {
 });
 
 if (!reduceMotion) {
-  gsap.from(".navbar-brand, .navbar-links li", {
-    y: -18,
-    autoAlpha: 0,
-    duration: 0.6,
-    stagger: 0.06,
-    delay: 2,
-    ease: "power3.out",
-  });
-
   const heroTrack = document.querySelector(".hero-title-track");
   if (heroTrack) {
     const heroMotion = {
@@ -272,25 +359,47 @@ if (!reduceMotion) {
   const inProgressTrack = document.querySelector(".in-progress-track");
   if (inProgressTrack) gsap.to(inProgressTrack, { xPercent: -12.5, duration: 24, repeat: -1, ease: "none" });
 
-  if (document.querySelector(".hero-caption")) {
-    gsap.from(".hero-caption", { y: 24, autoAlpha: 0, duration: 0.7, delay: 2.1, ease: "power3.out" });
-  }
   const description = document.querySelector(".description");
   if (description) {
-    gsap.from(".description-word", {
-      yPercent: 100,
-      duration: 0.5,
-      stagger: 0.01,
-      ease: "power3.out",
-      scrollTrigger: { trigger: description, start: "top 74%" },
-    });
+    const descriptionWords = gsap.utils.toArray(".description-word")
+      .filter((word) => !initialIntroElementSet.has(word));
+    if (descriptionWords.length) {
+      gsap.from(descriptionWords, {
+        yPercent: 100,
+        duration: 0.5,
+        stagger: 0.01,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: description,
+          start: "top 74%",
+          toggleActions: revealToggleActions,
+        },
+      });
+    }
     const descriptionAside = description.querySelector(".description-aside");
     if (descriptionAside) {
       gsap.from(".description-aside p", {
         y: 28,
         autoAlpha: 0,
         duration: 0.7,
-        scrollTrigger: { trigger: descriptionAside, start: "top 85%" },
+        scrollTrigger: {
+          trigger: descriptionAside,
+          start: "top 85%",
+          toggleActions: revealToggleActions,
+        },
+      });
+    }
+    const aboutButton = description.querySelector(".description-action .magnetic-button");
+    if (aboutButton) {
+      gsap.from(aboutButton, {
+        y: 32,
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: aboutButton,
+          start: "top 85%",
+          toggleActions: revealToggleActions,
+        },
       });
     }
   }
@@ -298,20 +407,17 @@ if (!reduceMotion) {
   const thumbnailList = document.querySelector(".thumbnail-list");
   const thumbnailItems = gsap.utils.toArray(".thumbnail-item");
   if (thumbnailList && thumbnailItems.length) {
-    gsap.set(thumbnailItems, { y: 0, autoAlpha: 1 });
-    ScrollTrigger.create({
-      trigger: thumbnailList,
-      start: "top 82%",
-      once: true,
-      onEnter: () => gsap.fromTo(thumbnailItems, {
-        y: 35,
-        autoAlpha: 0,
-      }, {
-        y: 0,
-        autoAlpha: 1,
-        stagger: 0.08,
-        duration: 0.65,
-      }),
+    gsap.fromTo(thumbnailItems, {
+      autoAlpha: 0,
+    }, {
+      autoAlpha: 1,
+      stagger: 0.08,
+      duration: 0.65,
+      scrollTrigger: {
+        trigger: thumbnailList,
+        start: "top 82%",
+        toggleActions: revealToggleActions,
+      },
     });
   }
 
@@ -322,7 +428,11 @@ if (!reduceMotion) {
       autoAlpha: 0,
       stagger: 0.08,
       duration: 0.8,
-      scrollTrigger: { trigger: contactSection, start: "top 80%" },
+      scrollTrigger: {
+        trigger: contactSection,
+        start: "top 80%",
+        toggleActions: revealToggleActions,
+      },
     });
     gsap.fromTo(".contact-curve", {
       height: 250,
@@ -349,30 +459,33 @@ if (!reduceMotion) {
     });
   }
 
-  const pageTitle = document.querySelector("[data-page-title]");
-  if (pageTitle) {
-    gsap.from(pageTitle, { y: 48, autoAlpha: 0, duration: 0.9, delay: 1.9, ease: "power3.out" });
-    gsap.from("[data-page-kicker]", { y: 16, autoAlpha: 0, duration: 0.55, delay: 1.95, ease: "power3.out" });
-  }
-
   document.querySelectorAll("[data-service-item], [data-contact-field], [data-work-item], .case-meta-item").forEach((item) => {
+    if (initialIntroElementSet.has(item)) return;
     gsap.from(item, {
       y: 28,
       autoAlpha: 0,
       duration: 0.65,
       ease: "power3.out",
-      scrollTrigger: { trigger: item, start: "top 88%", once: true },
+      scrollTrigger: {
+        trigger: item,
+        start: "top 88%",
+        toggleActions: revealToggleActions,
+      },
     });
   });
 
   const caseImage = document.querySelector("[data-case-image]");
-  if (caseImage) {
+  if (caseImage && !initialIntroElementSet.has(caseImage)) {
     gsap.from(caseImage, {
       scale: 1.08,
       autoAlpha: 0,
       duration: 1.1,
       ease: "power3.out",
-      scrollTrigger: { trigger: caseImage, start: "top 85%", once: true },
+      scrollTrigger: {
+        trigger: caseImage,
+        start: "top 85%",
+        toggleActions: revealToggleActions,
+      },
     });
   }
 }
@@ -397,6 +510,41 @@ workFilters.forEach((button) => {
     if (workCount) workCount.textContent = String(visibleCount);
   });
 });
+
+const hoverEnabled = window.matchMedia("(pointer: fine)");
+const workList = document.querySelector(".work-list");
+const workListCursor = document.querySelector(".work-list-cursor");
+if (workList && workListCursor instanceof HTMLElement && hoverEnabled.matches && !reduceMotion) {
+  const cursorX = gsap.quickTo(workListCursor, "left", { duration: 0.45, ease: "power3.out" });
+  const cursorY = gsap.quickTo(workListCursor, "top", { duration: 0.45, ease: "power3.out" });
+  let cursorVisible = false;
+
+  gsap.set(workListCursor, { xPercent: -50, yPercent: -50, scale: 0, autoAlpha: 0 });
+  const setWorkCursorVisible = (visible) => {
+    if (cursorVisible === visible) return;
+    cursorVisible = visible;
+    gsap.to(workListCursor, {
+      autoAlpha: visible ? 1 : 0,
+      scale: visible ? 1 : 0,
+      duration: visible ? 0.35 : 0.25,
+      ease: visible ? "power3.out" : "power3.in",
+    });
+  };
+
+  workList.addEventListener("pointermove", (event) => {
+    const target = event.target;
+    const item = target instanceof Element ? target.closest(".work-list-item") : null;
+    if (!(item instanceof HTMLElement) || item.hidden) {
+      setWorkCursorVisible(false);
+      return;
+    }
+
+    cursorX(event.clientX);
+    cursorY(event.clientY);
+    setWorkCursorVisible(true);
+  });
+  workList.addEventListener("pointerleave", () => setWorkCursorVisible(false));
+}
 
 const enquiryForm = document.querySelector(".project-enquiry-form");
 if (enquiryForm instanceof HTMLFormElement) {
@@ -426,9 +574,8 @@ const stack = document.querySelector(".thumbnail-stack");
 const cursor = document.querySelector(".thumbnail-cursor");
 const cursorLabel = document.querySelector(".thumbnail-cursor-label");
 const moreWorkButton = thumbnail?.querySelector(".thumbnail-more");
-const hoverEnabled = window.matchMedia("(pointer: fine)");
 
-if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches) {
+if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches && !reduceMotion) {
   const modalX = gsap.quickTo(modal, "left", { duration: 0.8, ease: "power3.out" });
   const modalY = gsap.quickTo(modal, "top", { duration: 0.8, ease: "power3.out" });
   const cursorX = gsap.quickTo(cursor, "left", { duration: 0.5, ease: "power3.out" });
@@ -499,7 +646,10 @@ if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches
   }, { passive: true });
 }
 
-window.addEventListener("load", () => ScrollTrigger.refresh());
+window.addEventListener("load", () => {
+  if (document.documentElement.classList.contains("is-preloading")) return;
+  ScrollTrigger.refresh();
+});
 if (document.querySelector(".button-ball-canvas")) {
   import("./button-balls.js")
     .then(({ initButtonBalls }) => initButtonBalls())

@@ -1,11 +1,13 @@
 ---
 import "../styles/global.css";
-import { navigation, preloaderWords, socialMedias } from "../data/media.js";
+import { getPageName, navigation, preloaderWords, socialMedias } from "../data/media.js";
 
 const {
   title = "Dennis Snellenberg • Freelance Designer & Developer",
   description = "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis",
 } = Astro.props;
+const pageName = getPageName(Astro.url.pathname);
+const initialPreloaderWord = pageName === "Home" ? preloaderWords[0] : pageName;
 ---
 
 <!doctype html>
@@ -19,19 +21,24 @@ const {
     <meta name="author" content="Ali Bagheri" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/screenshot.png" />
+    <meta property="og:image" content="/screenshot.webp" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <script is:inline>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.scrollTo({ top: 0, behavior: "instant" });
+    </script>
   </head>
   <body>
     <div class="preloader" aria-hidden="true">
-      <div class="preloader-wordmark">
-        <span class="preloader-symbol">©</span>
-        <p class="preloader-word">{preloaderWords[0]}</p>
+      <div class="preloader-panel">
+        <div class="preloader-top-curve"></div>
+        <div class="preloader-wordmark">
+          <span class="preloader-symbol" aria-hidden="true"></span>
+          <p class="preloader-word" data-page-name={pageName}>{initialPreloaderWord}</p>
+        </div>
+        <div class="preloader-curve"></div>
       </div>
-      <svg class="preloader-wave" aria-hidden="true" preserveAspectRatio="none">
-        <path></path>
-      </svg>
     </div>
 
     <slot />
