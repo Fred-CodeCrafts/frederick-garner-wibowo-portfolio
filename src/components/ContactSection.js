@@ -20,8 +20,10 @@ if (jakartaTime instanceof HTMLTimeElement) {
 
 if (!reduceMotion) {
   const contactSection = document.querySelector(".contact");
-  if (contactSection) {
+  const contactCurve = document.querySelector(".contact-curve");
+  if (contactSection && contactCurve) {
     const contactCurveEnd = document.querySelector(".about-page") ? "top 50%" : "top top";
+    const contactCurveHeight = getComputedStyle(contactCurve).height;
     gsap.from(".contact-title-group", {
       y: 60,
       autoAlpha: 0,
@@ -33,12 +35,17 @@ if (!reduceMotion) {
         toggleActions: "play none play reverse",
       },
     });
-    gsap.fromTo(".contact-curve", {
-      height: 250,
+    gsap.fromTo(contactCurve, {
+      height: contactCurveHeight,
     }, {
       height: 0,
       ease: "none",
-      scrollTrigger: { trigger: ".contact-edge-trigger", start: "top bottom", end: contactCurveEnd, scrub: true },
+      scrollTrigger: {
+        trigger: ".contact-edge-trigger",
+        start: () => window.matchMedia("(max-width: 640px)").matches ? "top 85%" : "top bottom",
+        end: contactCurveEnd,
+        scrub: true,
+      },
     });
     gsap.fromTo(".contact-cta-parallax", {
       x: -50,

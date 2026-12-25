@@ -1,5 +1,6 @@
 import siteContent from "../../content/site.json";
 import { gsap, ScrollTrigger, reduceMotion } from "./motion.js";
+import { lenis } from "./lenis.js";
 
 const { menu } = siteContent;
 const offcanvas = document.querySelector(".offcanvas");
@@ -18,9 +19,15 @@ const offcanvasTimeline = gsap.timeline({
     offcanvas?.setAttribute("inert", "");
     offcanvas?.setAttribute("aria-hidden", "true");
     if (offcanvas instanceof HTMLElement) offcanvas.style.visibility = "hidden";
+    unlockPageScroll();
     toggle?.focus();
   },
 });
+
+function unlockPageScroll() {
+  document.documentElement.classList.remove("is-menu-open");
+  if (!document.documentElement.classList.contains("is-preloading")) lenis?.start();
+}
 
 if (offcanvas && offcanvasPanel && backdrop && offcanvasCurve instanceof HTMLElement) {
   offcanvasTimeline
@@ -52,10 +59,15 @@ function setOffcanvas(open) {
   if (!toggle) return;
   toggle.setAttribute("aria-expanded", String(open));
   toggle.setAttribute("aria-label", open ? menu.closeLabel : menu.openLabel);
+  if (open) {
+    document.documentElement.classList.add("is-menu-open");
+    lenis?.stop();
+  }
   if (reduceMotion) {
     offcanvas?.setAttribute("aria-hidden", String(!open));
     offcanvas?.toggleAttribute("inert", !open);
     if (offcanvas instanceof HTMLElement) offcanvas.style.visibility = open ? "visible" : "hidden";
+    if (!open) unlockPageScroll();
     if (offcanvasPanel instanceof HTMLElement) offcanvasPanel.style.transform = `translateX(${open ? 0 : 110}%)`;
     if (offcanvasCurve instanceof HTMLElement) {
       offcanvasCurve.style.width = "0px";

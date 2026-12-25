@@ -110,16 +110,16 @@
   .contact-cta-row { margin: 76px 0 26px; }
   .contact-cta-anchor { right: 0; translate: 0 -50%; }
   .contact-cta {
-    width: clamp(112px, 32vw, 144px);
-    height: clamp(112px, 32vw, 144px);
-    padding: 16px;
+    width: clamp(96px, 27.5vw, 124px);
+    height: clamp(96px, 27.5vw, 124px);
+    padding: 12px;
   }
-  .contact-addresses { gap: 10px; }
+  .contact-addresses { justify-content: center; gap: 10px; }
   .contact-addresses .magnetic-button {
-    width: clamp(116px, 32vw, 136px);
-    height: clamp(116px, 32vw, 136px);
-    padding: 16px;
-    font-size: 11px;
+    width: clamp(104px, 28vw, 124px);
+    height: clamp(104px, 28vw, 124px);
+    padding: 12px;
+    font-size: 10px;
   }
   .contact-footer { flex-direction: column; padding: 42px 24px 20px; font-size: 11px; }
   .contact-meta { flex-wrap: wrap; gap: 16px 24px; }
