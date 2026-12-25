@@ -20,12 +20,13 @@ if (!reduceMotion && thumbnailList && thumbnailItems.length) {
 const hoverEnabled = window.matchMedia("(pointer: fine)");
 const thumbnail = document.querySelector(".thumbnail");
 const modal = document.querySelector(".thumbnail-modal");
-const stack = document.querySelector(".thumbnail-stack");
+const previewViewport = document.querySelector(".thumbnail-stack");
+const previewTrack = document.querySelector(".thumbnail-track");
 const cursor = document.querySelector(".thumbnail-cursor");
 const cursorLabel = document.querySelector(".thumbnail-cursor-label");
 const moreWorkButton = thumbnail?.querySelector(".thumbnail-more");
 
-if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches && !reduceMotion) {
+if (thumbnail && modal && previewViewport && previewTrack && cursor && cursorLabel && hoverEnabled.matches && !reduceMotion) {
   const modalX = gsap.quickTo(modal, "left", { duration: 0.8, ease: "power3.out" });
   const modalY = gsap.quickTo(modal, "top", { duration: 0.8, ease: "power3.out" });
   const cursorX = gsap.quickTo(cursor, "left", { duration: 0.5, ease: "power3.out" });
@@ -76,9 +77,10 @@ if (thumbnail && modal && stack && cursor && cursorLabel && hoverEnabled.matches
     const index = Number(item.getAttribute("data-thumbnail-index"));
     if (index !== previewIndex) {
       previewIndex = index;
-      const image = stack.children[index]?.querySelector("img");
+      modal.dataset.previewProject = item.dataset.projectSlug;
+      const image = previewTrack.children[index]?.querySelector("img");
       if (image instanceof HTMLImageElement) image.loading = "eager";
-      gsap.to(stack, { y: -index * stack.clientHeight, duration: 0.65, ease: "power3.out" });
+      gsap.to(previewTrack, { y: -index * previewViewport.clientHeight, duration: 0.65, ease: "power3.out" });
     }
 
     if (moreWorkButton instanceof HTMLElement) {

@@ -9,13 +9,15 @@
   "focus": "Healthcare platform integration",
   "services": [
     "Next.js",
+    "React",
+    "TypeScript",
     "Go",
     "Python",
     "Docker Compose"
   ],
   "image": "/images/projects/mediklik-architecture.svg",
-  "thumbnailAlt": "Mediklik service diagram connecting a Next.js interface to Go and Python services.",
-  "imageAlt": "Conceptual Mediklik architecture showing a Next.js healthcare interface connected to Go and Python services within a Docker Compose boundary.",
-  "summary": "A healthcare platform connecting a Next.js interface with Go backend services and Python-based algorithms.",
-  "approach": "The project separates the user-facing experience from backend and algorithmic services, with Docker Compose describing how the components are developed together."
+  "thumbnailAlt": "Mediklik architecture across its frontend, Go backend, Python algorithm service, Docker Compose root, and TypeScript testing repositories.",
+  "imageAlt": "Mediklik five-repository architecture: Next.js and React frontend, Go backend, Python algorithm service assembled by the Docker Compose root, with a separate TypeScript automated testing suite.",
+  "summary": "A multi-repository healthcare platform with a Next.js frontend, Go backend, Python algorithm service, Docker Compose root, and automated TypeScript tests.",
+  "approach": "The frontend calls the Go service, which connects to the Python algorithm component. The Docker Compose root assembles the application services for development, while a separate TypeScript repository contains the automated testing suite."
 }

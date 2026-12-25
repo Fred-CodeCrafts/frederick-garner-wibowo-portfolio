@@ -12,7 +12,7 @@ const featuredProjects = projects.slice(0, 4);
   </div>
   <ul class="thumbnail-list">
     {featuredProjects.map((item, index) => (
-      <li class="thumbnail-item" data-thumbnail-index={index}>
+      <li class="thumbnail-item" data-thumbnail-index={index} data-project-slug={item.slug}>
         <a href={item.href} data-page-name={item.title}>
           <span class="thumbnail-title">{item.title}</span>
           <span class="thumbnail-category">{item.category}</span>
@@ -20,25 +20,27 @@ const featuredProjects = projects.slice(0, 4);
       </li>
     ))}
   </ul>
-  <div class="thumbnail-modal" aria-hidden="true">
+  <div class="thumbnail-modal" data-preview-project={featuredProjects[0].slug} aria-hidden="true">
     <div class="thumbnail-stack">
-      {featuredProjects.map((item, index) => (
-        <div class="thumbnail-frame">
-          {item.image ? (
-            <img
-              src={item.image}
-              alt={item.thumbnailAlt ?? ""}
-              loading="lazy"
-            />
-          ) : (
-            <div class="thumbnail-frame-placeholder">
-              <span class="thumbnail-frame-label mono">PROJECT 0{index + 1}</span>
-              <strong>{item.title}</strong>
-              <span>{item.category}</span>
-            </div>
-          )}
-        </div>
-      ))}
+      <div class="thumbnail-track">
+        {featuredProjects.map((item, index) => (
+          <div class="thumbnail-frame" data-project-slug={item.slug}>
+            {item.image ? (
+              <img
+                src={item.image}
+                alt={item.thumbnailAlt ?? ""}
+                loading="lazy"
+              />
+            ) : (
+              <div class="thumbnail-frame-placeholder">
+                <span class="thumbnail-frame-label mono">PROJECT 0{index + 1}</span>
+                <strong>{item.title}</strong>
+                <span>{item.category}</span>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   </div>
   <div class="thumbnail-cursor" aria-hidden="true"></div>

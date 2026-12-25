@@ -13,46 +13,50 @@
     </marker>
   </defs>
   <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
-  <path d="M0 180H1600M0 820H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
-  <text x="104" y="92" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">HEALTHCARE PLATFORM / SERVICE MAP</text>
+  <path d="M0 180H1600M0 900H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="104" y="92" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">MEDIKLIK / FIVE REPOSITORY MAP</text>
   <text x="104" y="160" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-2">Mediklik</text>
-  <text x="1496" y="112" text-anchor="end" fill="#929B98" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">01 — 03</text>
+  <text x="1496" y="112" text-anchor="end" fill="#929B98" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">01 — 05 REPOSITORIES</text>
 
   <rect x="104" y="246" width="1392" height="506" rx="28" stroke="#A5E4CF" stroke-opacity=".38" stroke-width="2" stroke-dasharray="8 12"/>
-  <rect x="136" y="224" width="364" height="44" rx="22" fill="#19312D"/>
-  <text x="164" y="253" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">DOCKER COMPOSE / DEVELOPMENT BOUNDARY</text>
+  <rect x="136" y="224" width="420" height="44" rx="22" fill="#19312D"/>
+  <text x="164" y="253" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">MEDIKLIK-DOCKER / ROOT COMPOSITION</text>
 
   <g>
     <rect x="146" y="366" width="352" height="290" rx="22" fill="#F2F0E9"/>
     <circle cx="198" cy="420" r="22" fill="url(#mint)"/>
     <path d="M188 420h20M198 410v20" stroke="#10211E" stroke-width="3" stroke-linecap="round"/>
-    <text x="178" y="490" fill="#69736F" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">01 / EXPERIENCE</text>
-    <text x="178" y="551" fill="#111716" font-family="Arial,sans-serif" font-size="43" font-weight="700">Next.js</text>
-    <text x="178" y="600" fill="#69736F" font-family="Arial,sans-serif" font-size="20">Healthcare web interface</text>
+    <text x="178" y="490" fill="#69736F" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">MEDIKLIK-FRONTEND</text>
+    <text x="178" y="551" fill="#111716" font-family="Arial,sans-serif" font-size="39" font-weight="700">Next.js / React</text>
+    <text x="178" y="600" fill="#69736F" font-family="Arial,sans-serif" font-size="20">TypeScript healthcare UI</text>
   </g>
   <g>
     <rect x="624" y="366" width="352" height="290" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".6" stroke-width="2"/>
     <circle cx="676" cy="420" r="22" fill="#A5E4CF"/>
     <path d="M665 420h22M676 409v22" stroke="#12201D" stroke-width="3" stroke-linecap="round"/>
-    <text x="656" y="490" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">02 / SERVICE API</text>
+    <text x="656" y="490" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">MEDIKLIK-BACKEND</text>
     <text x="656" y="551" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="43" font-weight="700">Go</text>
-    <text x="656" y="600" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="20">Backend services</text>
+    <text x="656" y="600" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="20">Go service API</text>
   </g>
   <g>
     <rect x="1102" y="366" width="352" height="290" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".6" stroke-width="2"/>
     <circle cx="1154" cy="420" r="22" fill="#A5E4CF"/>
     <path d="M1143 420h22M1154 409v22" stroke="#12201D" stroke-width="3" stroke-linecap="round"/>
-    <text x="1134" y="490" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">03 / ALGORITHMS</text>
+    <text x="1134" y="490" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">MEDIKLIK-ALGORITHM</text>
     <text x="1134" y="551" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="43" font-weight="700">Python</text>
-    <text x="1134" y="600" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="20">Algorithmic services</text>
+    <text x="1134" y="600" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="20">Python component</text>
   </g>
 
   <path d="M510 510H604" stroke="#A5E4CF" stroke-width="3" marker-end="url(#arrow)"/>
   <path d="M988 510H1082" stroke="#A5E4CF" stroke-width="3" marker-end="url(#arrow)"/>
   <text x="557" y="484" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">API</text>
-  <text x="1035" y="484" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">SERVICE CALLS</text>
+  <text x="1035" y="484" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">ALGORITHM CALLS</text>
 
-  <text x="104" y="886" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="22">Separate concerns.</text>
-  <text x="104" y="924" fill="#929B98" font-family="Arial,sans-serif" font-size="18">One product surface, distinct service responsibilities.</text>
-  <text x="1496" y="916" text-anchor="end" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">NEXT.JS  ·  GO  ·  PYTHON</text>
+  <path d="M800 752V776" stroke="#A5E4CF" stroke-width="2" stroke-dasharray="5 7" marker-end="url(#arrow)"/>
+  <rect x="300" y="786" width="1000" height="96" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".48" stroke-width="1.5"/>
+  <text x="342" y="824" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">MEDIKLIK-TESTING</text>
+  <text x="342" y="856" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Automated test suite · TypeScript</text>
+
+  <text x="104" y="950" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="22">Separate repositories. One connected platform.</text>
+  <text x="1496" y="970" text-anchor="end" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">NEXT.JS  ·  GO  ·  PYTHON  ·  DOCKER  ·  TYPESCRIPT</text>
 </svg>

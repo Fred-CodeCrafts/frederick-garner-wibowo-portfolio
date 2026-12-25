@@ -1,0 +1,28 @@
+{
+  "order": 5,
+  "slug": "moodlens",
+  "href": "/work/moodlens",
+  "title": "MoodLens",
+  "location": "Jakarta, Indonesia",
+  "year": "2025",
+  "category": "Mobile Applications & Applied AI",
+  "focus": "Emotion journaling & mood reflection",
+  "services": [
+    "Kotlin",
+    "Jetpack Compose",
+    "Room",
+    "CameraX",
+    "TensorFlow Lite"
+  ],
+  "links": [
+    {
+      "label": "View repository",
+      "href": "https://github.com/Fred-CodeCrafts/MoodLens"
+    }
+  ],
+  "image": "/images/projects/moodlens-architecture.svg",
+  "thumbnailAlt": "MoodLens Android app flow from camera scan through on-device emotion classification to a local journal.",
+  "imageAlt": "MoodLens Android project diagram showing a Jetpack Compose interface, CameraX capture, a bundled TensorFlow Lite emotion classifier, and Room-backed journal and mood statistics.",
+  "summary": "An Android emotion-journaling prototype with camera-based emotion classification, local journal storage, and mood insights.",
+  "approach": "Jetpack Compose routes users through camera scan, journaling, reflection, and insights. A bundled TensorFlow Lite classifier processes captured images on device; Room stores journal entries and mood-scan statistics."
+}

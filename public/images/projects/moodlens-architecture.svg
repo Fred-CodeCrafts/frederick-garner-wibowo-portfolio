@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="moodBg" x1="80" y1="40" x2="1500" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25213B"/>
+      <stop offset="1" stop-color="#101115"/>
+    </linearGradient>
+    <linearGradient id="moodAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E7A9C7"/>
+      <stop offset="1" stop-color="#9C8BE8"/>
+    </linearGradient>
+    <marker id="moodArrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#D7B8E3" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#moodBg)"/>
+  <path d="M0 178H1600M0 900H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="86" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">MOODLENS / EMOTION JOURNAL</text>
+  <text x="100" y="153" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="55" font-weight="700" letter-spacing="-2">Notice. Reflect. Journal.</text>
+  <text x="1498" y="110" text-anchor="end" fill="#C2B9D0" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">ANDROID / KOTLIN</text>
+
+  <rect x="100" y="220" width="390" height="640" rx="42" fill="#0D0E13" stroke="#8C82A8" stroke-width="2"/>
+  <rect x="118" y="238" width="354" height="604" rx="30" fill="#F3EFF5"/>
+  <rect x="230" y="251" width="130" height="12" rx="6" fill="#292638"/>
+  <text x="150" y="310" fill="#7B668E" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">MOODLENS</text>
+  <text x="150" y="355" fill="#17151B" font-family="Arial,sans-serif" font-size="30" font-weight="700">A moment for you</text>
+  <text x="150" y="386" fill="#77717D" font-family="Arial,sans-serif" font-size="16">How are you feeling today?</text>
+
+  <rect x="146" y="420" width="298" height="170" rx="20" fill="#E9E0EE"/>
+  <text x="170" y="457" fill="#70627C" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">QUICK CHECK-IN</text>
+  <circle cx="190" cy="505" r="15" fill="#9C8BE8"/>
+  <circle cx="248" cy="505" r="15" fill="#8DC9B4"/>
+  <circle cx="306" cy="505" r="15" fill="#E8C578"/>
+  <circle cx="364" cy="505" r="15" fill="#E7A9C7"/>
+  <text x="170" y="552" fill="#4F4856" font-family="Arial,sans-serif" font-size="14">Choose a feeling or start a scan</text>
+
+  <rect x="146" y="610" width="298" height="62" rx="18" fill="#725A91"/>
+  <text x="295" y="649" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="17" font-weight="700">Scan your mood</text>
+  <rect x="146" y="690" width="298" height="96" rx="18" fill="#FFFFFF"/>
+  <text x="170" y="728" fill="#292330" font-family="Arial,sans-serif" font-size="18" font-weight="700">Recent reflections</text>
+  <text x="170" y="758" fill="#77717D" font-family="Arial,sans-serif" font-size="15">Journal · Insights · Notes</text>
+
+  <text x="600" y="252" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">DEVICE-LOCAL MOOD FLOW</text>
+
+  <rect x="590" y="306" width="270" height="260" rx="22" fill="#1B1A23" stroke="#C29ABF" stroke-opacity=".72" stroke-width="1.5"/>
+  <text x="620" y="350" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">01 / CAPTURE</text>
+  <text x="620" y="401" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="28" font-weight="700">CameraX</text>
+  <text x="620" y="446" fill="#C4BDC9" font-family="Arial,sans-serif" font-size="16">User-captured image</text>
+  <text x="620" y="474" fill="#C4BDC9" font-family="Arial,sans-serif" font-size="16">for a mood scan</text>
+  <rect x="620" y="508" width="210" height="34" rx="17" fill="#302539"/>
+  <text x="725" y="531" text-anchor="middle" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">ANDROID APP</text>
+
+  <rect x="920" y="306" width="270" height="260" rx="22" fill="#211D2A" stroke="#C29ABF" stroke-opacity=".72" stroke-width="1.5"/>
+  <text x="950" y="350" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">02 / CLASSIFY</text>
+  <text x="950" y="401" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="25" font-weight="700">TensorFlow Lite</text>
+  <text x="950" y="446" fill="#C4BDC9" font-family="Arial,sans-serif" font-size="16">Bundled emotion</text>
+  <text x="950" y="474" fill="#C4BDC9" font-family="Arial,sans-serif" font-size="16">classifier runs on device</text>
+  <rect x="950" y="508" width="210" height="34" rx="17" fill="#302539"/>
+  <text x="1055" y="531" text-anchor="middle" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">EMOTION LABEL</text>
+
+  <rect x="1250" y="306" width="270" height="260" rx="22" fill="#1B1A23" stroke="#C29ABF" stroke-opacity=".72" stroke-width="1.5"/>
+  <text x="1280" y="350" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">03 / SAVE</text>
+  <text x="1280" y="401" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="28" font-weight="700">Room</text>
+  <text x="1280" y="446" fill="#C4BDC9" font-family="Arial,sans-serif" font-size="16">Journal entries</text>
+  <text x="1280" y="474" fill="#C4BDC9" font-family="Arial,sans-serif" font-size="16">and mood statistics</text>
+  <rect x="1280" y="508" width="210" height="34" rx="17" fill="#302539"/>
+  <text x="1385" y="531" text-anchor="middle" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">LOCAL DATABASE</text>
+
+  <path d="M862 435H908" stroke="#D7B8E3" stroke-width="3" marker-end="url(#moodArrow)"/>
+  <path d="M1192 435H1238" stroke="#D7B8E3" stroke-width="3" marker-end="url(#moodArrow)"/>
+  <path d="M490 720H560V610H1385V578" stroke="#D7B8E3" stroke-opacity=".72" stroke-width="2" stroke-dasharray="7 8" marker-end="url(#moodArrow)"/>
+
+  <rect x="590" y="642" width="930" height="168" rx="22" fill="#191821" stroke="#8C82A8" stroke-opacity=".5" stroke-width="1.5"/>
+  <text x="626" y="686" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">JETPACK COMPOSE / APP NAVIGATION</text>
+  <text x="626" y="728" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="20">Camera Scan</text>
+  <text x="850" y="728" fill="#BEB7C8" font-family="Arial,sans-serif" font-size="20">Journal</text>
+  <text x="1022" y="728" fill="#BEB7C8" font-family="Arial,sans-serif" font-size="20">Reflection</text>
+  <text x="1232" y="728" fill="#BEB7C8" font-family="Arial,sans-serif" font-size="20">Insights</text>
+  <text x="626" y="772" fill="#938B9D" font-family="Arial,sans-serif" font-size="15">A personal reflection tool - not a clinical diagnosis.</text>
+
+  <text x="100" y="944" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="19">Kotlin  ·  Jetpack Compose  ·  CameraX  ·  TensorFlow Lite  ·  Room</text>
+  <text x="1498" y="944" text-anchor="end" fill="#E7A9C7" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">MOOD JOURNAL / LOCAL DATA</text>
+</svg>

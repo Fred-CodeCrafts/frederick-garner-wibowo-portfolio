@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="roseAwsBg" x1="80" y1="40" x2="1500" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25191A"/>
+      <stop offset="1" stop-color="#101112"/>
+    </linearGradient>
+    <marker id="roseAwsArrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#F27A68" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#roseAwsBg)"/>
+  <path d="M0 178H1600M0 846H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="86" fill="#F27A68" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">ROSE / AWS REFERENCE ARCHITECTURE</text>
+  <text x="100" y="153" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="55" font-weight="700" letter-spacing="-2">Deployed AWS analytics path</text>
+  <text x="1498" y="110" text-anchor="end" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">IMPLEMENTED / ACCOUNT INACTIVE</text>
+
+  <rect x="82" y="210" width="1436" height="178" rx="26" fill="#171819" stroke="#64504D" stroke-width="1.5"/>
+  <text x="112" y="246" fill="#F27A68" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">DEPLOYMENT AND GOVERNANCE</text>
+
+  <rect x="112" y="270" width="420" height="92" rx="18" fill="#211D1E" stroke="#8A504A" stroke-width="1.5"/>
+  <text x="138" y="305" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="23" font-weight="700">AWS CloudFormation</text>
+  <text x="138" y="332" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">Provisions S3, Glue, and Athena resources.</text>
+  <text x="138" y="352" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">Defines scoped IAM roles for the stack.</text>
+
+  <rect x="590" y="270" width="420" height="92" rx="18" fill="#211D1E" stroke="#8A504A" stroke-width="1.5"/>
+  <text x="616" y="305" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="23" font-weight="700">IAM least privilege</text>
+  <text x="616" y="337" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="15">Read-only evidence; writes scoped to query results.</text>
+
+  <rect x="1068" y="270" width="420" height="92" rx="18" fill="#211D1E" stroke="#8A504A" stroke-width="1.5"/>
+  <text x="1094" y="305" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="23" font-weight="700">AWS CloudTrail</text>
+  <text x="1094" y="337" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="15">Audits AWS API and console activity.</text>
+
+  <rect x="82" y="424" width="1436" height="380" rx="28" stroke="#F27A68" stroke-opacity=".48" stroke-width="2" stroke-dasharray="10 12"/>
+  <rect x="112" y="404" width="438" height="42" rx="21" fill="#3A2221"/>
+  <text x="140" y="431" fill="#F27A68" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">IMPLEMENTED DATA PATH / SOURCE REMAINS READ-ONLY</text>
+
+  <rect x="100" y="500" width="260" height="244" rx="22" fill="#1B1D1E" stroke="#F27A68" stroke-opacity=".7" stroke-width="1.5"/>
+  <text x="126" y="540" fill="#F27A68" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">LOCAL CORE</text>
+  <text x="126" y="582" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="30" font-weight="700">ROSe</text>
+  <text x="126" y="620" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="16">Read-only security</text>
+  <text x="126" y="645" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="16">analysis</text>
+  <rect x="126" y="680" width="208" height="38" rx="19" fill="#3A2221"/>
+  <text x="230" y="705" text-anchor="middle" fill="#F27A68" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">FINDINGS EXPORT / IMPLEMENTED</text>
+
+  <rect x="380" y="500" width="260" height="244" rx="22" fill="#1B1D1E" stroke="#8A504A" stroke-width="1.5"/>
+  <text x="406" y="540" fill="#F27A68" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">STORAGE</text>
+  <text x="406" y="582" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="26" font-weight="700">Amazon S3</text>
+  <text x="406" y="620" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="16">Evidence snapshots</text>
+  <text x="406" y="653" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">SSE-KMS encryption</text>
+  <text x="406" y="678" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">Block public access</text>
+
+  <rect x="660" y="500" width="260" height="244" rx="22" fill="#1B1D1E" stroke="#8A504A" stroke-width="1.5"/>
+  <text x="686" y="540" fill="#F27A68" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">METADATA</text>
+  <text x="686" y="582" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="25" font-weight="700">AWS Glue</text>
+  <text x="686" y="620" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="16">Data Catalog</text>
+  <text x="686" y="653" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">Schemas and partitions</text>
+  <text x="686" y="678" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">for S3 evidence</text>
+
+  <rect x="940" y="500" width="260" height="244" rx="22" fill="#1B1D1E" stroke="#8A504A" stroke-width="1.5"/>
+  <text x="966" y="540" fill="#F27A68" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">QUERY</text>
+  <text x="966" y="582" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="25" font-weight="700">Amazon Athena</text>
+  <text x="966" y="620" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="15">SQL over read-only evidence</text>
+  <text x="966" y="653" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">Uses Glue Catalog metadata</text>
+  <text x="966" y="678" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">Writes results to separate S3</text>
+
+  <rect x="1220" y="500" width="260" height="244" rx="22" fill="#1B1D1E" stroke="#8A504A" stroke-width="1.5"/>
+  <text x="1246" y="540" fill="#F27A68" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">ISOLATED OUTPUT</text>
+  <text x="1246" y="582" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="26" font-weight="700">Amazon S3</text>
+  <text x="1246" y="620" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="16">Query results</text>
+  <text x="1246" y="653" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">Separate results</text>
+  <text x="1246" y="678" fill="#BBAEAA" font-family="Arial,sans-serif" font-size="14">bucket or prefix</text>
+
+  <path d="M362 620H378M642 620H658M922 620H938M1202 620H1218" stroke="#F27A68" stroke-width="3" marker-end="url(#roseAwsArrow)"/>
+
+  <text x="100" y="884" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="20">This AWS workflow was deployed; the AWS account is now inactive.</text>
+  <text x="1498" y="914" text-anchor="end" fill="#F27A68" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">S3 EVIDENCE  -  GLUE  -  ATHENA  -  S3 RESULTS</text>
+</svg>
