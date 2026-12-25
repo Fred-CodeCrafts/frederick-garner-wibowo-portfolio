@@ -1,0 +1,25 @@
+{
+  "order": 9,
+  "slug": "bybrandy",
+  "href": "/work/bybrandy",
+  "title": "ByBrandy",
+  "location": "Jakarta, Indonesia",
+  "year": "2025",
+  "category": "Web & E-Commerce Sites",
+  "focus": "Community storefront & administration",
+  "services": [
+    "Laravel 11",
+    "PHP",
+    "Blade",
+    "Livewire",
+    "Vite",
+    "MySQL",
+    "SMTP",
+    "WhatsApp checkout"
+  ],
+  "image": "/images/projects/bybrandy-architecture.svg",
+  "thumbnailAlt": "ByBrandy web application architecture, connecting its storefront and administrator workflows to Laravel, relational storage, email, and WhatsApp checkout.",
+  "imageAlt": "ByBrandy architecture diagram showing customer and administrator workflows through a Laravel application, with relational storage, SMTP contact email, and WhatsApp checkout handoff.",
+  "summary": "A community-focused storefront and admin application built with Laravel, combining product discovery, account and cart flows, product management, and a WhatsApp checkout handoff.",
+  "approach": "Blade and Livewire power the storefront and admin workflows, with Laravel authentication and role-protected administration backed by Eloquent and a relational database. Contact messages are sent by email, while checkout hands off to WhatsApp."
+}

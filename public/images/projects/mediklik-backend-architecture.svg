@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="1500" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202B2B"/>
+      <stop offset="1" stop-color="#0D1112"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#A5E4CF"/>
+      <stop offset="1" stop-color="#42B88F"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#A5E4CF" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+  <path d="M0 190H1600M0 900H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="92" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">MEDIKLIK-BACKEND / REPOSITORY VIEW</text>
+  <text x="100" y="158" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="56" font-weight="700">Go service scaffold</text>
+  <text x="1496" y="112" text-anchor="end" fill="#929B98" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">GO · GIN · POSTGRESQL</text>
+
+  <rect x="92" y="310" width="250" height="180" rx="22" fill="#F2F0E9"/>
+  <text x="126" y="360" fill="#69736F" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">ENTRY POINT</text>
+  <text x="126" y="416" fill="#111716" font-family="Arial,sans-serif" font-size="30" font-weight="700">main.go</text>
+  <text x="126" y="455" fill="#69736F" font-family="Arial,sans-serif" font-size="17">Config · DB · logger</text>
+
+  <rect x="400" y="250" width="360" height="300" rx="24" fill="#172421" stroke="#A5E4CF" stroke-opacity=".6" stroke-width="2"/>
+  <text x="438" y="300" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">GIN ROUTER</text>
+  <text x="438" y="358" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="30" font-weight="700">Middleware stack</text>
+  <text x="438" y="404" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="18">CORS · recovery · logger</text>
+  <text x="438" y="437" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="18">error handling · timeout</text>
+  <rect x="438" y="465" width="284" height="52" rx="12" fill="#392F22"/>
+  <text x="456" y="498" fill="#E9C889" font-family="Arial,sans-serif" font-size="15">No routes registered in this snapshot</text>
+
+  <rect x="820" y="250" width="300" height="150" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".55"/>
+  <text x="856" y="298" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">SERVER</text>
+  <text x="856" y="352" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="27" font-weight="700">net/http</text>
+  <text x="856" y="382" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">timeouts + graceful shutdown</text>
+
+  <rect x="820" y="445" width="300" height="150" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".55"/>
+  <text x="856" y="493" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">PERSISTENCE</text>
+  <text x="856" y="547" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="27" font-weight="700">PostgreSQL</text>
+  <text x="856" y="577" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">connection initialized at startup</text>
+
+  <rect x="1180" y="270" width="340" height="340" rx="24" fill="#1A1D26" stroke="#A5E4CF" stroke-opacity=".35"/>
+  <text x="1218" y="320" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">AUTH MODULE SCAFFOLD</text>
+  <text x="1218" y="375" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="23" font-weight="700">DTOs · model · mapper</text>
+  <text x="1218" y="419" fill="#B6C4BF" font-family="Arial,sans-serif" font-size="18">Use-case and Postgres packages</text>
+  <text x="1218" y="452" fill="#B6C4BF" font-family="Arial,sans-serif" font-size="18">are present as package stubs</text>
+  <path d="M1218 490H1480" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <text x="1218" y="532" fill="#E9C889" font-family="Arial,sans-serif" font-size="16">Not wired to router endpoints</text>
+  <text x="1218" y="566" fill="#8E9298" font-family="Arial,sans-serif" font-size="15">Algorithm client not found in source</text>
+
+  <path d="M342 400H386" stroke="#A5E4CF" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M760 400H806" stroke="#A5E4CF" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M970 400V430" stroke="#A5E4CF" stroke-width="2" stroke-dasharray="5 7" marker-end="url(#arrow)"/>
+  <text x="384" y="378" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="13">setup</text>
+
+  <rect x="400" y="680" width="720" height="140" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".32"/>
+  <text x="438" y="726" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">STARTUP SEQUENCE</text>
+  <text x="438" y="775" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Load config → connect PostgreSQL → initialize logger → start HTTP server</text>
+  <path d="M970 595V662" stroke="#A5E4CF" stroke-width="2" stroke-dasharray="6 8"/>
+
+  <text x="100" y="950" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Diagram reflects the cloned source: the documented Clean Architecture layers are not yet implemented.</text>
+  <text x="1496" y="970" text-anchor="end" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">SOURCE-VERIFIED · NOT A DEPLOYMENT CLAIM</text>
+</svg>

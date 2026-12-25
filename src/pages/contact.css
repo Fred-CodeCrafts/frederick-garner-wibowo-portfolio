@@ -12,6 +12,8 @@
 .contact-field input, .contact-field textarea { width: 100%; margin-top: 18px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--carbon); font-size: clamp(22px, 3vw, 36px); letter-spacing: -.045em; resize: vertical; }
 .contact-field input::placeholder, .contact-field textarea::placeholder { color: #a7a49c; opacity: 1; }
 .contact-field:focus-within { border-color: var(--carbon); }
+.contact-field .field-error { display: block; margin-top: 12px; color: #ff8a80; font-size: 14px; line-height: 1.4; }
+.field-error[hidden] { display: none; }
 .contact-field-message textarea { min-height: 105px; }
 .contact-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; }
 .contact-submit-row .magnetic-button { border-color: var(--carbon); background: transparent; color: var(--carbon); }
@@ -24,13 +26,15 @@
 .contact-direct ul { margin: 16px 0 0; padding: 0; list-style: none; }
 .contact-direct li { border-bottom: 1px solid var(--hair-light); }
 .contact-direct li a { display: flex; justify-content: space-between; padding: 12px 0; }
-.contact-direct li span { color: var(--red); transition: transform .25s var(--ease); }
-.contact-direct li a:hover span { transform: translate(3px, -3px); }
+.contact-direct li a > span { transition: transform .25s var(--ease); }
+.contact-direct li .contact-direct-arrow { color: var(--red); }
+.contact-direct li a:is(:hover, :focus-visible) > span { transform: translate(3px, -3px); }
 .contact-page .contact-fields, .contact-page .contact-field { border-color: var(--hair-dark); }
 .contact-page .contact-field > span { color: var(--muted-dark); }
 .contact-page .contact-field input, .contact-page .contact-field textarea { color: var(--paper); }
 .contact-page .contact-field input::placeholder, .contact-page .contact-field textarea::placeholder { color: #666; }
-.contact-page .contact-field:focus-within { border-color: var(--paper); }
+.contact-page .contact-field:focus-within { border-color: var(--red); opacity: 1 !important; visibility: visible !important; transform: none !important; }
+.contact-page .contact-field input:focus-visible, .contact-page .contact-field textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; border-radius: 2px; }
 .contact-page .contact-field > span i { color: var(--muted-light); }
 .contact-page .contact-direct li { border-color: var(--hair-dark); }
 .contact-page .contact-submit-row .magnetic-button { border-color: var(--muted-light); color: var(--paper); }

@@ -8,16 +8,44 @@
   "category": "Web & E-Commerce Sites",
   "focus": "Healthcare platform integration",
   "services": [
-    "Next.js",
     "React",
     "TypeScript",
+    "Vite",
     "Go",
-    "Python",
-    "Docker Compose"
+    "FastAPI",
+    "PostgreSQL",
+    "Docker Compose",
+    "Playwright"
   ],
   "image": "/images/projects/mediklik-architecture.svg",
   "thumbnailAlt": "Mediklik architecture across its frontend, Go backend, Python algorithm service, Docker Compose root, and TypeScript testing repositories.",
-  "imageAlt": "Mediklik five-repository architecture: Next.js and React frontend, Go backend, Python algorithm service assembled by the Docker Compose root, with a separate TypeScript automated testing suite.",
-  "summary": "A multi-repository healthcare platform with a Next.js frontend, Go backend, Python algorithm service, Docker Compose root, and automated TypeScript tests.",
-  "approach": "The frontend calls the Go service, which connects to the Python algorithm component. The Docker Compose root assembles the application services for development, while a separate TypeScript repository contains the automated testing suite."
+  "imageAlt": "Mediklik repository map showing the frontend, Go API scaffold, separate FastAPI algorithm service, and independent Playwright tests.",
+  "images": [
+    {
+      "src": "/images/projects/mediklik-architecture.svg",
+      "alt": "Mediklik system map showing the frontend, Go API scaffold, documented algorithm flow, and independent Playwright test suite."
+    },
+    {
+      "src": "/images/projects/mediklik-frontend-architecture.svg",
+      "alt": "Mediklik frontend architecture: React Router SPA, API client with persisted bearer token, Google OAuth, and geocoding integrations."
+    },
+    {
+      "src": "/images/projects/mediklik-backend-architecture.svg",
+      "alt": "Mediklik Go backend startup and middleware architecture; the cloned router snapshot has no registered routes and the auth packages are scaffolds."
+    },
+    {
+      "src": "/images/projects/mediklik-algorithm-architecture.svg",
+      "alt": "Mediklik FastAPI services for similar and complementary recommendations, Gemini chat, and nearest-cheapest optimization with PostgreSQL catalog reads."
+    },
+    {
+      "src": "/images/projects/mediklik-docker-architecture.svg",
+      "alt": "Mediklik Docker Compose deployment with Nginx proxy, React frontend, Go backend, PostgreSQL, and pgAdmin; algorithm and test repositories run separately."
+    },
+    {
+      "src": "/images/projects/mediklik-testing-architecture.svg",
+      "alt": "Mediklik Playwright test repository running TypeScript browser tests across Chromium, Firefox, and WebKit against the configured web application."
+    }
+  ],
+  "summary": "A multi-repository healthcare platform spanning a React/Vite frontend, Go service, standalone FastAPI algorithms, Docker Compose deployment, and Playwright browser tests.",
+  "approach": "The frontend is configured with a Go API base URL; the backend repository provides the Go service scaffold, and the algorithm repository contains standalone recommendation and optimization services. Docker Compose starts the frontend, backend, PostgreSQL, pgAdmin, and Nginx, while the Playwright suite runs separately."
 }

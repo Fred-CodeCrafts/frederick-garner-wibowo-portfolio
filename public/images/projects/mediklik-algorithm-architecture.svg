@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="1500" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202B2B"/>
+      <stop offset="1" stop-color="#0D1112"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#A5E4CF"/>
+      <stop offset="1" stop-color="#42B88F"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#A5E4CF" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+  <path d="M0 190H1600M0 900H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="92" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">MEDIKLIK-ALGORITHM / REPOSITORY VIEW</text>
+  <text x="100" y="158" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="56" font-weight="700">Recommendation services</text>
+  <text x="1496" y="112" text-anchor="end" fill="#929B98" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">FASTAPI · SCIKIT-LEARN · SCIPY</text>
+
+  <rect x="80" y="245" width="1440" height="575" rx="28" stroke="#A5E4CF" stroke-opacity=".38" stroke-width="2" stroke-dasharray="8 12"/>
+  <rect x="116" y="223" width="390" height="44" rx="22" fill="#19312D"/>
+  <text x="144" y="252" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">FASTAPI APP · PORT 8000</text>
+
+  <rect x="128" y="322" width="310" height="290" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".6" stroke-width="2"/>
+  <text x="164" y="370" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">RECOMMENDATION API</text>
+  <text x="164" y="424" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="25" font-weight="700">Similar products</text>
+  <text x="164" y="461" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">TF-IDF + cosine k-nearest</text>
+  <text x="164" y="490" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">neighbor model</text>
+  <text x="164" y="540" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="20">Complementary products</text>
+  <text x="164" y="574" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">Category cross-sell rules</text>
+
+  <rect x="490" y="322" width="300" height="290" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".6" stroke-width="2"/>
+  <text x="526" y="370" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">CHAT API</text>
+  <text x="526" y="424" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="25" font-weight="700">Gemini assistant</text>
+  <text x="526" y="466" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">Symptom / product query</text>
+  <text x="526" y="495" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">JSON response with filters</text>
+  <path d="M526 532H752" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <text x="526" y="570" fill="#E9C889" font-family="Arial,sans-serif" font-size="16">External Gemini API</text>
+
+  <rect x="842" y="322" width="310" height="290" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".6" stroke-width="2"/>
+  <text x="878" y="370" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">NEAREST-CHEAPEST API</text>
+  <text x="878" y="424" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="25" font-weight="700">Quantity optimizer</text>
+  <text x="878" y="466" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">Price + shipping + targets</text>
+  <text x="878" y="495" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">Limits + pharmacy counts</text>
+  <path d="M878 532H1116" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <text x="878" y="570" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="17">SciPy COBYQA optimization</text>
+
+  <rect x="1202" y="322" width="270" height="290" rx="22" fill="#F2F0E9"/>
+  <text x="1236" y="370" fill="#69736F" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">POSTGRESQL</text>
+  <text x="1236" y="424" fill="#111716" font-family="Arial,sans-serif" font-size="25" font-weight="700">Catalog data</text>
+  <text x="1236" y="466" fill="#69736F" font-family="Arial,sans-serif" font-size="17">Products · categories</text>
+  <text x="1236" y="495" fill="#69736F" font-family="Arial,sans-serif" font-size="17">Pharmacy stock</text>
+  <text x="1236" y="560" fill="#69736F" font-family="Arial,sans-serif" font-size="16">Loaded on recommender startup</text>
+
+  <path d="M438 466H474" stroke="#A5E4CF" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M1152 466H1186" stroke="#A5E4CF" stroke-width="2" stroke-dasharray="6 8" marker-end="url(#arrow)"/>
+  <text x="1170" y="442" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="12">catalog reads</text>
+
+  <rect x="128" y="668" width="1344" height="98" rx="20" fill="#172421"/>
+  <text x="166" y="710" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">OPERATIONS</text>
+  <text x="166" y="746" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="19">/health · /recommendation/health · /recommendation/reload</text>
+  <text x="1496" y="950" text-anchor="end" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Standalone service; Docker Compose does not start this repository.</text>
+</svg>

@@ -10,6 +10,11 @@
 .thumbnail-item:last-child { border-bottom: 1px solid var(--hair-light); }
 .thumbnail-list:hover .thumbnail-item:not(:hover) { opacity: .62; }
 .thumbnail-item a { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.thumbnail-item a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 6px;
+}
+.thumbnail-item:focus-within { opacity: 1 !important; transition: none; }
 .thumbnail-title { font-size: calc(clamp(3.25em, 7vw, 8em) * .75); font-weight: 400; line-height: 1; letter-spacing: -.06em; transition: color .25s ease, translate .3s var(--ease); }
 .thumbnail-item:hover .thumbnail-title, .thumbnail-item a:focus-visible .thumbnail-title { color: var(--red); translate: 8px 0; }
 .thumbnail-category { font-size: 16px; font-weight: 500; white-space: nowrap; }

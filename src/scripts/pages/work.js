@@ -32,10 +32,10 @@ workFilters.forEach((button) => {
 
     if (!reduceMotion && visibleItems.length) {
       gsap.fromTo(visibleItems, {
-        autoAlpha: 0,
+        opacity: 0,
         y: 18,
       }, {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         duration: 0.4,
         stagger: 0.045,
@@ -51,6 +51,14 @@ workFilters.forEach((button) => {
 const hoverEnabled = window.matchMedia("(pointer: fine)");
 const workList = document.querySelector(".work-list");
 const workListCursor = document.querySelector(".work-list-cursor");
+workList?.addEventListener("focusin", (event) => {
+  const target = event.target instanceof Element
+    ? event.target.closest(".work-list-item")
+    : null;
+  if (!(target instanceof HTMLElement) || target.hidden) return;
+  gsap.killTweensOf(target);
+  gsap.set(target, { clearProps: "opacity,visibility,transform" });
+});
 if (workList && workListCursor instanceof HTMLElement && hoverEnabled.matches && !reduceMotion) {
   const cursorX = gsap.quickTo(workListCursor, "left", { duration: 0.45, ease: "power3.out" });
   const cursorY = gsap.quickTo(workListCursor, "top", { duration: 0.45, ease: "power3.out" });

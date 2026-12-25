@@ -2,11 +2,12 @@ import { gsap, reduceMotion, revealToggleActions } from "../scripts/shared/motio
 
 const thumbnailList = document.querySelector(".thumbnail-list");
 const thumbnailItems = gsap.utils.toArray(".thumbnail-item");
+let thumbnailReveal;
 if (!reduceMotion && thumbnailList && thumbnailItems.length) {
-  gsap.fromTo(thumbnailItems, {
-    autoAlpha: 0,
+  thumbnailReveal = gsap.fromTo(thumbnailItems, {
+    opacity: 0,
   }, {
-    autoAlpha: 1,
+    opacity: 1,
     stagger: 0.08,
     duration: 0.65,
     scrollTrigger: {
@@ -14,6 +15,15 @@ if (!reduceMotion && thumbnailList && thumbnailItems.length) {
       start: "top 82%",
       toggleActions: revealToggleActions,
     },
+  });
+}
+if (thumbnailList) {
+  thumbnailList.addEventListener("focusin", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest(".thumbnail-item")) return;
+    thumbnailReveal?.scrollTrigger?.kill();
+    thumbnailReveal?.kill();
+    gsap.killTweensOf(thumbnailItems);
+    gsap.set(thumbnailItems, { clearProps: "opacity,visibility,transform" });
   });
 }
 

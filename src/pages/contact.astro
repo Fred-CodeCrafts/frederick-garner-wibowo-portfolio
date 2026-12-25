@@ -20,15 +20,17 @@ const { seo, fields, ...content } = pages.contact;
     </header>
 
     <section class="contact-form-section page-gutter" aria-label={content.formAriaLabel}>
-      <form class="project-enquiry-form">
+      <form class="project-enquiry-form" novalidate>
         <div class="contact-fields">
           <label class="contact-field" data-contact-field>
             <span><i>01</i> {fields.name.label}</span>
-            <input name="name" autocomplete="name" placeholder={fields.name.placeholder} required />
+            <input name="name" autocomplete="name" placeholder={fields.name.placeholder} aria-describedby="enquiry-name-error" required />
+            <small class="field-error" id="enquiry-name-error" data-field-error="name" aria-live="polite" aria-atomic="true" hidden></small>
           </label>
           <label class="contact-field" data-contact-field>
             <span><i>02</i> {fields.email.label}</span>
-            <input name="email" type="email" autocomplete="email" placeholder={fields.email.placeholder} required />
+            <input name="email" type="email" autocomplete="email" placeholder={fields.email.placeholder} aria-describedby="enquiry-email-error" required />
+            <small class="field-error" id="enquiry-email-error" data-field-error="email" aria-live="polite" aria-atomic="true" hidden></small>
           </label>
           <label class="contact-field" data-contact-field>
             <span><i>03</i> {fields.company.label} <small>{fields.company.optionalLabel}</small></span>
@@ -36,7 +38,8 @@ const { seo, fields, ...content } = pages.contact;
           </label>
           <label class="contact-field contact-field-message" data-contact-field>
             <span><i>04</i> {fields.message.label}</span>
-            <textarea name="message" rows="3" placeholder={fields.message.placeholder} required></textarea>
+            <textarea name="message" rows="3" placeholder={fields.message.placeholder} aria-describedby="enquiry-message-error" required></textarea>
+            <small class="field-error" id="enquiry-message-error" data-field-error="message" aria-live="polite" aria-atomic="true" hidden></small>
           </label>
         </div>
         <div class="contact-submit-row">
@@ -51,7 +54,12 @@ const { seo, fields, ...content } = pages.contact;
         <p class="page-kicker contact-direct-social-label">{content.socialLabel}</p>
         <ul>
           {siteContent.socials.map((item) => (
-            <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}<span aria-hidden="true">↗</span></a></li>
+            <li>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                <span class="contact-direct-label">{item.title}</span>
+                <span class="contact-direct-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
           ))}
         </ul>
       </aside>

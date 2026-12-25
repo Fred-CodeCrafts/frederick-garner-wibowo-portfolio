@@ -50,7 +50,14 @@ const projectImages = project.images?.length
     <section class="case-visual page-gutter" aria-label={`${project.title} ${labels.imageSectionLabel}`}>
       <div class="case-image-frame">
         {projectImages.length ? (
-          <div class="case-carousel" data-project-carousel>
+          <div
+            class="case-carousel"
+            data-project-carousel
+            role="group"
+            aria-roledescription="carousel"
+            aria-label={`${project.title} images. Use left and right arrow keys, swipe, or horizontal scrolling to change images.`}
+            tabindex="0"
+          >
             <div class="case-carousel-viewport">
               <div class="case-carousel-track" id="project-image-track" data-carousel-track>
                 {projectImages.map((image, imageIndex) => (
