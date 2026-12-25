@@ -30,6 +30,7 @@ async function renderHeroModel(hero, canvas) {
     import("./hero-model-three.js"),
     import("three/addons/loaders/GLTFLoader.js"),
   ]);
+  const loader = new GLTFLoader();
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -44,7 +45,7 @@ async function renderHeroModel(hero, canvas) {
   const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 100);
   camera.position.set(0, 0, 5.5);
 
-  const { scene: head } = await new GLTFLoader().loadAsync("/models/frederick-bust.glb");
+  const { scene: head } = await loader.loadAsync("/models/frederick-bust.glb");
   const bounds = new THREE.Box3().setFromObject(head);
   const size = bounds.getSize(new THREE.Vector3());
   const center = bounds.getCenter(new THREE.Vector3());
@@ -131,20 +132,25 @@ async function renderHeroModel(hero, canvas) {
     const sourceNormals = sourceGeometry.getAttribute("normal");
     const indices = sourceGeometry.getIndex();
     const triangleCount = (indices?.count ?? sourcePositions.count) / 3;
-    const samplesPerTriangle = 1;
-    const pointCount = triangleCount * samplesPerTriangle;
+    const pointCount = triangleCount;
     const sampledPositions = new Float32Array(pointCount * 3);
     const sampledColors = new Float32Array(pointCount * 3);
     const sampledNormals = new Float32Array(pointCount * 3);
     const sampledSeeds = new Float32Array(pointCount);
-    const a = new THREE.Vector3();
-    const b = new THREE.Vector3();
-    const c = new THREE.Vector3();
-    const normalA = new THREE.Vector3();
-    const normalB = new THREE.Vector3();
-    const normalC = new THREE.Vector3();
-    const point = new THREE.Vector3();
-    const normal = new THREE.Vector3();
+    const readAttribute = (attribute) => {
+      const values = new Float32Array(attribute.count * 3);
+      for (let index = 0; index < attribute.count; index += 1) {
+        const offset = index * 3;
+        values[offset] = attribute.getX(index);
+        values[offset + 1] = attribute.getY(index);
+        values[offset + 2] = attribute.getZ(index);
+      }
+      return values;
+    };
+    const positions = readAttribute(sourcePositions);
+    const colors = readAttribute(sourceColors);
+    const normals = readAttribute(sourceNormals);
+    const indexArray = indices?.array;
     let seed = 0x5eed1234;
     const random = () => {
       seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -153,37 +159,43 @@ async function renderHeroModel(hero, canvas) {
 
     for (let triangle = 0; triangle < triangleCount; triangle += 1) {
       const triangleOffset = triangle * 3;
-      const indexA = indices ? indices.getX(triangleOffset) : triangleOffset;
-      const indexB = indices ? indices.getX(triangleOffset + 1) : triangleOffset + 1;
-      const indexC = indices ? indices.getX(triangleOffset + 2) : triangleOffset + 2;
-      a.fromBufferAttribute(sourcePositions, indexA);
-      b.fromBufferAttribute(sourcePositions, indexB);
-      c.fromBufferAttribute(sourcePositions, indexC);
-      normalA.fromBufferAttribute(sourceNormals, indexA);
-      normalB.fromBufferAttribute(sourceNormals, indexB);
-      normalC.fromBufferAttribute(sourceNormals, indexC);
+      const indexA = indexArray ? indexArray[triangleOffset] : triangleOffset;
+      const indexB = indexArray ? indexArray[triangleOffset + 1] : triangleOffset + 1;
+      const indexC = indexArray ? indexArray[triangleOffset + 2] : triangleOffset + 2;
+      const offsetA = indexA * 3;
+      const offsetB = indexB * 3;
+      const offsetC = indexC * 3;
+      const rootRandom = Math.sqrt(random());
+      const weightA = 1 - rootRandom;
+      const weightB = rootRandom * (1 - random());
+      const weightC = 1 - weightA - weightB;
+      const pointIndex = triangle * 3;
 
-      for (let sample = 0; sample < samplesPerTriangle; sample += 1) {
-        const rootRandom = Math.sqrt(random());
-        const weightA = 1 - rootRandom;
-        const weightB = rootRandom * (1 - random());
-        const weightC = 1 - weightA - weightB;
-        point.copy(a).multiplyScalar(weightA)
-          .addScaledVector(b, weightB).addScaledVector(c, weightC);
-        normal.copy(normalA).multiplyScalar(weightA)
-          .addScaledVector(normalB, weightB).addScaledVector(normalC, weightC).normalize();
-        const pointIndex = triangle * samplesPerTriangle + sample;
-        const offset = pointIndex * 3;
-        point.toArray(sampledPositions, offset);
-        sampledColors[offset] = sourceColors.getX(indexA) * weightA
-          + sourceColors.getX(indexB) * weightB + sourceColors.getX(indexC) * weightC;
-        sampledColors[offset + 1] = sourceColors.getY(indexA) * weightA
-          + sourceColors.getY(indexB) * weightB + sourceColors.getY(indexC) * weightC;
-        sampledColors[offset + 2] = sourceColors.getZ(indexA) * weightA
-          + sourceColors.getZ(indexB) * weightB + sourceColors.getZ(indexC) * weightC;
-        normal.toArray(sampledNormals, offset);
-        sampledSeeds[pointIndex] = random();
-      }
+      sampledPositions[pointIndex] = positions[offsetA] * weightA
+        + positions[offsetB] * weightB + positions[offsetC] * weightC;
+      sampledPositions[pointIndex + 1] = positions[offsetA + 1] * weightA
+        + positions[offsetB + 1] * weightB + positions[offsetC + 1] * weightC;
+      sampledPositions[pointIndex + 2] = positions[offsetA + 2] * weightA
+        + positions[offsetB + 2] * weightB + positions[offsetC + 2] * weightC;
+
+      const normalX = normals[offsetA] * weightA
+        + normals[offsetB] * weightB + normals[offsetC] * weightC;
+      const normalY = normals[offsetA + 1] * weightA
+        + normals[offsetB + 1] * weightB + normals[offsetC + 1] * weightC;
+      const normalZ = normals[offsetA + 2] * weightA
+        + normals[offsetB + 2] * weightB + normals[offsetC + 2] * weightC;
+      const normalLength = Math.sqrt(normalX * normalX + normalY * normalY + normalZ * normalZ) || 1;
+      sampledNormals[pointIndex] = normalX / normalLength;
+      sampledNormals[pointIndex + 1] = normalY / normalLength;
+      sampledNormals[pointIndex + 2] = normalZ / normalLength;
+
+      sampledColors[pointIndex] = colors[offsetA] * weightA
+        + colors[offsetB] * weightB + colors[offsetC] * weightC;
+      sampledColors[pointIndex + 1] = colors[offsetA + 1] * weightA
+        + colors[offsetB + 1] * weightB + colors[offsetC + 1] * weightC;
+      sampledColors[pointIndex + 2] = colors[offsetA + 2] * weightA
+        + colors[offsetB + 2] * weightB + colors[offsetC + 2] * weightC;
+      sampledSeeds[triangle] = random();
     }
 
     const pointGeometry = new THREE.BufferGeometry();
@@ -283,16 +295,29 @@ async function renderHeroModel(hero, canvas) {
     }
     animationFrame = window.requestAnimationFrame(animate);
   };
-  animationFrame = window.requestAnimationFrame(animate);
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
+  let heroVisible = false;
+  const updateAnimationState = () => {
+    const shouldAnimate = heroVisible && !document.hidden;
+    if (shouldAnimate && !animationFrame) {
+      lastFrame = 0;
+      animationFrame = window.requestAnimationFrame(animate);
+    } else if (!shouldAnimate && animationFrame) {
       window.cancelAnimationFrame(animationFrame);
       animationFrame = 0;
-    } else if (!animationFrame) {
-      animationFrame = window.requestAnimationFrame(animate);
+      lastFrame = 0;
     }
-  });
+  };
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      updateAnimationState();
+    });
+    observer.observe(hero);
+  } else {
+    heroVisible = true;
+  }
+  document.addEventListener("visibilitychange", updateAnimationState);
+  updateAnimationState();
 
   hero.addEventListener("pointermove", (event) => {
     const bounds = hero.getBoundingClientRect();

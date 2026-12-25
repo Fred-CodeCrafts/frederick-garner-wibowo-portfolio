@@ -1,23 +1,32 @@
 window.addEventListener("load", () => {
-  if (!document.querySelector(".button-ball-canvas")) return;
+  const canvases = Array.from(document.querySelectorAll(".button-ball-canvas"));
+  if (!canvases.length) return;
 
-  const initializeButtonBalls = () => {
-    const loadButtonBalls = () => {
-      import("./button-balls.js")
-        .then(({ initButtonBalls }) => initButtonBalls())
-        .catch((error) => console.error("Unable to load the 3D button spheres.", error));
-    };
+  const initializeButtonBalls = (visibleCanvases) => {
+    import("./button-balls.js")
+      .then(({ initButtonBalls }) => initButtonBalls(visibleCanvases))
+      .catch((error) => console.error("Unable to load the 3D button spheres.", error));
+  };
 
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(loadButtonBalls, { timeout: 2000 });
-    } else {
-      window.setTimeout(loadButtonBalls, 500);
+  const observeCanvases = () => {
+    if (!("IntersectionObserver" in window)) {
+      initializeButtonBalls(canvases);
+      return;
     }
+
+    const observer = new IntersectionObserver((entries) => {
+      const visibleCanvases = entries
+        .filter((entry) => entry.isIntersecting)
+        .map((entry) => entry.target);
+      visibleCanvases.forEach((canvas) => observer.unobserve(canvas));
+      if (visibleCanvases.length) initializeButtonBalls(visibleCanvases);
+    }, { rootMargin: "180px" });
+    canvases.forEach((canvas) => observer.observe(canvas));
   };
 
   if (document.documentElement.classList.contains("is-preloading")) {
-    window.addEventListener("site:preloader-complete", initializeButtonBalls, { once: true });
+    window.addEventListener("site:preloader-complete", observeCanvases, { once: true });
   } else {
-    initializeButtonBalls();
+    observeCanvases();
   }
 }, { once: true });

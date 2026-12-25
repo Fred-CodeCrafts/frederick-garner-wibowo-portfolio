@@ -21,7 +21,9 @@ if (!reduceMotion) {
       heroMotion.lastScrollEvent = now;
     };
     window.addEventListener("scroll", updateHeroScrollVelocity, { passive: true });
-    gsap.ticker.add((_, deltaMs) => {
+    let tickerActive = false;
+    let trackVisible = false;
+    const updateTicker = (_, deltaMs) => {
       const delta = Math.min(deltaMs / 1000, 0.05);
       const targetVelocity = performance.now() - heroMotion.lastScrollEvent < 80
         ? heroMotion.velocity
@@ -38,6 +40,27 @@ if (!reduceMotion) {
         heroMotion.x - heroMotion.direction * 2 * delta * (1 + velocityFactor),
       );
       gsap.set(heroTrack, { xPercent: heroMotion.x });
-    });
+    };
+    const syncTicker = () => {
+      const shouldRun = trackVisible && !document.hidden;
+      if (shouldRun === tickerActive) return;
+      tickerActive = shouldRun;
+      if (tickerActive) {
+        gsap.ticker.add(updateTicker);
+      } else {
+        gsap.ticker.remove(updateTicker);
+      }
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        trackVisible = entry.isIntersecting;
+        syncTicker();
+      });
+      observer.observe(heroTrack);
+    } else {
+      trackVisible = true;
+    }
+    document.addEventListener("visibilitychange", syncTicker);
+    syncTicker();
   }
 }

@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { gsap } from "gsap";
 
-export function initButtonBalls() {
-  document.querySelectorAll(".button-ball-canvas").forEach((canvas) => {
+export function initButtonBalls(canvases = document.querySelectorAll(".button-ball-canvas")) {
+  canvases.forEach((canvas) => {
     const button = canvas.closest(".magnetic-button");
     if (!(canvas instanceof HTMLCanvasElement) || !(button instanceof HTMLElement)) return;
 
@@ -99,20 +99,44 @@ function initButtonBall(canvas, button) {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
+  let visible = false;
+  let animationActive = false;
+  let previousTime = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const renderIfVisible = () => {
+    if (visible && !document.hidden) renderer.render(scene, camera);
+  };
+  const animate = (time) => {
+    const delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
+    previousTime = time;
+    if (!reducedMotion.matches) {
+      sphere.rotation.y += delta * 0.18;
+      sphere.rotation.x = -0.08 + Math.sin(time * 0.00035) * 0.025;
+    }
+    renderer.render(scene, camera);
+  };
+  const updateAnimationLoop = () => {
+    const shouldAnimate = visible && !document.hidden && !reducedMotion.matches;
+    if (shouldAnimate !== animationActive) {
+      animationActive = shouldAnimate;
+      previousTime = 0;
+      renderer.setAnimationLoop(animationActive ? animate : null);
+    }
+    renderIfVisible();
+  };
   const resize = () => {
     const { width, height } = button.getBoundingClientRect();
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.render(scene, camera);
+    renderIfVisible();
   };
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(button);
   resize();
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let pointerOver = false;
   let focused = false;
   const updateInk = () => {
@@ -121,6 +145,10 @@ function initButtonBall(canvas, button) {
       duration: reducedMotion.matches ? 0 : 2,
       ease: "sine.inOut",
       overwrite: true,
+      onUpdate: () => {
+        if (reducedMotion.matches) renderIfVisible();
+      },
+      onComplete: renderIfVisible,
     });
   };
 
@@ -141,25 +169,18 @@ function initButtonBall(canvas, button) {
     updateInk();
   });
 
-  let visible = false;
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) renderer.render(scene, camera);
-  });
-  observer.observe(button);
-
-  let previousTime = 0;
-  renderer.setAnimationLoop((time) => {
-    if (!visible || document.hidden) {
-      previousTime = time;
-      return;
-    }
-    const delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
-    previousTime = time;
-    if (!reducedMotion.matches) {
-      sphere.rotation.y += delta * 0.18;
-      sphere.rotation.x = -0.08 + Math.sin(time * 0.00035) * 0.025;
-    }
-    renderer.render(scene, camera);
-  });
+  const updateVisibility = (isVisible) => {
+    visible = isVisible;
+    updateAnimationLoop();
+  };
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      updateVisibility(entry.isIntersecting);
+    });
+    observer.observe(button);
+  } else {
+    updateVisibility(true);
+  }
+  document.addEventListener("visibilitychange", updateAnimationLoop);
+  reducedMotion.addEventListener("change", updateAnimationLoop);
 }
