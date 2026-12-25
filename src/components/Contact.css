@@ -52,6 +52,7 @@
   padding: 24px;
   border-radius: 50%;
   background: transparent;
+  text-align: center;
 }
 .contact-cta { border: 0; }
 .contact-cta::before, .contact-cta::after { display: none; }
@@ -114,7 +115,8 @@
     height: clamp(96px, 27.5vw, 124px);
     padding: 12px;
   }
-  .contact-addresses { justify-content: center; gap: 10px; }
+  .contact-cta > span { translate: 0 0 !important; }
+  .contact-addresses { justify-content: flex-start; gap: 10px; }
   .contact-addresses .magnetic-button {
     width: clamp(104px, 28vw, 124px);
     height: clamp(104px, 28vw, 124px);

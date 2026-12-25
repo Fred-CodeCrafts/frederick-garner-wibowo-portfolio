@@ -45,6 +45,10 @@ const openGraphImage = new URL(siteContent.metadata.openGraphImage, Astro.site).
 
     <slot />
 
+    <div class="mobile-scrollbar" aria-hidden="true">
+      <div class="mobile-scrollbar-thumb"></div>
+    </div>
+
     <div class="offcanvas" id="offcanvas" aria-hidden="true" inert>
       <button class="offcanvas-backdrop" type="button" aria-label={siteContent.menu.closeBackdropLabel}></button>
       <aside class="offcanvas-panel">
@@ -79,6 +83,7 @@ const openGraphImage = new URL(siteContent.metadata.openGraphImage, Astro.site).
       import "../scripts/shared/page-transitions.js";
       import "../scripts/shared/offcanvas.js";
       import "../scripts/shared/magnetic.js";
+      import "../scripts/shared/scrollbar.js";
     </script>
   </body>
 </html>
