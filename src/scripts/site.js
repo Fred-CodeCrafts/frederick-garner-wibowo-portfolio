@@ -107,16 +107,16 @@ function animatePreloader() {
   const pageName = word.dataset.pageName ?? "Home";
   const words = pageName === "Home" ? preloaderWords : [pageName];
   words.forEach((text, index) => {
-    const position = index === 0 ? 0 : 0.42 + (index - 1) * 0.22;
+    const position = index === 0 ? 0 : 0.42 + (index - 1) * 0.18;
     timeline.call(() => { word.textContent = text; }, [], position);
   });
 
   timeline.to(preloader, {
     yPercent: -100,
-    duration: 0.8,
-    ease: "power4.inOut",
+    duration: 0.65,
+    ease: "power3.inOut",
     onStart: animateInitialContent,
-  }, "+=0.2");
+  }, "+=0.08");
 }
 
 animatePreloader();
@@ -167,7 +167,7 @@ document.addEventListener("click", (event) => {
     { yPercent: 100 },
     {
       yPercent: 0,
-      duration: 0.9,
+      duration: 0.65,
       ease: "power3.inOut",
       onComplete: () => window.location.assign(destination.href),
     },

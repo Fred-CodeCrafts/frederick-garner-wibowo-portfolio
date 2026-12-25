@@ -24,7 +24,21 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-dark) transparent;
+}
+html::-webkit-scrollbar { width: 8px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 99px;
+  background: var(--muted-dark);
+  background-clip: content-box;
+}
+html::-webkit-scrollbar-thumb:hover { background: var(--red); background-clip: content-box; }
 html.is-preloading { overflow: hidden; overscroll-behavior: none; }
 body {
   margin: 0;
