@@ -50,7 +50,10 @@ async function renderHeroModel(hero, canvas) {
   const size = bounds.getSize(new THREE.Vector3());
   const center = bounds.getCenter(new THREE.Vector3());
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobileViewport = window.matchMedia("(max-width: 640px)");
+  const isMobile = mobileViewport.matches;
   const initialIntroScatter = reduceMotion ? 0 : 2.5;
+  let introComplete = initialIntroScatter === 0;
 
   const pointMaterial = new THREE.ShaderMaterial({
     uniforms: {
@@ -122,14 +125,15 @@ async function renderHeroModel(hero, canvas) {
   head.traverse((object) => {
     if (object.isMesh) meshes.push(object);
   });
-  meshes.forEach((mesh) => {
+  const yieldToBrowser = () => new Promise((resolve) => window.setTimeout(resolve, 0));
+  for (const mesh of meshes) {
     const sourceGeometry = mesh.geometry;
     const sourcePositions = sourceGeometry.getAttribute("position");
     const sourceColors = sourceGeometry.getAttribute("color");
     if (!sourceColors) throw new Error("The 3D dot model is missing per-vertex colors.");
 
-    sourceGeometry.computeVertexNormals();
-    const sourceNormals = sourceGeometry.getAttribute("normal");
+    if (!isMobile) sourceGeometry.computeVertexNormals();
+    const sourceNormals = isMobile ? null : sourceGeometry.getAttribute("normal");
     const indices = sourceGeometry.getIndex();
     const triangleCount = (indices?.count ?? sourcePositions.count) / 3;
     const pointCount = triangleCount;
@@ -137,19 +141,20 @@ async function renderHeroModel(hero, canvas) {
     const sampledColors = new Float32Array(pointCount * 3);
     const sampledNormals = new Float32Array(pointCount * 3);
     const sampledSeeds = new Float32Array(pointCount);
-    const readAttribute = (attribute) => {
+    const readAttribute = async (attribute) => {
       const values = new Float32Array(attribute.count * 3);
       for (let index = 0; index < attribute.count; index += 1) {
         const offset = index * 3;
         values[offset] = attribute.getX(index);
         values[offset + 1] = attribute.getY(index);
         values[offset + 2] = attribute.getZ(index);
+        if (isMobile && index > 0 && index % 2048 === 0) await yieldToBrowser();
       }
       return values;
     };
-    const positions = readAttribute(sourcePositions);
-    const colors = readAttribute(sourceColors);
-    const normals = readAttribute(sourceNormals);
+    const positions = await readAttribute(sourcePositions);
+    const colors = await readAttribute(sourceColors);
+    const normals = sourceNormals ? await readAttribute(sourceNormals) : null;
     const indexArray = indices?.array;
     let seed = 0x5eed1234;
     const random = () => {
@@ -158,6 +163,7 @@ async function renderHeroModel(hero, canvas) {
     };
 
     for (let triangle = 0; triangle < triangleCount; triangle += 1) {
+      if (isMobile && triangle > 0 && triangle % 2048 === 0) await yieldToBrowser();
       const triangleOffset = triangle * 3;
       const indexA = indexArray ? indexArray[triangleOffset] : triangleOffset;
       const indexB = indexArray ? indexArray[triangleOffset + 1] : triangleOffset + 1;
@@ -178,12 +184,26 @@ async function renderHeroModel(hero, canvas) {
       sampledPositions[pointIndex + 2] = positions[offsetA + 2] * weightA
         + positions[offsetB + 2] * weightB + positions[offsetC + 2] * weightC;
 
-      const normalX = normals[offsetA] * weightA
-        + normals[offsetB] * weightB + normals[offsetC] * weightC;
-      const normalY = normals[offsetA + 1] * weightA
-        + normals[offsetB + 1] * weightB + normals[offsetC + 1] * weightC;
-      const normalZ = normals[offsetA + 2] * weightA
-        + normals[offsetB + 2] * weightB + normals[offsetC + 2] * weightC;
+      let normalX;
+      let normalY;
+      let normalZ;
+      if (normals) {
+        normalX = normals[offsetA] * weightA + normals[offsetB] * weightB + normals[offsetC] * weightC;
+        normalY = normals[offsetA + 1] * weightA
+          + normals[offsetB + 1] * weightB + normals[offsetC + 1] * weightC;
+        normalZ = normals[offsetA + 2] * weightA
+          + normals[offsetB + 2] * weightB + normals[offsetC + 2] * weightC;
+      } else {
+        const edge1X = positions[offsetB] - positions[offsetA];
+        const edge1Y = positions[offsetB + 1] - positions[offsetA + 1];
+        const edge1Z = positions[offsetB + 2] - positions[offsetA + 2];
+        const edge2X = positions[offsetC] - positions[offsetA];
+        const edge2Y = positions[offsetC + 1] - positions[offsetA + 1];
+        const edge2Z = positions[offsetC + 2] - positions[offsetA + 2];
+        normalX = edge1Y * edge2Z - edge1Z * edge2Y;
+        normalY = edge1Z * edge2X - edge1X * edge2Z;
+        normalZ = edge1X * edge2Y - edge1Y * edge2X;
+      }
       const normalLength = Math.sqrt(normalX * normalX + normalY * normalY + normalZ * normalZ) || 1;
       sampledNormals[pointIndex] = normalX / normalLength;
       sampledNormals[pointIndex + 1] = normalY / normalLength;
@@ -221,7 +241,7 @@ async function renderHeroModel(hero, canvas) {
       depthWrite: false,
     });
     detailMaterials.push(mesh.material);
-  });
+  }
   head.position.sub(center);
 
   const model = new THREE.Group();
@@ -286,18 +306,25 @@ async function renderHeroModel(hero, canvas) {
       const introTailProgress = THREE.MathUtils.clamp((introProgress - 0.75) / 0.25, 0, 1);
       const introSettleDuration = 0.85 - introTailProgress * 0.25;
       introScatter.value *= Math.exp(-delta / introSettleDuration);
-      if (introScatter.value < 0.005) introScatter.value = 0;
+      if (introScatter.value < 0.005) {
+        introScatter.value = 0;
+        introComplete = true;
+      }
       const detailProgress = 1 - introScatter.value / initialIntroScatter;
       detailMaterials.forEach((material) => {
         material.opacity = 0.18 * detailProgress;
       });
       renderer.render(scene, camera);
+      if (mobileViewport.matches && introComplete) {
+        animationFrame = 0;
+        return;
+      }
     }
     animationFrame = window.requestAnimationFrame(animate);
   };
   let heroVisible = false;
   const updateAnimationState = () => {
-    const shouldAnimate = heroVisible && !document.hidden;
+    const shouldAnimate = heroVisible && !document.hidden && !(mobileViewport.matches && introComplete);
     if (shouldAnimate && !animationFrame) {
       lastFrame = 0;
       animationFrame = window.requestAnimationFrame(animate);
@@ -317,9 +344,11 @@ async function renderHeroModel(hero, canvas) {
     heroVisible = true;
   }
   document.addEventListener("visibilitychange", updateAnimationState);
+  mobileViewport.addEventListener("change", updateAnimationState);
   updateAnimationState();
 
   hero.addEventListener("pointermove", (event) => {
+    if (mobileViewport.matches) return;
     const bounds = hero.getBoundingClientRect();
     const horizontalPosition = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
     const verticalPosition = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
@@ -330,6 +359,7 @@ async function renderHeroModel(hero, canvas) {
     requestRender();
   }, { passive: true });
   hero.addEventListener("pointerleave", () => {
+    if (mobileViewport.matches) return;
     targetYaw = baseYaw;
     targetPitch = 0;
     scatterTarget = 0;
