@@ -306,7 +306,7 @@
 "site.json","brand.defaultDescription","Building software that holds up under pressure. Technical consulting, DevSecOps infrastructure, and enterprise systems. Located in Jakarta, Indonesia. © Code by Frederick"
 "site.json","metadata.author","Frederick Garner Wibowo"
 "site.json","metadata.themeColor","#0d0d0d"
-"site.json","metadata.openGraphImage","/screenshot.webp"
+"site.json","metadata.openGraphImage","/images/frederick-about.jpeg"
 "site.json","navigation[0].href","/"
 "site.json","navigation[0].title","home"
 "site.json","navigation[1].href","/work"
