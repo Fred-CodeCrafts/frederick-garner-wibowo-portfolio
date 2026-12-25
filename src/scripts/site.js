@@ -9,9 +9,31 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const revealToggleActions = "play none play reverse";
 const lenis = reduceMotion ? null : new Lenis();
 const preloader = document.querySelector(".preloader");
+const scrollProgress = document.querySelector(".scroll-progress-fill");
+let scrollProgressFrame = 0;
+
+function updateScrollProgress() {
+  if (!(scrollProgress instanceof HTMLElement) || scrollProgressFrame) return;
+  scrollProgressFrame = window.requestAnimationFrame(() => {
+    scrollProgressFrame = 0;
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0
+      ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+      : 0;
+    scrollProgress.style.transform = `scaleY(${progress})`;
+  });
+}
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+window.addEventListener("load", updateScrollProgress, { once: true });
+updateScrollProgress();
 
 if (lenis) {
-  lenis.on("scroll", ScrollTrigger.update);
+  lenis.on("scroll", () => {
+    ScrollTrigger.update();
+    updateScrollProgress();
+  });
   const raf = (time) => {
     lenis.raf(time);
     window.requestAnimationFrame(raf);
