@@ -2,7 +2,7 @@
   "order": 4,
   "slug": "euc-nakara-engines",
   "href": "/work/euc-nakara-engines",
-  "title": "EUC & Nakara Shared Engines",
+  "title": "EUC & Nakula Shared Engines",
   "location": "Jakarta, Indonesia",
   "year": "2025",
   "category": "Backend Systems",
@@ -43,5 +43,5 @@
     }
   ],
   "summary": "A shared enterprise HR platform combining configurable workflows, role-based access, OCR-backed data capture, and reporting.",
-  "approach": "Reusable workflow and capture engines serve EUC and Nakara through configurable user-defined tables, role-based access, OCR-backed structured data capture, and embedded Superset reporting. Flyway and GitHub Actions support repeatable migrations and releases."
+  "approach": "Reusable workflow and capture engines serve EUC and Nakula through configurable user-defined tables, role-based access, OCR-backed structured data capture, and embedded Superset reporting. Flyway and GitHub Actions support repeatable migrations and releases."
 }
