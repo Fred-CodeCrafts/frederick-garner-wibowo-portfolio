@@ -2,6 +2,16 @@
 
 Personal portfolio built with Astro, GSAP, and Three.js.
 
+## Tested versions
+
+- Node.js 24.12.0 (the project requires Node.js >=22.23.4)
+- npm 11.6.2
+- Astro 7.5.3
+- GSAP 3.15.1
+- Three.js 0.188.0
+- Lenis 1.3.32
+- Rollup Visualizer 7.3.0
+
 ## Run locally
 
 ```sh
