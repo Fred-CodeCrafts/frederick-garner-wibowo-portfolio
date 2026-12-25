@@ -1,0 +1,70 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Navbar from "./Navbar.astro";
+import Contact from "./Contact.astro";
+import { imageUrl } from "../data/media.js";
+
+const { project, nextProject, index, total } = Astro.props;
+---
+
+<SiteLayout
+  title={`${project.title} | Selected Work`}
+  description={project.summary}
+>
+  <Navbar theme="light" />
+  <main class="interior-page case-page">
+    <header class="case-heading page-gutter">
+      <div class="case-topline">
+        <p class="page-kicker" data-page-kicker>Selected project <span>0{index + 1} / 0{total}</span></p>
+        <a class="text-link magnetic" href="/work"><span>All projects</span><i aria-hidden="true">↗</i></a>
+      </div>
+      <h1 class="interior-title case-title" data-page-title>{project.title}<span class="case-title-period">.</span></h1>
+      <p class="case-summary">{project.summary}</p>
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <span>Role / services</span>
+          <p>{project.services.join(" & ")}</p>
+        </div>
+        <div class="case-meta-item">
+          <span>Focus</span>
+          <p>Digital experience</p>
+        </div>
+        <div class="case-meta-item">
+          <span>Location / year</span>
+          <p>{project.location} · {project.year}</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="case-visual page-gutter" aria-label={`${project.title} project image`}>
+      <div class="case-image-frame">
+        <img
+          src={imageUrl(project.image, 1920, 1200)}
+          alt={`${project.title} digital project`}
+          loading="eager"
+          data-case-image
+        />
+      </div>
+      <a class="case-live-link magnetic-button magnetic" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+        <span>Visit live site <i aria-hidden="true">↗</i></span>
+      </a>
+    </section>
+
+    <section class="case-story page-gutter">
+      <p class="page-kicker">The approach</p>
+      <div>
+        <h2>Made to feel<br />like <span>{project.title}.</span></h2>
+        <p>{project.approach}</p>
+      </div>
+    </section>
+
+    <nav class="case-next page-gutter" aria-label="Project navigation">
+      <p class="page-kicker">Next project</p>
+      <a href={nextProject.href}>
+        <span>{nextProject.title}</span>
+        <i aria-hidden="true">↗</i>
+      </a>
+    </nav>
+  </main>
+  <Contact />
+</SiteLayout>

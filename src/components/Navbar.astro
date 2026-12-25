@@ -1,5 +1,6 @@
 ---
 import { navigation } from "../data/media.js";
+const { theme = "dark" } = Astro.props;
 const navLinks = navigation.slice(1);
 const brandStates = [
   { className: "brand-default", text: "Code by me" },
@@ -7,7 +8,7 @@ const brandStates = [
 ];
 ---
 
-<nav class="navbar" aria-label="Main navigation">
+<nav class:list={["navbar", `navbar-${theme}`]} aria-label="Main navigation">
   <a class="navbar-brand" href="/" aria-label="Code by me, Dennis Snellenberg">
     <span class="brand-name" aria-hidden="true">
       {brandStates.map((state) => (

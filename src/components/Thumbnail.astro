@@ -11,7 +11,7 @@ import { imageUrl, thumbnailOptions } from "../data/media.js";
       <li class="thumbnail-item" data-thumbnail-index={index}>
         <a href={item.href}>
           <span class="thumbnail-title">{item.title}</span>
-          <span class="thumbnail-category">Design &amp; Development</span>
+          <span class="thumbnail-category">{item.services.join(" & ")}</span>
         </a>
       </li>
     ))}
@@ -28,6 +28,6 @@ import { imageUrl, thumbnailOptions } from "../data/media.js";
   <div class="thumbnail-cursor" aria-hidden="true"></div>
   <div class="thumbnail-cursor-label" aria-hidden="true">View</div>
   <a class="thumbnail-more magnetic-button magnetic" href="/work">
-    <span>More work<sup>14</sup></span>
+    <span>More work<sup>{thumbnailOptions.length}</sup></span>
   </a>
 </section>

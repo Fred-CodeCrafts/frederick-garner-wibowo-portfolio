@@ -1,0 +1,20 @@
+---
+import ProjectDetail from "../../components/ProjectDetail.astro";
+import { projects } from "../../data/media.js";
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      nextProject: projects[(index + 1) % projects.length],
+      index,
+      total: projects.length,
+    },
+  }));
+}
+
+const { project, nextProject, index, total } = Astro.props;
+---
+
+<ProjectDetail project={project} nextProject={nextProject} index={index} total={total} />

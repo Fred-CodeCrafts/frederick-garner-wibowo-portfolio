@@ -1,8 +1,52 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import InProgress from "../components/InProgress.astro";
+import Navbar from "../components/Navbar.astro";
+import Contact from "../components/Contact.astro";
+import { projects } from "../data/media.js";
 ---
 
-<SiteLayout title="Work | Dennis Snellenberg">
-  <InProgress label="Work Page" />
+<SiteLayout
+  title="Selected Work | Dennis Snellenberg"
+  description="A selection of digital projects in design, interaction, and development."
+>
+  <Navbar theme="light" />
+  <main class="interior-page work-page">
+    <header class="work-page-heading page-gutter">
+      <p class="page-kicker" data-page-kicker>Selected digital work</p>
+      <div class="work-heading-row">
+        <h1 class="interior-title" data-page-title>Selected<br /><span>work.</span></h1>
+        <p class="work-page-lead">A small collection of collaborations, made with care from first sketch to final interaction.</p>
+      </div>
+      <div class="work-filter-row" aria-label="Filter work by discipline">
+        <span class="page-kicker">Browse by</span>
+        <div class="work-filters">
+          <button type="button" data-work-filter="all" aria-pressed="true">All <i>{projects.length}</i></button>
+          <button type="button" data-work-filter="design" aria-pressed="false">Design</button>
+          <button type="button" data-work-filter="development" aria-pressed="false">Development</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="work-list-wrap page-gutter" aria-label="Selected projects">
+      <ul class="work-list">
+        {projects.map((project, index) => (
+          <li
+            class="work-list-item"
+            data-work-item
+            data-work-category={project.services.join(" ").toLowerCase()}
+          >
+            <a href={project.href} class="work-list-link">
+              <span class="work-list-number">0{index + 1}</span>
+              <span class="work-list-name">{project.title}</span>
+              <span class="work-list-services">{project.services.join(" & ")}</span>
+              <span class="work-list-location">{project.location}</span>
+              <span class="work-list-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="work-list-note">Showing <span data-work-count>{projects.length}</span> selected projects</p>
+    </section>
+  </main>
+  <Contact />
 </SiteLayout>

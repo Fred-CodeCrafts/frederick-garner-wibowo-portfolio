@@ -272,67 +272,151 @@ if (!reduceMotion) {
   const inProgressTrack = document.querySelector(".in-progress-track");
   if (inProgressTrack) gsap.to(inProgressTrack, { xPercent: -12.5, duration: 24, repeat: -1, ease: "none" });
 
-  gsap.from(".hero-caption", { y: 24, autoAlpha: 0, duration: 0.7, delay: 2.1, ease: "power3.out" });
-  gsap.from(".description-word", {
-    yPercent: 100,
-    duration: 0.5,
-    stagger: 0.01,
-    ease: "power3.out",
-    scrollTrigger: { trigger: ".description", start: "top 74%" },
-  });
-  gsap.from(".description-aside p", {
-    y: 28,
-    autoAlpha: 0,
-    duration: 0.7,
-    scrollTrigger: { trigger: ".description-aside", start: "top 85%" },
-  });
+  if (document.querySelector(".hero-caption")) {
+    gsap.from(".hero-caption", { y: 24, autoAlpha: 0, duration: 0.7, delay: 2.1, ease: "power3.out" });
+  }
+  const description = document.querySelector(".description");
+  if (description) {
+    gsap.from(".description-word", {
+      yPercent: 100,
+      duration: 0.5,
+      stagger: 0.01,
+      ease: "power3.out",
+      scrollTrigger: { trigger: description, start: "top 74%" },
+    });
+    const descriptionAside = description.querySelector(".description-aside");
+    if (descriptionAside) {
+      gsap.from(".description-aside p", {
+        y: 28,
+        autoAlpha: 0,
+        duration: 0.7,
+        scrollTrigger: { trigger: descriptionAside, start: "top 85%" },
+      });
+    }
+  }
 
+  const thumbnailList = document.querySelector(".thumbnail-list");
   const thumbnailItems = gsap.utils.toArray(".thumbnail-item");
-  gsap.set(thumbnailItems, { y: 0, autoAlpha: 1 });
-  ScrollTrigger.create({
-    trigger: ".thumbnail-list",
-    start: "top 82%",
-    once: true,
-    onEnter: () => gsap.fromTo(thumbnailItems, {
-      y: 35,
+  if (thumbnailList && thumbnailItems.length) {
+    gsap.set(thumbnailItems, { y: 0, autoAlpha: 1 });
+    ScrollTrigger.create({
+      trigger: thumbnailList,
+      start: "top 82%",
+      once: true,
+      onEnter: () => gsap.fromTo(thumbnailItems, {
+        y: 35,
+        autoAlpha: 0,
+      }, {
+        y: 0,
+        autoAlpha: 1,
+        stagger: 0.08,
+        duration: 0.65,
+      }),
+    });
+  }
+
+  const contactSection = document.querySelector(".contact");
+  if (contactSection) {
+    gsap.from(".contact-title-group", {
+      y: 60,
       autoAlpha: 0,
-    }, {
-      y: 0,
-      autoAlpha: 1,
       stagger: 0.08,
+      duration: 0.8,
+      scrollTrigger: { trigger: contactSection, start: "top 80%" },
+    });
+    gsap.fromTo(".contact-curve", {
+      height: 250,
+    }, {
+      height: 0,
+      ease: "none",
+      scrollTrigger: { trigger: ".contact-edge-trigger", start: "top bottom", end: "top top", scrub: true },
+    });
+    gsap.fromTo(contactSection, {
+      y: -50,
+    }, {
+      y: 50,
+      ease: "none",
+      scrollTrigger: { trigger: contactSection, start: "top bottom", end: "bottom top", scrub: true },
+    });
+    gsap.fromTo(".contact-cta-parallax", {
+      x: -50,
+      y: 70,
+    }, {
+      x: 50,
+      y: -10,
+      ease: "none",
+      scrollTrigger: { trigger: contactSection, start: "top bottom", end: "bottom top", scrub: true },
+    });
+  }
+
+  const pageTitle = document.querySelector("[data-page-title]");
+  if (pageTitle) {
+    gsap.from(pageTitle, { y: 48, autoAlpha: 0, duration: 0.9, delay: 1.9, ease: "power3.out" });
+    gsap.from("[data-page-kicker]", { y: 16, autoAlpha: 0, duration: 0.55, delay: 1.95, ease: "power3.out" });
+  }
+
+  document.querySelectorAll("[data-service-item], [data-contact-field], [data-work-item], .case-meta-item").forEach((item) => {
+    gsap.from(item, {
+      y: 28,
+      autoAlpha: 0,
       duration: 0.65,
-    }),
+      ease: "power3.out",
+      scrollTrigger: { trigger: item, start: "top 88%", once: true },
+    });
   });
 
-  gsap.from(".contact-title-group", {
-    y: 60,
-    autoAlpha: 0,
-    stagger: 0.08,
-    duration: 0.8,
-    scrollTrigger: { trigger: ".contact", start: "top 80%" },
+  const caseImage = document.querySelector("[data-case-image]");
+  if (caseImage) {
+    gsap.from(caseImage, {
+      scale: 1.08,
+      autoAlpha: 0,
+      duration: 1.1,
+      ease: "power3.out",
+      scrollTrigger: { trigger: caseImage, start: "top 85%", once: true },
+    });
+  }
+}
+
+const workFilters = document.querySelectorAll("[data-work-filter]");
+const workItems = document.querySelectorAll("[data-work-item]");
+const workCount = document.querySelector("[data-work-count]");
+workFilters.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.getAttribute("data-work-filter");
+    if (!filter) return;
+    workFilters.forEach((filterButton) => {
+      filterButton.setAttribute("aria-pressed", String(filterButton === button));
+    });
+    let visibleCount = 0;
+    workItems.forEach((item) => {
+      const categories = item.getAttribute("data-work-category")?.split(" ") ?? [];
+      const visible = filter === "all" || categories.includes(filter);
+      item.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+    if (workCount) workCount.textContent = String(visibleCount);
   });
-  gsap.fromTo(".contact-curve", {
-    height: 250,
-  }, {
-    height: 0,
-    ease: "none",
-    scrollTrigger: { trigger: ".contact-edge-trigger", start: "top bottom", end: "top top", scrub: true },
-  });
-  gsap.fromTo(".contact", {
-    y: -50,
-  }, {
-    y: 50,
-    ease: "none",
-    scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: true },
-  });
-  gsap.fromTo(".contact-cta-parallax", {
-    x: -50,
-    y: 70,
-  }, {
-    x: 50,
-    y: -10,
-    ease: "none",
-    scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: true },
+});
+
+const enquiryForm = document.querySelector(".project-enquiry-form");
+if (enquiryForm instanceof HTMLFormElement) {
+  enquiryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = new FormData(enquiryForm);
+    const name = String(fields.get("name") ?? "").trim();
+    const email = String(fields.get("email") ?? "").trim();
+    const company = String(fields.get("company") ?? "").trim();
+    const message = String(fields.get("message") ?? "").trim();
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      company ? `Company: ${company}` : "",
+      "",
+      message,
+    ].filter((line, index) => line || index === 3).join("\n");
+    const status = enquiryForm.querySelector(".form-status");
+    if (status) status.textContent = "Your email app will open with the enquiry ready to send.";
+    window.location.href = `mailto:info@dennissnellenberg.com?subject=${encodeURIComponent(`Project enquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
   });
 }
 
