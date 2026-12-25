@@ -6,6 +6,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 const analyzeBundle = process.env.npm_lifecycle_event === 'analyze';
 
 export default defineConfig({
+  site: 'https://frederick-gw.vercel.app',
   vite: {
     plugins: analyzeBundle
       ? [visualizer({
