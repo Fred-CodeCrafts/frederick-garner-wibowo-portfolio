@@ -54,7 +54,8 @@
     }
   },
   "footer": {
-    "profileAlt": "Dennis Snellenberg Profile Picture",
+    "profileImage": "/images/frederick-about.jpeg",
+    "profileAlt": "Frederick Garner Wibowo Profile Picture",
     "titleFirstLine": "Let’s work",
     "titleSecondLine": "together",
     "cta": "Get in touch",

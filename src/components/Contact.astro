@@ -1,6 +1,5 @@
 ---
 import { siteContent } from "../content/index.js";
-import { imageUrl } from "../utils/media.js";
 
 const { contact, footer } = siteContent;
 ---
@@ -12,12 +11,14 @@ const { contact, footer } = siteContent;
     <div class="contact-details">
       <div class="contact-title-row">
         <div class="contact-title-group">
-          <img
-            class="contact-profile"
-            src={imageUrl("Dennis-Portfolio/images/mqtwxh5znybowgaljrbp", 240, 240)}
-            alt={footer.profileAlt}
-            loading="lazy"
-          />
+          <div class="contact-profile-frame">
+            <img
+              class="contact-profile"
+              src={footer.profileImage}
+              alt={footer.profileAlt}
+              loading="lazy"
+            />
+          </div>
           <h2>{footer.titleFirstLine}</h2>
         </div>
         <div class="contact-title-group contact-title-second">

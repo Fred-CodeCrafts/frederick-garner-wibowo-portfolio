@@ -448,6 +448,7 @@ if (!reduceMotion) {
 
   const contactSection = document.querySelector(".contact");
   if (contactSection) {
+    const contactCurveEnd = document.querySelector(".about-page") ? "top 50%" : "top top";
     gsap.from(".contact-title-group", {
       y: 60,
       autoAlpha: 0,
@@ -464,7 +465,7 @@ if (!reduceMotion) {
     }, {
       height: 0,
       ease: "none",
-      scrollTrigger: { trigger: ".contact-edge-trigger", start: "top bottom", end: "top top", scrub: true },
+      scrollTrigger: { trigger: ".contact-edge-trigger", start: "top bottom", end: contactCurveEnd, scrub: true },
     });
     gsap.fromTo(contactSection, {
       y: -50,
