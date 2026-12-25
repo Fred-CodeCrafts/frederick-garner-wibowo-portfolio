@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="1500" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#28301F"/>
+      <stop offset="1" stop-color="#10120E"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#D5E889" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+  <path d="M0 180H1600M0 820H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="86" fill="#D5E889" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">WORKFLOW ENGINE / ORCHESTRATION</text>
+  <text x="100" y="154" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="-2">A repeatable process, step by step</text>
+  <text x="1498" y="110" text-anchor="end" fill="#A6AA98" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">TRIGGER → ACTION → OUTCOME</text>
+  <rect x="92" y="228" width="1416" height="512" rx="28" stroke="#D5E889" stroke-opacity=".3" stroke-width="2"/>
+  <rect x="126" y="204" width="236" height="44" rx="22" fill="#303B22"/>
+  <text x="152" y="233" fill="#D5E889" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">CONFIGURED WORKFLOW</text>
+
+  <g>
+    <rect x="136" y="384" width="210" height="192" rx="22" fill="#F4F2EC"/>
+    <circle cx="241" cy="438" r="34" fill="#344222"/>
+    <path d="M228 438h26M241 425v26" stroke="#D5E889" stroke-width="4" stroke-linecap="round"/>
+    <text x="241" y="500" text-anchor="middle" fill="#151711" font-family="Arial,sans-serif" font-size="22" font-weight="700">Triggered</text>
+    <text x="241" y="536" text-anchor="middle" fill="#6B7160" font-family="Arial,sans-serif" font-size="14">Upload / schedule</text>
+  </g>
+  <path d="M346 480H400" stroke="#D5E889" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="426" y="328" width="226" height="304" rx="22" fill="#1D2418" stroke="#75854E" stroke-width="2"/>
+    <text x="539" y="380" text-anchor="middle" fill="#A6AA98" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">STAGE 01</text>
+    <rect x="462" y="412" width="154" height="50" rx="12" fill="#313D21"/>
+    <text x="539" y="444" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="17">Capture</text>
+    <rect x="462" y="480" width="154" height="50" rx="12" fill="#313D21"/>
+    <text x="539" y="512" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="17">Validate</text>
+    <rect x="462" y="548" width="154" height="50" rx="12" fill="#313D21"/>
+    <text x="539" y="580" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="17">Route</text>
+  </g>
+  <path d="M652 480H706" stroke="#D5E889" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="732" y="328" width="226" height="304" rx="22" fill="#1D2418" stroke="#75854E" stroke-width="2"/>
+    <text x="845" y="380" text-anchor="middle" fill="#A6AA98" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">STAGE 02</text>
+    <circle cx="845" cy="448" r="38" fill="#344222"/>
+    <path d="M826 448h38M845 429v38" stroke="#D5E889" stroke-width="4" stroke-linecap="round"/>
+    <text x="845" y="520" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="22" font-weight="700">Approve</text>
+    <text x="845" y="556" text-anchor="middle" fill="#A6AA98" font-family="Arial,sans-serif" font-size="14">Policy / role based</text>
+  </g>
+  <path d="M958 480H1012" stroke="#D5E889" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="1038" y="328" width="226" height="304" rx="22" fill="#1D2418" stroke="#75854E" stroke-width="2"/>
+    <text x="1151" y="380" text-anchor="middle" fill="#A6AA98" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">STAGE 03</text>
+    <rect x="1074" y="412" width="154" height="66" rx="12" fill="#313D21"/>
+    <text x="1151" y="452" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="17">Update data</text>
+    <rect x="1074" y="498" width="154" height="66" rx="12" fill="#313D21"/>
+    <text x="1151" y="538" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="17">Notify</text>
+  </g>
+  <path d="M1264 480H1318" stroke="#D5E889" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1344" y="384" width="118" height="192" rx="22" fill="#303B22"/>
+  <text x="1403" y="456" text-anchor="middle" fill="#D5E889" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">AUDIT</text>
+  <text x="1403" y="496" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="20" font-weight="700">Report</text>
+  <path d="M1374 532h58M1374 552h58M1374 572h58" stroke="#D5E889" stroke-width="4" stroke-linecap="round"/>
+
+  <text x="100" y="882" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Stages combine capture, rules, approvals, notifications, and data actions.</text>
+  <text x="1498" y="910" text-anchor="end" fill="#D5E889" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">TRIGGER · STAGES · APPROVAL · AUDIT</text>
+</svg>

@@ -20,6 +20,28 @@
   "image": "/images/projects/hr-workflow-platform.svg",
   "thumbnailAlt": "HR Share System illustration showing role-based access, configurable workflows, reporting, and repeatable releases.",
   "imageAlt": "HR Share System workflow diagram showing role-based access, configurable tables, reporting, and repeatable releases.",
+  "images": [
+    {
+      "src": "/images/projects/hr-workflow-platform.svg",
+      "alt": "HR Share System overview showing role-based access, configurable workflows, document capture, reporting, and repeatable releases."
+    },
+    {
+      "src": "/images/projects/hr-workflow-modular-architecture.svg",
+      "alt": "Modular HR platform architecture diagram showing the React frontend, Spring Boot modules, shared services, and MySQL persistence."
+    },
+    {
+      "src": "/images/projects/hr-workflow-user-tables.svg",
+      "alt": "Configurable table diagram showing schema definitions, effective-dated rows, validation, and workflow consumption."
+    },
+    {
+      "src": "/images/projects/hr-workflow-capture.svg",
+      "alt": "Document capture workflow diagram showing document intake, OCR and structured extraction, staged review, and approval."
+    },
+    {
+      "src": "/images/projects/hr-workflow-orchestration.svg",
+      "alt": "HR workflow orchestration diagram showing configurable stages, approvals, data actions, capture steps, and reporting outputs."
+    }
+  ],
   "summary": "A shared enterprise HR platform combining configurable workflows, role-based access, OCR-backed data capture, and reporting.",
   "approach": "Reusable workflow and capture engines serve EUC and Nakara through configurable user-defined tables, role-based access, OCR-backed structured data capture, and embedded Superset reporting. Flyway and GitHub Actions support repeatable migrations and releases."
 }
