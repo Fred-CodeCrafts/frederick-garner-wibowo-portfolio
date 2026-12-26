@@ -58,7 +58,7 @@ async function renderHeroModel(hero, canvas) {
   const center = bounds.getCenter(new THREE.Vector3());
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mobileViewport = window.matchMedia("(max-width: 640px)");
-  const isMobile = mobileViewport.matches;
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
   const initialIntroScatter = reduceMotion ? 0 : 2.5;
   let introComplete = initialIntroScatter === 0;
 
@@ -143,7 +143,8 @@ async function renderHeroModel(hero, canvas) {
     const sourceNormals = isMobile ? null : sourceGeometry.getAttribute("normal");
     const indices = sourceGeometry.getIndex();
     const triangleCount = (indices?.count ?? sourcePositions.count) / 3;
-    const pointCount = triangleCount;
+    const triangleStride = isMobile ? 2 : 1;
+    const pointCount = Math.ceil(triangleCount / triangleStride);
     const sampledPositions = new Float32Array(pointCount * 3);
     const sampledColors = new Float32Array(pointCount * 3);
     const sampledNormals = new Float32Array(pointCount * 3);
@@ -169,8 +170,8 @@ async function renderHeroModel(hero, canvas) {
       return seed / 4294967296;
     };
 
-    for (let triangle = 0; triangle < triangleCount; triangle += 1) {
-      if (isMobile && triangle > 0 && triangle % 2048 === 0) await yieldToBrowser();
+    for (let triangle = 0, sampleIndex = 0; triangle < triangleCount; triangle += triangleStride, sampleIndex += 1) {
+      if (isMobile && sampleIndex > 0 && sampleIndex % 2048 === 0) await yieldToBrowser();
       const triangleOffset = triangle * 3;
       const indexA = indexArray ? indexArray[triangleOffset] : triangleOffset;
       const indexB = indexArray ? indexArray[triangleOffset + 1] : triangleOffset + 1;
@@ -182,7 +183,7 @@ async function renderHeroModel(hero, canvas) {
       const weightA = 1 - rootRandom;
       const weightB = rootRandom * (1 - random());
       const weightC = 1 - weightA - weightB;
-      const pointIndex = triangle * 3;
+      const pointIndex = sampleIndex * 3;
 
       sampledPositions[pointIndex] = positions[offsetA] * weightA
         + positions[offsetB] * weightB + positions[offsetC] * weightC;
@@ -222,7 +223,7 @@ async function renderHeroModel(hero, canvas) {
         + colors[offsetB + 1] * weightB + colors[offsetC + 1] * weightC;
       sampledColors[pointIndex + 2] = colors[offsetA + 2] * weightA
         + colors[offsetB + 2] * weightB + colors[offsetC + 2] * weightC;
-      sampledSeeds[triangle] = random();
+      sampledSeeds[sampleIndex] = random();
     }
 
     const pointGeometry = new THREE.BufferGeometry();

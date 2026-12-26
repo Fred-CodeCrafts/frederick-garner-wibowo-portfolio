@@ -82,8 +82,14 @@ const openGraphImage = new URL(siteContent.metadata.openGraphImage, Astro.site).
     <script>
       import "../scripts/shared/page-transitions.js";
       import "../scripts/shared/offcanvas.js";
-      import "../scripts/shared/magnetic.js";
       import "../scripts/shared/scrollbar.js";
+      if (
+        window.matchMedia("(pointer: fine)").matches
+        && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        import("../scripts/shared/magnetic.js")
+          .catch((error) => console.error("Unable to load pointer interactions.", error));
+      }
     </script>
   </body>
 </html>

@@ -14,7 +14,9 @@ Open `dist/bundle-visualizer.html` after analysis to inspect the treemap and ver
 - Moved component and page interactions beside their Astro owners. Shared browser behaviors are split by responsibility under `src/scripts/shared/`; page scripts live under `src/scripts/pages/` because JavaScript files inside `src/pages/` are treated as routes by Astro.
 - The layout imports only shared transitions, off-canvas navigation, and magnetic-pointer behavior. Component/page scripts are imported by the Astro files that use them.
 - Grouped the lazily loaded Three.js hero and button effects, plus their loaders, under `src/scripts/3d/`. The GLB model remains in `public/models/`.
-- On coarse-pointer devices, use native scrolling, keep the entry/route transition brief and rectangular while retaining the footer curve animation, defer the 3D hero until after load, and initialize footer scroll effects near the viewport.
+- Defer the hero model until after the intro, and load work previews and footer interactions only as their sections approach the viewport.
+- Below 768px, sample every other hero-model triangle; cap renderer pixel ratios and pause model animation when it is off-screen.
+- On coarse-pointer devices, use native scrolling and keep entry/route transitions brief and rectangular while preserving the footer curve.
 - Reduced the PNG favicon from 512×512 (420,403 B) to 64×64 (3,534 B).
 
 ## Bundle size comparison

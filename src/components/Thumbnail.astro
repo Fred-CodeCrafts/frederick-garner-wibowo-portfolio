@@ -51,5 +51,17 @@ const featuredProjects = projects.slice(0, 4);
 </section>
 
 <script>
-  import "./Thumbnail.js";
+  const thumbnail = document.querySelector(".thumbnail");
+  if (thumbnail && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void import("./Thumbnail.js")
+        .catch((error) => console.error("Unable to load work previews.", error));
+    }, { rootMargin: "600px 0px" });
+    observer.observe(thumbnail);
+  } else if (thumbnail) {
+    void import("./Thumbnail.js")
+      .catch((error) => console.error("Unable to load work previews.", error));
+  }
 </script>

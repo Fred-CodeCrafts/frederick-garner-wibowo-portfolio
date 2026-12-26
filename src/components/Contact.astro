@@ -74,5 +74,17 @@ const {
 </footer>
 
 <script>
-  import "./ContactSection.js";
+  const contact = document.querySelector(".contact");
+  if (contact && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void import("./ContactSection.js")
+        .catch((error) => console.error("Unable to load footer interactions.", error));
+    }, { rootMargin: "800px 0px" });
+    observer.observe(contact);
+  } else if (contact) {
+    void import("./ContactSection.js")
+      .catch((error) => console.error("Unable to load footer interactions.", error));
+  }
 </script>

@@ -14,11 +14,11 @@ const preloaderDuration = compactViewport
 const usePageTransitions = !reduceMotion;
 
 function animatePreloaderWords(timeline, word, pageName) {
-  const words = pageName === "Home"
-    ? compactViewport ? [preloaderWords[0]] : preloaderWords
-    : [pageName];
+  const words = pageName === "Home" ? preloaderWords : [pageName];
   words.forEach((text, index) => {
-    const position = index === 0 ? 0 : 0.42 + (index - 1) * 0.18;
+    const position = index === 0
+      ? 0
+      : 0.42 + (index - 1) * 0.18;
     timeline.call(() => { word.textContent = text; }, [], position);
   });
 }

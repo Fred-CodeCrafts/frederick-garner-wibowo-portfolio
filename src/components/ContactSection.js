@@ -57,16 +57,4 @@ const initializeContactAnimations = () => {
   });
 };
 
-if (!reduceMotion) {
-  const contactSection = document.querySelector(".contact");
-  if (contactSection && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      initializeContactAnimations();
-    }, { rootMargin: "800px 0px" });
-    observer.observe(contactSection);
-  } else {
-    initializeContactAnimations();
-  }
-}
+if (!reduceMotion) initializeContactAnimations();

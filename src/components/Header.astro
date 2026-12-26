@@ -28,8 +28,16 @@ const titleCopies = Array.from({ length: 4 });
 </header>
 
 <script>
-  import { initHeroModel } from "../scripts/3d/hero-model.js";
   import "./Header.js";
 
-  initHeroModel();
+  const loadHeroModel = () => {
+    void import("../scripts/3d/hero-model.js")
+      .then(({ initHeroModel }) => initHeroModel())
+      .catch((error) => console.error("Unable to load the 3D hero model module.", error));
+  };
+  if (document.documentElement.classList.contains("is-preloading")) {
+    window.addEventListener("site:preloader-complete", loadHeroModel, { once: true });
+  } else {
+    loadHeroModel();
+  }
 </script>
