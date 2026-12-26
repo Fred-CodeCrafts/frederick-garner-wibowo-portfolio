@@ -5,12 +5,18 @@ import { animateInitialContent } from "./initial-content.js";
 
 const { preloaderWords } = siteContent;
 const preloader = document.querySelector(".preloader");
-const PRELOADER_DURATION = 1.05;
-const usePageTransitions = !reduceMotion
-  && !window.matchMedia("(pointer: coarse), (max-width: 640px)").matches;
+const compactViewport = window.matchMedia("(pointer: coarse), (max-width: 640px)").matches;
+const MOBILE_PRELOADER_DURATION = 0.35;
+const DESKTOP_PRELOADER_DURATION = 1.05;
+const preloaderDuration = compactViewport
+  ? MOBILE_PRELOADER_DURATION
+  : DESKTOP_PRELOADER_DURATION;
+const usePageTransitions = !reduceMotion;
 
 function animatePreloaderWords(timeline, word, pageName) {
-  const words = pageName === "Home" ? preloaderWords : [pageName];
+  const words = pageName === "Home"
+    ? compactViewport ? [preloaderWords[0]] : preloaderWords
+    : [pageName];
   words.forEach((text, index) => {
     const position = index === 0 ? 0 : 0.42 + (index - 1) * 0.18;
     timeline.call(() => { word.textContent = text; }, [], position);
@@ -45,7 +51,7 @@ function animatePreloader() {
 
   timeline.to(preloader, {
     yPercent: -100,
-    duration: PRELOADER_DURATION,
+    duration: preloaderDuration,
     ease: "power3.inOut",
     onStart: animateInitialContent,
   }, "+=0.08");
@@ -85,7 +91,7 @@ window.addEventListener("pageshow", (event) => {
 
   timeline.to(preloader, {
     yPercent: -100,
-    duration: PRELOADER_DURATION,
+    duration: preloaderDuration,
     ease: "power3.inOut",
   }, "+=0.08");
 });
@@ -136,7 +142,7 @@ document.addEventListener("click", (event) => {
     { yPercent: 100 },
     {
       yPercent: 0,
-      duration: PRELOADER_DURATION,
+      duration: preloaderDuration,
       ease: "power3.inOut",
       onComplete: () => window.location.assign(destination.href),
     },

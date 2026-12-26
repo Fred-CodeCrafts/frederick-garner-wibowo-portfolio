@@ -141,7 +141,13 @@ html.is-menu-open, html.is-menu-open body { overflow: hidden; overscroll-behavio
   .offcanvas-socials { flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; margin-top: 24px; }
 }
 @media (max-width: 640px), (pointer: coarse) {
-  .preloader { display: none; }
+  .preloader {
+    height: 100vh;
+    height: 100svh;
+  }
+  .preloader-panel { height: 100%; }
+  html .preloader .preloader-curve,
+  html.is-transitioning-out .preloader-top-curve { display: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .offcanvas-backdrop { background: var(--carbon); }
