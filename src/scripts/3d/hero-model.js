@@ -4,18 +4,25 @@ export function initHeroModel() {
 
   if (!(hero instanceof HTMLElement) || !(canvas instanceof HTMLCanvasElement)) return;
 
-  const load = () => {
-    const initialize = () => {
-      void renderHeroModel(hero, canvas).catch((error) => {
-        console.error("Unable to initialize the 3D hero model.", error);
-      });
-    };
-
+  const initializeWhenIdle = () => {
+    const initialize = () => void renderHeroModel(hero, canvas).catch((error) => {
+      console.error("Unable to initialize the 3D hero model.", error);
+    });
     if ("requestIdleCallback" in window) {
       window.requestIdleCallback(initialize, { timeout: 2000 });
     } else {
       window.setTimeout(initialize, 500);
     }
+  };
+  const load = () => {
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      const deferUntilLoaded = initializeWhenIdle;
+      if (document.readyState === "complete") deferUntilLoaded();
+      else window.addEventListener("load", deferUntilLoaded, { once: true });
+      return;
+    }
+
+    initializeWhenIdle();
   };
 
   if (document.documentElement.classList.contains("is-preloading")) {

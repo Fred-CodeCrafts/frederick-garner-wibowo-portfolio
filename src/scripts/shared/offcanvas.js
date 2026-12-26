@@ -103,15 +103,15 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") setOffcanvas(false);
 });
 
-const toggleReveal = ScrollTrigger.create({
-  start: "500px top",
-  end: 999999,
-  onEnter: () => gsap.to(".offcanvas-toggle", { scale: 1, duration: reduceMotion ? 0 : 0.5, ease: "power3.out" }),
-  onLeaveBack: () => {
-    if (!window.matchMedia("(max-width: 1023px)").matches) {
+if (!window.matchMedia("(max-width: 1023px)").matches) {
+  const toggleReveal = ScrollTrigger.create({
+    start: "500px top",
+    end: 999999,
+    onEnter: () => gsap.to(".offcanvas-toggle", { scale: 1, duration: reduceMotion ? 0 : 0.5, ease: "power3.out" }),
+    onLeaveBack: () => {
       gsap.to(".offcanvas-toggle", { scale: 0, duration: reduceMotion ? 0 : 0.35, ease: "power3.in" });
-    }
-    setOffcanvas(false);
-  },
-});
-void toggleReveal;
+      setOffcanvas(false);
+    },
+  });
+  void toggleReveal;
+}

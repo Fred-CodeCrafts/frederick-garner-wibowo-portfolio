@@ -140,6 +140,9 @@ html.is-menu-open, html.is-menu-open body { overflow: hidden; overscroll-behavio
   .offcanvas-navigation li a { font-size: clamp(36px, 10vw, 44px); }
   .offcanvas-socials { flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; margin-top: 24px; }
 }
+@media (max-width: 640px), (pointer: coarse) {
+  .preloader { display: none; }
+}
 @media (prefers-reduced-transparency: reduce) {
   .offcanvas-backdrop { background: var(--carbon); }
 }

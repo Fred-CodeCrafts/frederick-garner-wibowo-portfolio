@@ -1,7 +1,8 @@
 import Lenis from "lenis";
 import { ScrollTrigger, reduceMotion } from "./motion.js";
 
-export const lenis = reduceMotion ? null : new Lenis();
+const useNativeScroll = window.matchMedia("(pointer: coarse)").matches;
+export const lenis = reduceMotion || useNativeScroll ? null : new Lenis();
 
 if (lenis) {
   lenis.on("scroll", ScrollTrigger.update);

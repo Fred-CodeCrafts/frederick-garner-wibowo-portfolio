@@ -6,6 +6,8 @@ import { animateInitialContent } from "./initial-content.js";
 const { preloaderWords } = siteContent;
 const preloader = document.querySelector(".preloader");
 const PRELOADER_DURATION = 1.05;
+const usePageTransitions = !reduceMotion
+  && !window.matchMedia("(pointer: coarse), (max-width: 640px)").matches;
 
 function animatePreloaderWords(timeline, word, pageName) {
   const words = pageName === "Home" ? preloaderWords : [pageName];
@@ -18,7 +20,7 @@ function animatePreloaderWords(timeline, word, pageName) {
 function animatePreloader() {
   const word = preloader?.querySelector(".preloader-word");
   if (!(preloader instanceof HTMLElement) || !(word instanceof HTMLElement)) return;
-  if (reduceMotion) {
+  if (!usePageTransitions) {
     preloader.remove();
     return;
   }
@@ -35,12 +37,10 @@ function animatePreloader() {
       else window.scrollTo({ top: 0, behavior: "instant" });
       document.documentElement.classList.remove("is-preloading");
       document.documentElement.classList.remove("is-transitioning-out");
-      ScrollTrigger.refresh();
       lenis?.start();
       window.dispatchEvent(new Event("site:preloader-complete"));
     },
   });
-
   animatePreloaderWords(timeline, word, word.dataset.pageName ?? "Home");
 
   timeline.to(preloader, {
@@ -92,7 +92,7 @@ window.addEventListener("pageshow", (event) => {
 
 document.addEventListener("click", (event) => {
   if (
-    reduceMotion ||
+    !usePageTransitions ||
     isNavigating ||
     event.defaultPrevented ||
     event.button !== 0 ||
@@ -142,9 +142,3 @@ document.addEventListener("click", (event) => {
     },
   );
 });
-
-window.addEventListener("load", () => {
-  if (!document.documentElement.classList.contains("is-preloading")) {
-    ScrollTrigger.refresh();
-  }
-}, { once: true });

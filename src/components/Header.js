@@ -1,6 +1,6 @@
 import { gsap, reduceMotion } from "../scripts/shared/motion.js";
 
-if (!reduceMotion) {
+if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
   const heroTrack = document.querySelector(".hero-title-track");
   if (heroTrack) {
     const heroMotion = {

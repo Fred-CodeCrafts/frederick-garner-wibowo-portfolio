@@ -18,41 +18,55 @@ if (jakartaTime instanceof HTMLTimeElement) {
   window.setInterval(updateJakartaTime, 60_000);
 }
 
-if (!reduceMotion) {
+const initializeContactAnimations = () => {
   const contactSection = document.querySelector(".contact");
   const contactCurve = document.querySelector(".contact-curve");
-  if (contactSection && contactCurve) {
-    const contactCurveEnd = document.querySelector(".about-page") ? "top 50%" : "top top";
-    const contactCurveHeight = getComputedStyle(contactCurve).height;
-    gsap.from(".contact-title-group", {
-      y: 60,
-      autoAlpha: 0,
-      stagger: 0.08,
-      duration: 0.8,
-      scrollTrigger: {
-        trigger: contactSection,
-        start: "top 80%",
-        toggleActions: "play none play reverse",
-      },
-    });
-    gsap.fromTo(contactCurve, {
-      height: contactCurveHeight,
-    }, {
-      height: 0,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".contact-edge-trigger",
-        start: () => window.matchMedia("(max-width: 640px)").matches ? "top 85%" : "top bottom",
-        end: contactCurveEnd,
-        scrub: true,
-      },
-    });
-    gsap.fromTo(".contact-cta-parallax", {
-      x: -50,
-    }, {
-      x: 50,
-      ease: "none",
-      scrollTrigger: { trigger: contactSection, start: "top bottom", end: "bottom top", scrub: true },
-    });
+  if (!contactSection || !contactCurve) return;
+
+  const contactCurveEnd = document.querySelector(".about-page") ? "top 50%" : "top top";
+  const contactCurveHeight = getComputedStyle(contactCurve).height;
+  gsap.from(".contact-title-group", {
+    y: 60,
+    autoAlpha: 0,
+    stagger: 0.08,
+    duration: 0.8,
+    scrollTrigger: {
+      trigger: contactSection,
+      start: "top 80%",
+      toggleActions: "play none play reverse",
+    },
+  });
+  gsap.fromTo(contactCurve, {
+    height: contactCurveHeight,
+  }, {
+    height: 0,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".contact-edge-trigger",
+      start: () => window.matchMedia("(max-width: 640px)").matches ? "top 85%" : "top bottom",
+      end: contactCurveEnd,
+      scrub: true,
+    },
+  });
+  gsap.fromTo(".contact-cta-parallax", {
+    x: -50,
+  }, {
+    x: 50,
+    ease: "none",
+    scrollTrigger: { trigger: contactSection, start: "top bottom", end: "bottom top", scrub: true },
+  });
+};
+
+if (!reduceMotion) {
+  const contactSection = document.querySelector(".contact");
+  if (contactSection && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      initializeContactAnimations();
+    }, { rootMargin: "800px 0px" });
+    observer.observe(contactSection);
+  } else {
+    initializeContactAnimations();
   }
 }
