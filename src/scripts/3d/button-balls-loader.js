@@ -1,6 +1,12 @@
-window.addEventListener("load", () => {
-  const canvases = Array.from(document.querySelectorAll(".button-ball-canvas"));
-  if (!canvases.length) return;
+const canvases = Array.from(document.querySelectorAll(".button-ball-canvas"));
+if (canvases.length) {
+  const initialize = () => {
+    if (document.documentElement.classList.contains("is-preloading")) {
+      window.addEventListener("site:preloader-complete", observeCanvases, { once: true });
+    } else {
+      observeCanvases();
+    }
+  };
 
   const initializeButtonBalls = (visibleCanvases) => {
     import("./button-balls.js")
@@ -24,9 +30,9 @@ window.addEventListener("load", () => {
     canvases.forEach((canvas) => observer.observe(canvas));
   };
 
-  if (document.documentElement.classList.contains("is-preloading")) {
-    window.addEventListener("site:preloader-complete", observeCanvases, { once: true });
+  if (document.readyState === "complete") {
+    initialize();
   } else {
-    observeCanvases();
+    window.addEventListener("load", initialize, { once: true });
   }
-}, { once: true });
+}
