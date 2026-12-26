@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
   <defs>
-    <linearGradient id="bg" x1="80" y1="40" x2="1500" y2="860" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg" x1="80" y1="40" x2="1500" y2="960" gradientUnits="userSpaceOnUse">
       <stop stop-color="#202B2B"/>
       <stop offset="1" stop-color="#0D1112"/>
     </linearGradient>
@@ -12,7 +12,8 @@
       <path d="M1 1L10 6L1 11" stroke="#A5E4CF" stroke-width="1.5"/>
     </marker>
   </defs>
-  <rect width="1600" height="900" rx="24" fill="url(#bg)"/>
+  <rect width="1600" height="1000" rx="24" fill="url(#bg)"/>
+  <g transform="translate(0 50)">
   <path d="M0 132H1600M0 772H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
   <text x="100" y="38" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">FLEET OPERATIONS / SYSTEM OVERVIEW</text>
   <text x="100" y="106" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="52" font-weight="700">FleetFlow</text>
@@ -63,4 +64,5 @@
 
   <text x="100" y="835" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="20">Measured GPS stays separate from simulation output.</text>
   <text x="1498" y="868" text-anchor="end" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">GO · OSRM · POSTGRESQL · SSE</text>
+  </g>
 </svg>
