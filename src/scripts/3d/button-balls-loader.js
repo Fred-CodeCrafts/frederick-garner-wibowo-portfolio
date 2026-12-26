@@ -26,7 +26,7 @@ if (canvases.length) {
         .map((entry) => entry.target);
       visibleCanvases.forEach((canvas) => observer.unobserve(canvas));
       if (visibleCanvases.length) initializeButtonBalls(visibleCanvases);
-    }, { rootMargin: "180px" });
+    }, { rootMargin: "600px 0px" });
     canvases.forEach((canvas) => observer.observe(canvas));
   };
 

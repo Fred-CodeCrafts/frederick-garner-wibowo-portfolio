@@ -1,3 +1,4 @@
+import "../scripts/3d/button-balls-loader.js";
 import { gsap, reduceMotion, revealToggleActions } from "../scripts/shared/motion.js";
 import { initialIntroElementSet } from "../scripts/shared/initial-content.js";
 
