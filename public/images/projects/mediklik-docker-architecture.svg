@@ -18,7 +18,7 @@
   <text x="100" y="158" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="56" font-weight="700">Local composition</text>
   <text x="1496" y="112" text-anchor="end" fill="#929B98" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">DOCKER COMPOSE · NGINX</text>
 
-  <rect x="72" y="228" width="1456" height="590" rx="28" stroke="#A5E4CF" stroke-opacity=".42" stroke-width="2" stroke-dasharray="8 12"/>
+  <rect x="72" y="228" width="1456" height="530" rx="28" stroke="#A5E4CF" stroke-opacity=".42" stroke-width="2" stroke-dasharray="8 12"/>
   <rect x="112" y="206" width="390" height="44" rx="22" fill="#19312D"/>
   <text x="140" y="235" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">COMPOSE PROJECT · HOST NETWORK</text>
 
@@ -65,6 +65,17 @@
   <text x="836" y="680" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="19">/api → Go :8080 · static app → frontend :8888</text>
   <text x="836" y="712" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">/pgadmin → pgAdmin :6969 · all services use host networking</text>
 
+  <path d="M847 520V564H780V770H520V822" stroke="#A5E4CF" stroke-width="2" stroke-dasharray="6 8" marker-end="url(#arrow)"/>
+  <text x="650" y="752" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">APP METRICS</text>
+  <rect x="270" y="782" width="1060" height="126" rx="22" fill="#14201E" stroke="#A5E4CF" stroke-opacity=".48" stroke-width="1.5" stroke-dasharray="7 9"/>
+  <text x="1290" y="812" text-anchor="end" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">OBSERVABILITY · SEPARATE FROM THE COMPOSE FILE</text>
+  <rect x="350" y="830" width="340" height="56" rx="14" fill="#19312D"/>
+  <text x="382" y="865" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="20" font-weight="700">Prometheus · metrics</text>
+  <path d="M704 858H886" stroke="#A5E4CF" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="795" y="846" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="12">query</text>
+  <rect x="900" y="830" width="340" height="56" rx="14" fill="#19312D"/>
+  <text x="932" y="865" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="20" font-weight="700">Grafana · dashboards</text>
+
   <text x="100" y="950" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="21">Algorithm API and Playwright test repositories are separate; neither is started by this compose file.</text>
-  <text x="1496" y="970" text-anchor="end" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">DATABASE · PGADMIN · BACKEND · FRONTEND · PROXY</text>
+  <text x="1496" y="970" text-anchor="end" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">POSTGRESQL · PGADMIN · GO · REACT · NGINX · PROMETHEUS · GRAFANA</text>
 </svg>

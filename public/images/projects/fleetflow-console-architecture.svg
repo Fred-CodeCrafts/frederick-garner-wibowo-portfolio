@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="1500" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202B2B"/>
+      <stop offset="1" stop-color="#0D1112"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#A5E4CF"/>
+      <stop offset="1" stop-color="#42B88F"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1L10 6L1 11" stroke="#A5E4CF" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" rx="24" fill="url(#bg)"/>
+  <path d="M0 132H1600M0 772H1600" stroke="#FFFFFF" stroke-opacity=".08"/>
+  <text x="100" y="38" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">FLEET OPERATIONS / SYSTEM OVERVIEW</text>
+  <text x="100" y="106" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="52" font-weight="700">FleetFlow</text>
+  <text x="1498" y="56" text-anchor="end" fill="#929B98" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">GPS / SIMULATION</text>
+
+  <rect x="104" y="197" width="1392" height="510" rx="28" stroke="#A5E4CF" stroke-opacity=".38" stroke-width="2" stroke-dasharray="8 12"/>
+  <rect x="136" y="175" width="305" height="44" rx="22" fill="#19312D"/>
+  <text x="164" y="204" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">OPERATIONS / ROUTING + REPORTS</text>
+
+  <rect x="172" y="306" width="300" height="220" rx="22" fill="#F2F0E9"/>
+  <circle cx="222" cy="350" r="20" fill="url(#mint)"/>
+  <path d="M212 350h20M222 340v20" stroke="#10211E" stroke-width="3" stroke-linecap="round"/>
+  <text x="202" y="400" fill="#69736F" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.5">01 / OPERATIONS INPUT</text>
+  <text x="202" y="445" fill="#111716" font-family="Arial,sans-serif" font-size="27" font-weight="700">Dispatch + GPS</text>
+  <text x="202" y="480" fill="#69736F" font-family="Arial,sans-serif" font-size="16">Live device reports</text>
+  <text x="202" y="506" fill="#69736F" font-family="Arial,sans-serif" font-size="16">and dispatch updates</text>
+
+  <rect x="660" y="306" width="280" height="220" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="712" cy="360" r="22" fill="#A5E4CF"/>
+  <path d="M700 365L712 356L721 347M712 356V369" stroke="#12201D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="700" cy="365" r="3" fill="#12201D"/>
+  <circle cx="721" cy="347" r="3" fill="#12201D"/>
+  <circle cx="712" cy="369" r="3" fill="#12201D"/>
+  <text x="692" y="420" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.5">02 / ROUTING SERVICE</text>
+  <text x="692" y="465" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="30" font-weight="700">Go + OSRM</text>
+  <text x="692" y="500" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="15">Routes · route weights</text>
+
+  <rect x="1102" y="306" width="352" height="268" rx="22" fill="#172421" stroke="#A5E4CF" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="1154" cy="360" r="22" fill="#A5E4CF"/>
+  <path d="M1143 353h22M1143 360h22M1143 367h22" stroke="#12201D" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1134" y="420" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">03 / OPERATIONS DATA</text>
+  <text x="1134" y="485" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="28" font-weight="700">PostgreSQL + SSE</text>
+  <text x="1134" y="523" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">Trips, reports,</text>
+  <text x="1134" y="551" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="17">and emissions</text>
+
+  <path d="M484 420H642" stroke="#A5E4CF" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M958 440H1084" stroke="#A5E4CF" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="563" y="394" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="11" letter-spacing="1">ROUTES</text>
+  <text x="1021" y="414" text-anchor="middle" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="11" letter-spacing="1">TRIP DATA</text>
+
+  <rect x="146" y="608" width="1308" height="67" rx="18" fill="#172421" stroke="#A5E4CF" stroke-opacity=".48" stroke-width="1.5"/>
+  <text x="168" y="649" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">SIMULATION SOURCES</text>
+  <rect x="442" y="624" width="142" height="35" rx="17" fill="#19312D"/>
+  <text x="513" y="647" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="13" font-weight="700">SUMO</text>
+  <rect x="600" y="624" width="228" height="35" rx="17" fill="#19312D"/>
+  <text x="714" y="647" text-anchor="middle" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="13" font-weight="700">Synthetic generator</text>
+  <text x="1430" y="647" text-anchor="end" fill="#AAB5B0" font-family="Arial,sans-serif" font-size="12">SOURCE RECORDED PER RUN</text>
+
+  <text x="100" y="835" fill="#F4F2EC" font-family="Arial,sans-serif" font-size="20">Measured GPS stays separate from simulation output.</text>
+  <text x="1498" y="868" text-anchor="end" fill="#A5E4CF" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">GO · OSRM · POSTGRESQL · SSE</text>
+</svg>

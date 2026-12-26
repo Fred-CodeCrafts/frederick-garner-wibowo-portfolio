@@ -10,9 +10,12 @@
   "services": [
     "Kotlin",
     "Jetpack Compose",
+    "Firebase Auth",
+    "Firebase Realtime Database",
     "Room",
     "CameraX",
-    "TensorFlow Lite"
+    "TensorFlow Lite",
+    "Google Maps"
   ],
   "links": [
     {
@@ -23,6 +26,16 @@
   "image": "/images/projects/moodlens-architecture.svg",
   "thumbnailAlt": "MoodLens Android app flow from camera scan through on-device emotion classification to a local journal.",
   "imageAlt": "MoodLens Android project diagram showing a Jetpack Compose interface, CameraX capture, a bundled TensorFlow Lite emotion classifier, and Room-backed journal and mood statistics.",
-  "summary": "An Android emotion-journaling prototype with camera-based emotion classification, local journal storage, and mood insights.",
-  "approach": "Jetpack Compose routes users through camera scan, journaling, reflection, and insights. A bundled TensorFlow Lite classifier processes captured images on device; Room stores journal entries and mood-scan statistics."
+  "images": [
+    {
+      "src": "/images/projects/moodlens-architecture.svg",
+      "alt": "MoodLens Android app flow from CameraX capture through on-device TensorFlow Lite emotion classification to Room-backed journaling and mood insights."
+    },
+    {
+      "src": "/images/projects/moodlens-firebase-architecture.svg",
+      "alt": "MoodLens Android architecture with Firebase Auth and Google sign-in, Firebase Realtime Database syncing journals, notes, messages, and mood statistics, local Room storage, on-device CameraX and TensorFlow Lite, and Google Maps."
+    }
+  ],
+  "summary": "An Android emotion-journaling app with Google sign-in through Firebase Auth, Firebase Realtime Database sync, local Room storage, on-device mood classification, and mood mapping.",
+  "approach": "Jetpack Compose routes users through camera scans, journaling, reflection, and map-based mood insights. CameraX captures images for the bundled TensorFlow Lite classifier to process on device. Firebase Auth handles Google sign-in, Firebase Realtime Database syncs user journals, notes, messages, and mood statistics, and Room provides local persistence."
 }

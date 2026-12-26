@@ -13,7 +13,8 @@
     "React",
     "MapLibre",
     "OSRM",
-    "SUMO"
+    "SUMO",
+    "Google Cloud Run"
   ],
   "links": [
     {
@@ -21,9 +22,19 @@
       "href": "https://github.com/Fred-CodeCrafts/fleetflow"
     }
   ],
-  "image": "/images/projects/fleetflow-console.png",
+  "image": "/images/projects/fleetflow-console-architecture.svg",
   "thumbnailAlt": "FleetFlow system diagram showing dispatch inputs, routing services, operational data, and separate simulation sources.",
   "imageAlt": "FleetFlow architecture diagram showing live GPS and dispatch, Go and OSRM routing, PostgreSQL and SSE, and separate simulation inputs.",
-  "summary": "An open-source fleet operations console for dispatch, trip history, emissions, and live GPS—with real device reports kept separate from simulation output.",
-  "approach": "The Go and PostgreSQL service routes through OSRM and records whether a run came from SUMO or the built-in synthetic generator. Seeded simulations compare congestion-aware routing with a free-flow baseline; measured GPS never blends with simulation."
+  "images": [
+    {
+      "src": "/images/projects/fleetflow-console-architecture.svg",
+      "alt": "FleetFlow system architecture showing dispatch and GPS inputs, Go and OSRM routing, PostgreSQL operations data, and separate SUMO and synthetic simulation sources."
+    },
+    {
+      "src": "/images/projects/fleetflow-cloudrun-deployment.svg",
+      "alt": "FleetFlow deployed as one Google Cloud Run service in Jakarta, with external PostgreSQL and OSRM dependencies."
+    }
+  ],
+  "summary": "An open-source fleet operations console for dispatch, trip history, emissions, and live GPS—deployed as a single Google Cloud Run service in Jakarta.",
+  "approach": "The Go and PostgreSQL service routes through OSRM and records whether a run came from SUMO or the built-in synthetic generator. Production runs as one container service on Google Cloud Run in asia-southeast2 (Jakarta), with PostgreSQL and OSRM as external dependencies. Measured GPS stays separate from simulation output."
 }

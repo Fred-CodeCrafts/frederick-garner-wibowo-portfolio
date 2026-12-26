@@ -15,15 +15,21 @@
     "FastAPI",
     "PostgreSQL",
     "Docker Compose",
-    "Playwright"
+    "Playwright",
+    "Prometheus",
+    "Grafana"
   ],
   "image": "/images/projects/mediklik-architecture.svg",
-  "thumbnailAlt": "Mediklik architecture across its frontend, Go backend, Python algorithm service, Docker Compose root, and TypeScript testing repositories.",
-  "imageAlt": "Mediklik repository map showing the frontend, Go API scaffold, separate FastAPI algorithm service, and independent Playwright tests.",
+  "thumbnailAlt": "Mediklik repository map showing the frontend, Go API scaffold, algorithm services, and independent browser test suite.",
+  "imageAlt": "Mediklik repository map showing the React/Vite frontend, Go API scaffold, separate algorithm repository, and independent Playwright test suite.",
   "images": [
     {
       "src": "/images/projects/mediklik-architecture.svg",
-      "alt": "Mediklik system map showing the frontend, Go API scaffold, documented algorithm flow, and independent Playwright test suite."
+      "alt": "Mediklik repository map showing the React/Vite frontend, Go API scaffold, separate algorithm repository, and independent Playwright test suite."
+    },
+    {
+      "src": "/images/projects/mediklik-docker-architecture.svg",
+      "alt": "Mediklik Docker Compose deployment with Nginx, React frontend, Go backend, PostgreSQL, and pgAdmin, plus a separate Prometheus metrics and Grafana dashboards layer."
     },
     {
       "src": "/images/projects/mediklik-frontend-architecture.svg",
@@ -38,14 +44,10 @@
       "alt": "Mediklik FastAPI services for similar and complementary recommendations, Gemini chat, and nearest-cheapest optimization with PostgreSQL catalog reads."
     },
     {
-      "src": "/images/projects/mediklik-docker-architecture.svg",
-      "alt": "Mediklik Docker Compose deployment with Nginx proxy, React frontend, Go backend, PostgreSQL, and pgAdmin; algorithm and test repositories run separately."
-    },
-    {
       "src": "/images/projects/mediklik-testing-architecture.svg",
       "alt": "Mediklik Playwright test repository running TypeScript browser tests across Chromium, Firefox, and WebKit against the configured web application."
     }
   ],
-  "summary": "A multi-repository healthcare platform spanning a React/Vite frontend, Go service, standalone FastAPI algorithms, Docker Compose deployment, and Playwright browser tests.",
-  "approach": "The frontend is configured with a Go API base URL; the backend repository provides the Go service scaffold, and the algorithm repository contains standalone recommendation and optimization services. Docker Compose starts the frontend, backend, PostgreSQL, pgAdmin, and Nginx, while the Playwright suite runs separately."
+  "summary": "A multi-repository healthcare platform spanning a React/Vite frontend, Go service, standalone FastAPI algorithms, Docker Compose deployment, Prometheus/Grafana observability, and Playwright browser tests.",
+  "approach": "The frontend is configured with a Go API base URL; the backend repository provides the Go service scaffold, and the algorithm repository contains standalone recommendation and optimization services. Docker Compose starts the frontend, backend, PostgreSQL, pgAdmin, and Nginx. Prometheus and Grafana form a separate observability layer; the checked Compose file does not define them. The Playwright suite also runs separately."
 }
