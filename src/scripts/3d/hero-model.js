@@ -4,21 +4,21 @@ export function initHeroModel() {
 
   if (!(hero instanceof HTMLElement) || !(canvas instanceof HTMLCanvasElement)) return;
 
+  const compactViewport = window.matchMedia("(pointer: coarse), (max-width: 640px)").matches;
   const initializeWhenIdle = () => {
     const initialize = () => void renderHeroModel(hero, canvas).catch((error) => {
       console.error("Unable to initialize the 3D hero model.", error);
     });
     if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(initialize, { timeout: 2000 });
+      window.requestIdleCallback(initialize, { timeout: compactViewport ? 700 : 2000 });
     } else {
       window.setTimeout(initialize, 500);
     }
   };
   const load = () => {
-    if (window.matchMedia("(pointer: coarse)").matches) {
-      const deferUntilLoaded = initializeWhenIdle;
-      if (document.readyState === "complete") deferUntilLoaded();
-      else window.addEventListener("load", deferUntilLoaded, { once: true });
+    if (compactViewport) {
+      if (document.readyState === "complete") initializeWhenIdle();
+      else window.addEventListener("load", initializeWhenIdle, { once: true });
       return;
     }
 
